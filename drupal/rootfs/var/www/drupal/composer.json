@@ -29,8 +29,8 @@
                     "type": "zip"
                 }
             }
-        },
-	{
+        },	
+{
 	    "type": "package",
 	    "package": {
                 "name": "mjordan/ip_range_access",
@@ -49,11 +49,14 @@
         "bower-asset/jquery-ui-slider-pips": "^2.0",
         "composer/installers": "^2.0",
         "cweagans/composer-patches": "*",
+        "discoverygarden/dgi_actions": "^1.9",
         "discoverygarden/dgi_image_discovery": "^1",
         "discoverygarden/embargo": "^1.7",
         "drupal/admin_toolbar": "^3.1",
         "drupal/advanced_search": "^2.4",
         "drupal/better_exposed_filters": "^7.1",
+        "drupal/cas": "^3.1",
+        "drupal/cas_attributes": "^3.0@beta",
         "drupal/citation_select": "^2.0@beta",
         "drupal/coi": "^4.0",
         "drupal/config_update": "^2.0@alpha",
@@ -64,6 +67,7 @@
         "drupal/core-recommended": "^11.3",
         "drupal/ctools": "^4.1",
         "drupal/eva": "^3.1",
+        "drupal/expand_collapse_formatter": "^2.0",
         "drupal/facet_bot_blocker": "^1.0",
         "drupal/facets": "^2",
         "drupal/feeds": "^3.0",
@@ -86,6 +90,7 @@
         "drupal/pathauto": "^1.15",
         "drupal/pdf": "^1.1",
         "drupal/permissions_by_term": "^3.1",
+        "drupal/persistent_identifiers-persistent_identifiers": "^1.0",
         "drupal/rest_oai_pmh": "^2.3",
         "drupal/robotstxt": "^1.6",
         "drupal/rules": "^4.0",
@@ -94,6 +99,7 @@
         "drupal/taxonomy_manager": "^2.0",
         "drupal/term_condition": "^2.0",
         "drupal/term_merge": "^2.0@beta",
+        "drupal/token": "^1.17",
         "drupal/tour": "^3.0",
         "drupal/twig_tweak": "^3.2",
         "drupal/unique_field": "^2.2",

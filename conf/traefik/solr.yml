@@ -1,4 +1,4 @@
-{{- if (eq (env "DEVELOPMENT_ENVIRONMENT") "true") }}
+# {{- if (eq (env "DEVELOPMENT_ENVIRONMENT") "true") }}
 http:
   services:
     solr:
@@ -15,4 +15,4 @@ http:
 {{- else if (eq (env "URI_SCHEME") "https") }}
       tls: {}
 {{- end }}
-{{- end }}
+# {{- end }}

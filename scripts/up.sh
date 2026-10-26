@@ -43,12 +43,30 @@ echo "Applying MariaDB workaround..."
 
 ROOTPW=$(docker compose exec -T mariadb cat /run/secrets/DB_ROOT_PASSWORD)
 
-# docker compose exec -T mariadb mariadb -uroot -p"$ROOTPW" <<'SQL'
- docker compose exec -T mariadb mariadb -uroot <<'SQL'
+echo "Applying MariaDB workaround..."
 
+ROOTPW=$(docker compose exec -T mariadb cat /run/secrets/DB_ROOT_PASSWORD)
+
+if docker compose exec -T mariadb mariadb -uroot -e "SELECT 1" >/dev/null 2>&1; then
+    echo "Connected as root with no password."
+
+    docker compose exec -T mariadb mariadb -uroot <<'SQL'
 ALTER USER 'root'@'localhost' IDENTIFIED BY '';
 FLUSH PRIVILEGES;
 SQL
+
+elif docker compose exec -T mariadb mariadb -uroot -p"$ROOTPW" -e "SELECT 1" >/dev/null 2>&1; then
+    echo "Connected as root with configured password."
+
+    docker compose exec -T mariadb mariadb -uroot -p"$ROOTPW" <<'SQL'
+ALTER USER 'root'@'localhost' IDENTIFIED BY '';
+FLUSH PRIVILEGES;
+SQL
+
+else
+    echo "ERROR: Unable to authenticate to MariaDB as root." >&2
+    exit 1
+fi
 
 if [ "$URI_SCHEME" = "https" ]; then
     PROTOCOL="https"

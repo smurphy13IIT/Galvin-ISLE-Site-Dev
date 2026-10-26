@@ -1,0 +1,477 @@
+<?php
+
+use Drupal\media\MediaInterface;
+use Drupal\node\NodeInterface;
+
+/**
+ * Implements hook_file_download().
+ */
+function islandora_file_access_file_download($uri) {
+  /*
+   * Access matrix.
+   *
+   * Structure:
+   *
+   * Media Use
+   *   └── Access Level
+   *         └── Allowed Roles
+   *
+   * Special values:
+   *
+   * '*' = everyone
+   * 'authenticated' = any logged-in user
+   */
+
+  \Drupal::logger('islandora_file_access')
+     ->warning('FILE DOWNLOAD HOOK FIRED');
+
+  $rules = [
+
+    'extracted text' => [
+      'admin only' => [
+        'administrator',
+        'fedoraadmin',
+      ],
+
+      'electronic theses and dissertations' => [
+        'authenticated',
+		'content_editor',
+		'administrator',
+		'fedoraadmin',
+		'uasc_staff',
+      ],
+
+      'archival object access' => [
+        'anonymous',
+		'authenticated',
+		'content_editor',
+		'administrator',
+		'fedoraadmin',
+		'uasc_staff',
+      ],
+
+      'authenticated users only' => [
+        'authenticated',
+		'content_editor',
+		'administrator',
+		'fedoraadmin',
+		'uasc_staff',
+      ],
+
+      'open access for all users' => [
+        '*',
+      ],
+    ],
+
+    'fits file' => [
+      'admin only' => [
+        'administrator',
+        'fedoraadmin',
+      ],
+
+      'electronic theses and dissertations' => [
+        'authenticated',
+		'content_editor',
+		'administrator',
+		'fedoraadmin',
+		'uasc_staff',
+      ],
+
+      'archival object access' => [
+        'anonymous',
+		'authenticated',
+		'content_editor',
+		'administrator',
+		'fedoraadmin',
+		'uasc_staff',
+      ],
+
+      'authenticated users only' => [
+        'authenticated',
+		'content_editor',
+		'administrator',
+		'fedoraadmin',
+		'uasc_staff',
+      ],
+
+      'open access for all users' => [
+        '*',
+      ],
+    ],
+
+    'intermediate file' => [
+      'admin only' => [
+        'administrator',
+        'fedoraadmin',
+      ],
+
+      'electronic theses and dissertations' => [
+        'authenticated',
+		'content_editor',
+		'administrator',
+		'fedoraadmin',
+		'uasc_staff',
+      ],
+
+      'archival object access' => [
+        'anonymous',
+		'authenticated',
+		'content_editor',
+		'administrator',
+		'fedoraadmin',
+		'uasc_staff',
+      ],
+
+      'authenticated users only' => [
+        'authenticated',
+		'content_editor',
+		'administrator',
+		'fedoraadmin',
+		'uasc_staff',
+      ],
+
+      'open access for all users' => [
+        '*',
+      ],
+    ],
+
+    'original file' => [
+      'admin only' => [
+        'administrator',
+        'fedoraadmin',
+      ],
+
+      'electronic theses and dissertations' => [
+        'authenticated',
+		'content_editor',
+		'administrator',
+		'fedoraadmin',
+		'uasc_staff',
+      ],
+
+      'archival object access' => [
+		'content_editor',
+		'administrator',
+		'fedoraadmin',
+		'uasc_staff',
+      ],
+
+      'authenticated users only' => [
+        'authenticated',
+		'content_editor',
+		'administrator',
+		'fedoraadmin',
+		'uasc_staff',
+      ],
+
+      'open access for all users' => [
+        '*',
+      ],
+    ],
+
+    'preservation master file' => [
+      'admin only' => [
+        'administrator',
+        'fedoraadmin',
+      ],
+
+      'electronic theses and dissertations' => [
+        'authenticated',
+		'content_editor',
+		'administrator',
+		'fedoraadmin',
+		'uasc_staff',
+      ],
+
+      'archival object access' => [
+        'anonymous',
+		'authenticated',
+		'content_editor',
+		'administrator',
+		'fedoraadmin',
+		'uasc_staff',
+      ],
+
+      'authenticated users only' => [
+        'authenticated',
+		'content_editor',
+		'administrator',
+		'fedoraadmin',
+		'uasc_staff',
+      ],
+
+      'open access for all users' => [
+        '*',
+      ],
+    ],
+
+    'service file' => [
+      'admin only' => [
+        'administrator',
+        'fedoraadmin',
+      ],
+
+      'electronic theses and dissertations' => [
+        'authenticated',
+		'content_editor',
+		'administrator',
+		'fedoraadmin',
+		'uasc_staff',
+      ],
+
+      'archival object access' => [
+        'anonymous',
+		'authenticated',
+		'content_editor',
+		'administrator',
+		'fedoraadmin',
+		'uasc_staff',
+      ],
+
+      'authenticated users only' => [
+        'authenticated',
+		'content_editor',
+		'administrator',
+		'fedoraadmin',
+		'uasc_staff',
+      ],
+
+      'open access for all users' => [
+        '*',
+      ],
+    ],
+
+    'thumbnail image' => [
+      'admin only' => [
+        'administrator',
+        'fedoraadmin',
+      ],
+
+      'electronic theses and dissertations' => [
+        'authenticated',
+		'content_editor',
+		'administrator',
+		'fedoraadmin',
+		'uasc_staff',
+      ],
+
+      'archival object access' => [
+        'anonymous',
+		'authenticated',
+		'content_editor',
+		'administrator',
+		'fedoraadmin',
+		'uasc_staff',
+      ],
+
+      'authenticated users only' => [
+        'authenticated',
+		'content_editor',
+		'administrator',
+		'fedoraadmin',
+		'uasc_staff',
+      ],
+
+      'open access for all users' => [
+        '*',
+      ],
+    ],
+
+    'transcript' => [
+      'admin only' => [
+        'administrator',
+        'fedoraadmin',
+      ],
+
+      'electronic theses and dissertations' => [
+        'authenticated',
+		'content_editor',
+		'administrator',
+		'fedoraadmin',
+		'uasc_staff',
+      ],
+
+      'archival object access' => [
+        'anonymous',
+		'authenticated',
+		'content_editor',
+		'administrator',
+		'fedoraadmin',
+		'uasc_staff',
+      ],
+
+      'authenticated users only' => [
+        'authenticated',
+		'content_editor',
+		'administrator',
+		'fedoraadmin',
+		'uasc_staff',
+      ],
+
+      'open access for all users' => [
+        '*',
+      ],
+    ],
+  ];
+
+  $files = \Drupal::entityTypeManager()
+    ->getStorage('file')
+    ->loadByProperties([
+      'uri' => $uri,
+    ]);
+
+  $file = reset($files);
+
+  if (!$file) {
+  \Drupal::logger('islandora_file_access')
+    ->warning('NO FILE FOUND');
+return NULL;
+  }
+
+\Drupal::logger('islandora_file_access')
+  ->warning('FILE FOUND');
+
+  $usage = \Drupal::service('file.usage')->listUsage($file);
+
+  if (empty($usage['file']['media'])) {
+  \Drupal::logger('islandora_file_access')
+    ->warning('NO MEDIA USAGE');
+    return NULL;
+  }
+
+\Drupal::logger('islandora_file_access')
+  ->warning('MEDIA USAGE FOUND');
+
+  $media_ids = array_keys($usage['file']['media']);
+
+  $media_entities = \Drupal::entityTypeManager()
+    ->getStorage('media')
+    ->loadMultiple($media_ids);
+
+  $account = \Drupal::currentUser();
+
+  foreach ($media_entities as $media) {
+
+  \Drupal::logger('islandora_file_access')
+    ->warning('PROCESSING MEDIA');
+
+    if (!$media instanceof MediaInterface) {
+      continue;
+    }
+
+    $media_use = '';
+
+    if (
+      $media->hasField('field_media_use') &&
+      !$media->get('field_media_use')->isEmpty()
+    ) {
+      $media_use = strtolower(
+        $media->get('field_media_use')->entity->label()
+      );
+    }
+
+    if (!$media->hasField('field_media_of')) {
+  \Drupal::logger('islandora_file_access')
+    ->warning('NO field_media_of');
+      continue;
+    }
+
+    $node = $media->get('field_media_of')->entity;
+
+    if (!$node instanceof NodeInterface) {
+      continue;
+    }
+
+    if (
+  !$node->hasField('field_islandora_acess') ||
+  $node->get('field_islandora_acess')->isEmpty()
+) {
+
+  \Drupal::logger('islandora_file_access')
+    ->warning(
+      'DENY: missing field_islandora_acess on node @nid',
+      [
+        '@nid' => $node->id(),
+      ]
+    );
+
+  return -1;
+}
+
+    $term = $node->get('field_islandora_acess')->entity;
+
+    if (!$term) {
+      continue;
+    }
+
+    $access_level = strtolower($term->label());
+
+$access_level = strtolower($term->label());
+
+\Drupal::logger('islandora_file_access')
+  ->warning(
+    'MEDIA USE=@use ACCESS=@access',
+    [
+      '@use' => $media_use,
+      '@access' => $access_level,
+    ]
+  );
+
+if (!isset($rules[$media_use])) {
+  return -1;
+}
+
+if (!isset($rules[$media_use])) {
+
+  \Drupal::logger('islandora_file_access')
+    ->warning(
+      'NO MATCH FOR MEDIA USE=@use',
+      [
+        '@use' => $media_use,
+      ]
+    );
+
+  return -1;
+}
+
+    if (isset($rules[$media_use]['*'])) {
+      $allowed_roles = $rules[$media_use]['*'];
+    }
+    elseif (isset($rules[$media_use][$access_level])) {
+      $allowed_roles = $rules[$media_use][$access_level];
+    }
+    else {
+      return -1;
+    }
+
+    /*
+     * Everyone allowed.
+     */
+    if (in_array('*', $allowed_roles, TRUE)) {
+      return NULL;
+    }
+
+    /*
+     * Any authenticated user allowed.
+     */
+    if (
+      in_array('authenticated', $allowed_roles, TRUE) &&
+      $account->isAuthenticated()
+    ) {
+      return NULL;
+    }
+
+    /*
+     * Explicit role-based access.
+     */
+    foreach ($account->getRoles() as $role) {
+      if (in_array($role, $allowed_roles, TRUE)) {
+        return NULL;
+      }
+    }
+
+    return -1;
+  }
+
+  return NULL;
+}

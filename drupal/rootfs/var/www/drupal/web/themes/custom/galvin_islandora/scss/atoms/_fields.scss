@@ -9,6 +9,11 @@
         flex-flow: row wrap;
         padding: 0.5rem 0;
         border-top: 0.0625em solid #f4f4f4;
+        
+        &:first-of-type {
+            border-top: none;
+            
+        }
         .field__label {
             display: inline-block;
             flex-basis: 20%;

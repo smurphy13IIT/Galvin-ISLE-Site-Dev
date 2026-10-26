@@ -1,0 +1,5 @@
+name: Islandora File Access
+type: module
+description: Enforces node access checks on Flysystem-served files.
+core_version_requirement: ^10 || ^11
+package: Islandora

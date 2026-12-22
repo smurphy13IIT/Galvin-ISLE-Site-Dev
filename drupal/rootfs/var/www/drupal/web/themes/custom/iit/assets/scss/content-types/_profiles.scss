@@ -360,6 +360,33 @@
     border-left: rem-calc(1) solid $medium-gray;
   }
 }
+// design review 2026-09-14: content-light profiles (no bio/publications — the
+// medium-9 wysiwyg column is :empty, e.g. a media-expert with only a photo +
+// contact + media-card). Lay the sidebar out as TWO top-aligned columns:
+// photo + Contact Information (left) | media-card black box (right). Gated on the
+// empty wysiwyg column, so profiles WITH body content keep the normal layout.
+.grid-x.grid-padding-x:has(> .detail-page--faculty__wysiwyg-column:empty) {
+  @include breakpoint(medium up) {
+    .detail-page--faculty__sidebar-column {
+      flex: 0 0 100%;
+      max-width: 100%;
+      display: flex;
+      flex-flow: row wrap;
+      align-items: flex-start;
+      column-gap: rem-calc(40);
+      // no sidebar divider/inset in this two-column layout
+      padding-left: 0;
+      border-left: 0;
+
+      > .contact-card,
+      > .media-card {
+        flex: 0 0 rem-calc(290);
+        max-width: rem-calc(290);
+        margin-top: 0;   // top-align both columns (media-card normally has a top margin)
+      }
+    }
+  }
+}
 
 .location p {
   margin: 0;

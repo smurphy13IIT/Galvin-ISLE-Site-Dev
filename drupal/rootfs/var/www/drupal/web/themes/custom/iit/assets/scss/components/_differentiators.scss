@@ -18,7 +18,7 @@
   width: 100%;
   border-bottom: 2px solid $accent-yellow;
   margin-bottom: rem-calc($spacing--small);
-  display: block;
+  display: none !important;
   max-width: rem-calc(55);
   @include breakpoint(small down) {
     margin-left: rem-calc(20);
@@ -37,10 +37,12 @@
 .differentiator__upper {
   position: relative;
   @extend %global-spacing--xsmall;
+  text-align: center;
   @include breakpoint(medium) {
     min-height: rem-calc(100);
     display: flex;
     align-items: center;
+    justify-content: center;
   }
 }
 .differentiator__content,
@@ -60,12 +62,20 @@
     display: block;
   }
   &--number {
-    font-family: $sans-serif;
-    @include font-sizes(60,110,110);
-    @include line-heights(40,78,78);
+    // design review 2026-09-09: Futura number, flat 65px (was neue-haas 60/110/110)
+    font-family: $serif;
+    font-size: 65px;
+    @include breakpoint(medium) {
+      font-size: 65px;
+    }
+    // design review 2026-09-17: mobile line-height 40px was far smaller than the
+    // 58-65px number, so the big orange glyph overflowed its line box and
+    // collided with the label above/below (worst on non-home stat pages like
+    // /student-experience). 72px fits both mobile sizes; desktop stays 78px.
+    @include line-heights(72,78,78);
     color: $accent-yellow;
     letter-spacing: -0.5px;
-    font-weight: 200;
+    font-weight: 700;
   }
 }
 .differentiator--container:last-child .differentiator-line {
@@ -123,5 +133,148 @@
         min-width: rem-calc(100);
       }
     }
+  }
+}
+
+/* ── design review 2026-08-25: remove the differentiator__upper bottom margin
+   (it's in a shared global-spacing--xsmall group; override just this one). ── */
+.differentiator__upper {
+  margin-bottom: 0 !important;
+}
+
+/* ── design review 2026-08-25: center the differentiator content (h3 + copy). ── */
+.differentiator__content {
+  text-align: center;
+}
+
+.differentiator__content .arrow-link,
+.differentiator__content .arrow-link a {
+  font-size: 32px !important;
+  line-height: 41px !important;
+}
+.differentiator__content .arrow-link a {
+  font-size: 27px !important;
+}
+/* non-arrow-link differentiator titles (interior pages) — match the 32px/600 */
+.differentiator__content h3 {
+  font-size: 32px;
+  font-weight: 600;
+}
+.differentiator__content p {
+  font-size: 18px !important;
+  font-family: $serif;
+}
+/* 1000px and below: differentiator arrow-link -> 25px, citation p -> 17px */
+@media screen and (max-width: 62.5em) {
+  .differentiator__content .arrow-link,
+  .differentiator__content .arrow-link a {
+    font-size: 25px !important;
+  }
+  .differentiator__content p {
+    font-size: 17px !important;
+  }
+}
+/* 800px and below: differentiator arrow-link -> 20px */
+@media screen and (max-width: 50em) {
+  .differentiator__content .arrow-link,
+  .differentiator__content .arrow-link a {
+    font-size: 20px !important;
+  }
+}
+/* 650px and below: differentiator arrow-link line-height -> 30px */
+@media screen and (max-width: 40.625em) {
+  .differentiator__content .arrow-link,
+  .differentiator__content .arrow-link a {
+    line-height: 30px !important;
+  }
+}
+
+.section--differentiators {
+  padding-bottom: 10rem;
+}
+.section--differentiators .section-heading__subheading p {
+  font-size: 32px;
+  font-weight: 500;
+}
+/* 1000px and below: differentiators subheading p -> 22px */
+@media screen and (max-width: 62.5em) {
+  .section--differentiators .section-heading__subheading p {
+    font-size: 22px;
+  }
+}
+/* 800px and below: differentiators subheading p -> 17px */
+@media screen and (max-width: 50em) {
+  .section--differentiators .section-heading__subheading p {
+    font-size: 17px;
+  }
+}
+
+/* ── design review 2026-09-16: below 640px (the `small` breakpoint) the
+   differentiator stats were overflowing / left-heavy — drop the font sizes ~10%
+   and center all the content. ── */
+@media screen and (max-width: 39.99em) {
+  .section--differentiators,
+  .section--differentiators .section-heading__heading,
+  .section--differentiators .section-heading__subheading,
+  .differentiator,
+  .differentiator__upper,
+  .differentiator__content {
+    text-align: center;
+  }
+  /* design review 2026-09-17: the stat cells (.small-12.medium-4, no .cell class
+     so Foundation never forced width:100%) are flex items with flex-basis:auto,
+     so each shrank to its OWN label width (e.g. 349 / 364 / 390px) and stacked.
+     With the content centered, each block then centered on a different axis — a
+     right-drifting staircase. Give every cell the full row width (flex-shrink
+     still yields to the grid-margin-x gutter, so no overflow) so all three
+     centre on ONE axis. */
+  .differentiator--container {
+    flex-basis: 100% !important;
+    max-width: 100% !important;
+  }
+  .section--differentiators .section-heading__heading {
+    font-size: 28px;                /* design review 2026-09-17: nudged up ~5% (was 27) */
+  }
+  /* design review 2026-09-17: trim the big desktop bottom padding (10rem) on
+     mobile so the section doesn't leave a huge empty gap below the stats. */
+  .section--differentiators {
+    padding-bottom: 2em;
+  }
+  .section--differentiators .section-heading__subheading p {
+    font-size: 15px;                /* 17 - 10% */
+  }
+  .differentiator__upper__content--number {
+    font-size: 58px !important;     /* 65 - 10% */
+  }
+  .differentiator__content h3 {
+    font-size: 22px !important;     /* design review 2026-09-17: label -25% (was 29, too big) */
+  }
+  .differentiator__content .arrow-link,
+  .differentiator__content .arrow-link a {
+    font-size: 18px !important;     /* 20 - 10% */
+  }
+  .differentiator__content p {
+    font-size: 13px !important;     /* design review 2026-09-17: -15% (was 15, too big) */
+  }
+}
+
+/* NOTE: the .page--home differentiator mobile text-align + full-width cells live
+   in content-types/_home.scss (that copy out-cascades this file — same
+   specificity, later import). Do not re-add a .page--home text-align block here. */
+@media screen and (max-width: 59.3125em) {
+  /* 30px spacing between the stacked differentiator (stat) blocks — ALL pages,
+     not just home (design review 2026-09-17: /student-experience and other
+     non-home stat pages had zero spacing, so the blocks packed together and the
+     overflowing numbers collided). bottom-on-each + top-on-first gives 30px
+     between + 30px above the first + 30px below the last. No top/bottom padding.
+     Left-align above stays home-only; non-home stat cards remain centered. */
+  .differentiator {
+    margin-top: 0;
+    margin-bottom: 30px;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+  .differentiator--container:first-child .differentiator {
+    margin-top: 30px;
   }
 }

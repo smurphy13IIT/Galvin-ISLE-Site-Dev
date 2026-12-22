@@ -1,0 +1,264 @@
+////
+/// @group content-types
+/// Home-specific styles.
+////
+
+/// All View Modes
+/// --------------
+
+.page--home {
+  .home-header-banner {
+    img {
+      width: 100%; // full-width HP hero (was 80% centered per 8/25 review; reversed 9/2)
+      margin: 0;
+      display: block;
+    }
+  }
+}
+/* Mobile: full-bleed hero (edge to edge). The banner section is
+   height-capped with overflow:hidden, so let it grow to the full-width
+   image's height rather than clipping it. */
+@media screen and (max-width: 59.3125em) {
+  .page--home .home-header-banner {
+    height: auto;
+    /* pull the hero up under the fixed (transparent) header so it shows through
+       the bar like desktop; cancels the 84px page-wrapper content offset here */
+    margin-top: -84px;
+  }
+  .page--home .home-header-banner img {
+    width: 100%;
+    margin: 0;
+  }
+}
+
+/// Home CTAs section (red headline + intro)
+/// ----------------------------------------
+.section--home-ctas.global-spacing--large {
+  margin-bottom: 20px; // design review: tighten the gap to the cards below (was 80px from global-spacing--large)
+}
+.section--home-ctas .section-heading__heading {
+  color: #cc0000;
+  font-size: 78px;
+  max-width: none;
+}
+/* 1000px and below: step the home-ctas heading down to 70px */
+@media screen and (max-width: 62.5em) {
+  .section--home-ctas .section-heading__heading {
+    font-size: 70px;
+  }
+}
+/* below 775px: step down to 60px */
+@media screen and (max-width: 48.4375em) {
+  .section--home-ctas .section-heading__heading {
+    font-size: 60px;
+  }
+}
+/* below 650px: step down to 50px */
+@media screen and (max-width: 40.625em) {
+  .section--home-ctas .section-heading__heading {
+    font-size: 50px;
+  }
+}
+/* below 550px: step down to 40px */
+@media screen and (max-width: 34.375em) {
+  .section--home-ctas .section-heading__heading {
+    font-size: 40px;
+  }
+}
+.section--home-ctas .section-heading__subheading {
+  font-size: 26px;
+}
+/* 775px and below: intro paragraph below the heading -> 20px */
+@media screen and (max-width: 48.4375em) {
+  .section--home-ctas .section-heading__subheading {
+    font-size: 20px;
+  }
+}
+/* 550px and below: intro paragraph -> 16px */
+@media screen and (max-width: 34.375em) {
+  .section--home-ctas .section-heading__subheading {
+    font-size: 16px;
+  }
+}
+/* Intro paragraph matches heading + cards width (not the narrow 51.875rem cap) */
+.section--home-ctas .section-heading .grid-x {
+  max-width: none;
+}
+
+/// Home program cards — mobile full-bleed treatment
+/// ------------------------------------------------
+/* Mobile: full-width program cards, but the card image (and text) sit inset
+   24px left/right. Zero the Foundation cell gutter so the card spans full
+   width, then pad the image via .card__media and align the title/description
+   to the same 24px so the left edges line up. */
+@media screen and (max-width: 59.3125em) {
+  .page--home .section--cards .grid-x.grid-margin-x > .cell {
+    margin-left: 0;
+    margin-right: 0;
+    width: 100%;
+    max-width: 100%;
+  }
+  .page--home .section--cards .card--unbounded .card__media {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+  .page--home .section--cards .card--unbounded .card__content__inner {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+  /* News-grid cards (Illinois Tech News) have their own override that keeps the
+     text flush while the image is inset — match the text to the image (24px). */
+  .page--home .section--cards-grid .card--unbounded.card--news .card__content__inner,
+  .page--home .section--cards-grid .card--unbounded.card--blog .card__content__inner {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+  /* The "Read more" button below the news cards is flush left — inset it. */
+  .page--home .section--cards-grid .btn--more {
+    margin-left: 24px;
+  }
+  /* Hide the description paragraph in the bottom news-grid cards on mobile
+     (keep title + tags). */
+  .page--home .section--cards-grid .card__content__inner > p {
+    display: none;
+  }
+}
+
+/// Home news grid (Illinois Tech News — feature + 3 stacked)
+/// --------------------------------------------------------
+/* HP news: first (feature) card — larger arrow-link title (32px) + 22px body text */
+.page--home .section--cards-grid .card-grid-row .card--news:first-child .card__content__inner .arrow-link,
+.page--home .section--cards-grid .card-grid-row .card--news:first-child .card__content__inner .arrow-link a {
+  font-size: 32px !important;
+}
+.page--home .section--cards-grid .card-grid-row .card--news:first-child .card__content__inner p {
+  font-size: 22px !important;
+}
+/* HP news "Read more" is a grid item; at narrow desktop widths the 1fr cell
+   squeezed it so the chevron crushed against the right edge. Size it to its
+   content, left-aligned, so its padding stays intact at every width. */
+.page--home .section--cards-grid .btn--more {
+  width: max-content;
+  justify-self: start;
+}
+/* Desktop: feature-left + three-stacked-right CSS grid. The feature spans the
+   image rows plus the title row between them, so its bottom always meets the
+   second right image's bottom regardless of any title's height. */
+@media screen and (min-width: 59.375em) {
+  .page--home .section--cards-grid .card-grid-row {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-column-gap: 2.1875rem;
+    grid-row-gap: 1.25rem;
+    grid-template-areas:
+      "feat feat feat feat rimg1 rimg1"
+      "feat feat feat feat rtxt1 rtxt1"
+      "feat feat feat feat rimg2 rimg2"
+      "ftxt ftxt ftxt ftxt rtxt2 rtxt2"
+      "more more more more more more";
+    align-content: start;
+  }
+  .page--home .section--cards-grid .card-grid-row > .card--news,
+  .page--home .section--cards-grid .card-grid-row > .card--blog {
+    display: contents;
+  }
+  .page--home .section--cards-grid .card-grid-row > .card--news:nth-child(1) .card__media {
+    grid-area: feat;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+  }
+  .page--home .section--cards-grid .card-grid-row > .card--news:nth-child(1) .card__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+  .page--home .section--cards-grid .card-grid-row > .card--news:nth-child(1) .card__content { grid-area: ftxt; }
+  .page--home .section--cards-grid .card-grid-row > .card--news:nth-child(2) .card__media { grid-area: rimg1; margin: 0; }
+  .page--home .section--cards-grid .card-grid-row > .card--news:nth-child(2) .card__content { grid-area: rtxt1; }
+  .page--home .section--cards-grid .card-grid-row > .card--news:nth-child(3) .card__media { grid-area: rimg2; margin: 0; }
+  .page--home .section--cards-grid .card-grid-row > .card--news:nth-child(3) .card__content { grid-area: rtxt2; }
+  .page--home .section--cards-grid .card-grid-row > .btn--more { grid-area: more; justify-self: start; }
+}
+
+/// Home differentiators
+/// --------------------
+/* Desktop: the "Opportunity + Outcomes" heading -> 80px. (The desktop centering
+   of the differentiator cards themselves lives in components/_differentiators.) */
+@media screen and (min-width: 59.375em) {
+  .page--home .section--differentiators h2 {
+    font-size: 80px;
+  }
+}
+/* 1000px and below: "Opportunity + Outcomes" heading -> 65px (steps down from 80px) */
+@media screen and (max-width: 62.5em) {
+  .page--home .section--differentiators h2 {
+    font-size: 65px;
+  }
+}
+/* below 800px: "Opportunity + Outcomes" heading -> 55px */
+@media screen and (max-width: 50em) {
+  .page--home .section--differentiators h2 {
+    font-size: 55px;
+  }
+}
+/* 700px and below: "Opportunity + Outcomes" heading -> 45px */
+@media screen and (max-width: 43.75em) {
+  .page--home .section--differentiators h2 {
+    font-size: 45px;
+  }
+}
+/* 560px and below: "Opportunity + Outcomes" heading -> 37px */
+@media screen and (max-width: 35em) {
+  .page--home .section--differentiators h2 {
+    font-size: 37px;
+  }
+}
+/* Mobile: center the differentiator (stat) cards — number, title, citation.
+   design review 2026-09-22: was left-justified below 950, but at the ~640-949
+   tablet band the wide cells left the number + label hugging the left with a big
+   empty right. Per user, centre at ALL mobile widths (≤949). This is the
+   AUTHORITATIVE home differentiator mobile rule (it out-cascades the identical
+   block in components/_differentiators.scss — same specificity, later import).
+   The number is an inline-block inside .differentiator__upper, so text-align:
+   center on the upper centres it too. */
+@media screen and (max-width: 59.3125em) {
+  .page--home .differentiator,
+  .page--home .differentiator__upper,
+  .page--home .differentiator__content,
+  .page--home .differentiator__content .arrow-link,
+  .page--home .differentiator__content p {
+    text-align: center;
+  }
+  /* keep every home stat cell the full row width so all three centre on ONE
+     axis regardless of label length (content keeps its own 20px inner padding). */
+  .page--home .differentiator--container {
+    flex-basis: 100% !important;
+    max-width: 100% !important;
+  }
+  /* 30px spacing around the differentiators. They're flex items (margins don't
+     collapse), so bottom-on-each + top-on-first gives a clean 30px between +
+     30px above the first + 30px below the last. No top/bottom padding. */
+  .page--home .differentiator {
+    margin-top: 0;
+    margin-bottom: 30px;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+  .page--home .differentiator--container:first-child .differentiator {
+    margin-top: 30px;
+  }
+}
+
+/// Home checkerboards
+/// ------------------
+/* 1000px and below: first checkerboards on the HP gets a 3rem top margin */
+@media screen and (max-width: 62.5em) {
+  .page--home .section--checkerboard .checkerboards {
+    margin-top: 3rem;
+  }
+  .page--home .section--checkerboard ~ .section--checkerboard .checkerboards {
+    margin-top: 0;
+  }
+}

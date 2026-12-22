@@ -13,6 +13,7 @@
   }
   h2 {
     margin-bottom: 0;
+    padding-bottom: 0;   // design review 2026-08-26: lined-section-heading h2 padding-bottom 0 (was 10px)
     @include breakpoint(medium up) {
       @include h3;
     }
@@ -24,7 +25,7 @@
       bottom: 0;
       top: 0;
       margin: auto;
-      background-color: $medium-gray;
+      background: none;
     }
   }
   &--linked h2 {
@@ -40,7 +41,7 @@
     height: rem-calc(30);
     width: rem-calc(30);
     padding: rem-calc(5);
-    display: flex;
+    display: none;
     justify-content: center;
     align-items: center;
     font-size: 0;
@@ -73,6 +74,7 @@
 
   &__subheading {
     font-size: 20px;
+    line-height: 1.2;   // design review: tighten subheading line-height
   }
   .medium-10 {
     @include breakpoint(medium up) {
@@ -90,5 +92,6 @@
   .lined-section-heading--linked h2 {
     @include h2;
     margin-bottom: 0;
+    padding-bottom: 6px;   // design review 2026-09-14: room for the descender (e.g. "Programs" g) that was clipping
   }
 }

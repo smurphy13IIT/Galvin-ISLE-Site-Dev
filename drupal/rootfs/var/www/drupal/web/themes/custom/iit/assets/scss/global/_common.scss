@@ -19,11 +19,11 @@ body {
   margin: 0;
   color: $text-color;
   font-family: $sans-serif;
-  line-height: 1.4;
+  line-height: 1.5;   // design review 2026-08-26
   font-weight: 400;
   @include font-sizes(16,17,17);
   @include breakpoint(medium) {
-    line-height: 1.75;
+    line-height: 1.5;   // design review 2026-08-26 (was 1.75)
     }
 }
 
@@ -134,4 +134,20 @@ iframe {
 
 .full-wysiwyg.media-embed--video {
   min-width: 0;
+}
+
+// Block-specific override (design)
+#block-block-content-0476ec48-5610-4f0f-af00-1e2addf2c18b {
+  background-color: #CC0000;
+  color: #FFFFFF;
+
+  // .parallax-mask sets background:$white which covers the block's red
+  .parallax-mask {
+    background-color: #CC0000;
+  }
+
+  // .grid-container has an inline text-align:center; force all content left
+  .grid-container {
+    text-align: left !important;
+  }
 }

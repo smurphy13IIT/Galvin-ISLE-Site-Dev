@@ -1,3 +1,8 @@
+{# Render the featured events once; only show the section (heading + list) when
+   there is real, non-past content. Past events get stripped at render, leaving
+   empty wrapper markup that is still truthy — so test the stripped text. #}
+{% set events = content.field_nhes_featured_events|render %}
+{% if events|striptags|trim is not empty %}
 <section class="grid-container global-spacing--large section--events-feature sequence-anim-parent">
   <div class='global-spacing--small'>
     {% include '@iit/includes/lined-section-heading.html.twig' with {
@@ -8,6 +13,7 @@
   </div>
 
   <div class="grid-x grid-margin-x">
-    {{ content.field_nhes_featured_events }}
+    {{ events }}
   </div>
 </section>
+{% endif %}

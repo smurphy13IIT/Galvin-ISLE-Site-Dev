@@ -17,22 +17,25 @@
               <dd class='program-detail__meta__item__row'>{{ content.field_program_types }}</dd>
             </div>
 
-            <div class='program-detail__meta__item'>
-              <dt class='eyebrow'>{{ 'Degree'|t }}</dt>
-              <dd class='program-detail__meta__item__row'>{{ content.field_program_degrees }}</dd>
-            </div>
-
-            {% if content.field_program_organizations|render %}
-              <div class='program-detail__meta__item'>
-                <dt class='eyebrow'>{{ 'Department'|t }}</dt>
-                <dd class='program-detail__meta__item__row'>{{ oho_macros.field_wrapper(content.field_program_organizations, 'span', 'arrow-link h4') }}</dd>
-              </div>
-            {% endif %}
+            {% set academic_orgs = [] %}
+            {% for item in node.field_program_organizations %}
+              {% set org_type = item.entity.field_organization_type.entity %}
+              {% if org_type and org_type.label|lower == 'academic' %}
+                {% set academic_orgs = academic_orgs|merge([content.field_program_organizations[loop.index0]]) %}
+              {% endif %}
+            {% endfor %}
 
             <div class='program-detail__meta__item'>
-              <dt class='eyebrow'>{{ 'College'|t }}</dt>
+              <dt class='eyebrow'>{{ 'School'|t }}</dt>
               <dd class='program-detail__meta__item__row'>{{ oho_macros.field_wrapper(content.field_program_schools, 'span', 'arrow-link h4') }}</dd>
             </div>
+
+            {% if academic_orgs is not empty %}
+              <div class='program-detail__meta__item'>
+                <dt class='eyebrow'>{{ 'Program'|t }}</dt>
+                <dd class='program-detail__meta__item__row'>{% for org in academic_orgs %}<span class="arrow-link h4">{{ org }}</span>{% endfor %}</dd>
+              </div>
+            {% endif %}
 
             {# {% if online %}
               <div class='program-detail__meta__item'>
@@ -43,16 +46,25 @@
 
             {% if content.field_program_modality|render %}
               <div class='program-detail__meta__item'>
-                <dt class='eyebrow'>{{ 'Program Modality'|t }}</dt>
+                <dt class='eyebrow'>{{ 'Program Location'|t }}</dt>
                 <dd class='program-detail__meta__item__row'>{{ content.field_program_modality }}</dd>
               </div>
             {% endif %}
+
+
+            {% if content.field_contact_us|render %}
+              <div class='program-detail__meta__item'>
+                <dt class='eyebrow'>{{ 'Contact Us'|t }}</dt>
+                <dd class='program-detail__meta__item__row'>{{ content.field_contact_us }}</dd>
+              </div>
+            {% endif %}
+
 
             {% if stem %}
               <div class='program-detail__meta__item'>
                 <dt class='eyebrow'>{{ 'STEM Designated'|t }}</dt>
                 <dd class='program-detail__meta__item__row'>
-                  {# <span class='tool-tip-container'>
+                  {# <span class='tool-tip-container'> 
                     <span tabindex='0' title='{{ 'Students in STEM-designated degree programs are eligible for Curricular Practical Training (CPT) and/or Optional Practical Training (OPT) opportunities.'|t }}' class='popper tooltip-link h4'>
                      <span class="h4">{{ 'Yes'|t }}</span>
                     </span>

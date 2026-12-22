@@ -75,29 +75,49 @@ export default class SidebarMenu extends ComponentBase {
   }
 
   /**
-   * Add the sidebar menu behaviors on each menu.
+   * Add the sidebar menu behaviors on each menu
    */
   init() {
     this.items.forEach(menu => {
       // Add the toggle behavior.
       const toggle = new ButtonToggle();
       const menuButton = menu.querySelector(this.options.toggleButtonSelector);
-      toggle.add(menuButton).run();
-      toggle.on('toggle', click => {
-        slideToggle(
-          click.event.target.nextElementSibling,
-          this.options.duration,
-        );
-      });
+      if (menuButton) {
+        toggle.add(menuButton).run();
+        toggle.on('toggle', click => {
+          slideToggle(
+            click.event.target.nextElementSibling,
+            this.options.duration,
+          );
+        });
+      }
 
       // Make the menu accessible.
-      const accessibleMenu = new AccessibleMenu(this.options.AccessibleMenu);
+      const accessibleMenu = new AccessibleMenu(this.options.accessibleMenu);
       accessibleMenu.add(menu).run();
       accessibleMenu.on('toggle', click => {
         slideToggle(
           click.event.target.nextElementSibling,
           this.options.duration,
         );
+
+        // Enforce only-one-open: when a menu is just opened, close any other
+        // open menus that are not ancestors of the one just opened.
+        // accessible-menu emits clicked:true when the button now shows
+        // openText (i.e. it was just closed), so just-opened === !clicked.
+        if (!click.clicked) {
+          const justOpened = click.event.target.closest('li');
+          const openSelector = `.${this.options.accessibleMenu.openClass}`;
+          const buttonSelector = `.${this.options.accessibleMenu.buttonClass}`;
+          menu.querySelectorAll(openSelector).forEach(openLi => {
+            if (openLi !== justOpened && !openLi.contains(justOpened)) {
+              const otherButton = openLi.querySelector(
+                `:scope > ${buttonSelector}`,
+              );
+              if (otherButton) otherButton.click();
+            }
+          });
+        }
       });
 
       // Set the initial state, both classes and text.
@@ -111,9 +131,9 @@ export default class SidebarMenu extends ComponentBase {
           // Set the open class.
           li.classList.add(this.options.accessibleMenu.openClass);
           // Change to the close text.
-          button.textContent = menu.closeText.replace(
+          button.textContent = this.options.accessibleMenu.closeText.replace(
             this.options.accessibleMenu.regex,
-            this.getLabel(button, menu.openText),
+            this.getLabel(button, this.options.accessibleMenu.openText),
           );
         }
       });
@@ -121,7 +141,7 @@ export default class SidebarMenu extends ComponentBase {
   }
 
   /**
-   * Get the menu item label from the default open text.
+   * Get the menu item label from the default open text....
    *
    * @param {HTMLElement} button
    *   The button elemnt to get the text of.
@@ -134,6 +154,6 @@ export default class SidebarMenu extends ComponentBase {
     const text = button.textContent;
     const regex = openText.replace(this.options.accessibleMenu.regex, '(.*)');
     const label = text.match(regex);
-    return label[1];
+    return label ? label[1] : text;
   }
 }

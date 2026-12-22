@@ -9,7 +9,10 @@
 .news {
 
   &__intro-text {
-    max-width: rem-calc(map-get($breakpoints, medium));
+    // pinned to 850px (the pre-950 medium value): the medium breakpoint moved to
+    // 950px for the design's mobile/desktop boundary, but the intro column should
+    // stay at the original 850px reading width.
+    max-width: rem-calc(850);
 }
 
 .listing-item {
@@ -84,5 +87,31 @@
     @include breakpoint(small down) {
       margin-bottom: rem-calc(30);
     }
+  }
+}
+// =====================================================================
+// Design review 2026-08-26: #ttns "Take the Next Step" — center the icon +
+// text within each column container (ported from theme.css).
+// =====================================================================
+#ttns {
+  .card {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .card__media,
+  .card__content,
+  .card__content__inner {
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    width: 100%;
+  }
+  // the icon img is display:block — center it with auto margins
+  .card__media,
+  .card__media img {
+    margin-left: auto;
+    margin-right: auto;
+    display: block;
   }
 }

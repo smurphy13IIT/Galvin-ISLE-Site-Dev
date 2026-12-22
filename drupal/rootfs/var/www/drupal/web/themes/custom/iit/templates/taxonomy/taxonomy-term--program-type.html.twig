@@ -1,6 +1,6 @@
 {% if content.field_tooltip_description|render %}
   <span class='tool-tip-container'>
-    <span tabindex='0' title='{{ content.field_tooltip_description }}' class='popper tooltip-link h4'>
+    <span tabindex='0' title='{{ term.field_tooltip_description.value|striptags|trim }}' class='popper tooltip-link h4'>
       <span>{{ name }}</span>
     </span>
   </span>

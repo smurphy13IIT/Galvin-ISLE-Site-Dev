@@ -17,7 +17,24 @@
   </div>
   <div data-animation-delay="200" class="checkerboard-item__info oho-animate-sequence fade-in-up">
     <div class="checkerboard-item__info-wrap">
-      <h2 class="checkerboard-item__title">{{ content.field_component_title }}</h2>
+      {# design review 2026-09-14: the checkerboard card TITLE now links to the
+         same URL as the item's button (field_component_link). Reverses the
+         earlier "titles are NEVER links" note. The link wraps the whole title,
+         keeping the .checkerboard-item__title-text span so the per-line white
+         highlight box (box-decoration-break:clone) still applies. Falls back to
+         plain text when the item has no link. #}
+      {% set cb_title_url = null %}
+      {% for cb_link_item in content.field_component_link|field_value %}
+        {% if loop.first %}{% set cb_title_url = cb_link_item['#url'] %}{% endif %}
+      {% endfor %}
+      {% set cb_title_markup %}<span class="checkerboard-item__title-text">{{ content.field_component_title }}</span>{% endset %}
+      <h2 class="checkerboard-item__title">
+        {% if cb_title_url %}
+          {{ link(cb_title_markup, cb_title_url, {'class': ['checkerboard-item__title-link']}) }}
+        {% else %}
+          {{ cb_title_markup }}
+        {% endif %}
+      </h2>
       <div class="checkerboard-item__description">
         {{ content.field_component_body }}
         {{ oho_macros.link_field_link(content.field_component_link, 'btn') }}

@@ -5,6 +5,7 @@
 
 .btn {
   @include btn;
+  text-transform: none;   // design review 2026-08-25: button text as typed (not upper/lower/capitalize; overrides the btn mixin)
 
   &--light {
     color: $primary-color--light;
@@ -12,6 +13,20 @@
 
     &:hover {
       color: $white;
+    }
+  }
+
+  // "More / read more / view all" news buttons: a larger arrow-like carat
+  // (replaces the old typed ">"). Buttons stay UPPERCASE (base .btn). Group C.
+  &--more {
+    white-space: nowrap;      // keep the label + arrow on one line
+
+    &:after {
+      content: "\f105";           // FontAwesome angle-right (plain → rendered as tofu)
+      font-family: $font-awesome; // "Font Awesome 6 Pro"
+      margin-left: rem-calc(8);   // color inherits the button's white text (red carat was invisible on red)
+      font-size: 1.1em;
+      line-height: 1;
     }
   }
 }

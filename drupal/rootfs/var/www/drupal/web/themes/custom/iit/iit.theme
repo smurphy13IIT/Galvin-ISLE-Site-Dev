@@ -9,14 +9,39 @@
  * Implements template_preprocess_html().
  */
 function iit_preprocess_html(&$vars) {
-  if ($node = \Drupal::routeMatch()->getParameter('node')) {
-   //  Add a class to the body with the group id if the node is a group member.
-//    if ($groups = \Drupal::service('oho_group.group_service')->getEntityGroups($node, [])) {
-  //    foreach ($groups as $group) {
-    //    $vars['attributes']['class'][] = 'group-' . $group->id();
-     // }
-    //} 
- }  
+  // Views routes such as /node/%/groups pass the node id as a string, not a
+  // node (that was a 500).
+  if (($node = \Drupal::routeMatch()->getParameter('node')) instanceof \Drupal\node\NodeInterface) {
+
+    // Existing: group body classes.
+    if ($groups = \Drupal::service('oho_group.group_service')->getEntityGroups($node, [])) {
+      foreach ($groups as $group) {
+        $vars['attributes']['class'][] = 'group-' . $group->id();
+      }
+    }
+
+    // Design: Stuart (/stuart = node 116874, group 21) has no separate look; it
+    // uses the standard school look like every other school page. The Stuart
+    // styles (_school-stuart.scss, body.group-21) and hero template were parked
+    // in removed-OFF-20261029/stuart-theme/ on 2026-10-29.
+
+    // NEW: Inject JSON-LD from field_json_data into <head>.
+    if ($node->hasField('field_json_data') && !$node->get('field_json_data')->isEmpty()) {
+      $json = trim((string) $node->get('field_json_data')->value);
+
+      // Basic sanity check so you don't output junk.
+      if ($json !== '' && ($json[0] === '{' || $json[0] === '[')) {
+        $vars['#attached']['html_head'][] = [
+          [
+            '#tag' => 'script',
+            '#attributes' => ['type' => 'application/ld+json'],
+            '#value' => $json,
+          ],
+          'iit_field_json_data_ldjson',
+        ];
+      }
+    }
+  }
 }
 
 /**
@@ -27,28 +52,28 @@ function iit_preprocess_page(&$vars) {
   $vars['preprocess_content_classes'] = [];
   $vars['display_discover_logo'] = FALSE;
 
-/**   Check whether this is a node page
-   Need the is_object when viewing past revisions. */
- $is_node = isset($vars['node']) && is_object($vars['node']);
+  // Check whether this is a node page
+  // Need the is_object when viewing past revisions.
+  $is_node = isset($vars['node']) && is_object($vars['node']);
   if ($is_node) {
-    /** Hide the discover logo on marketing landing pages.*/
+    // Hide the discover logo on marketing landing pages.
     if ($vars['node']->bundle() == 'marketing_landing') {
       $vars['display_discover_logo'] = FALSE;
     }
 
-     /** Add a class to school subsection pages. */
-    //$school_groups = \Drupal::service('oho_group.group_service')->getEntityGroups($vars['node'], ['school']);
-    //if (!empty($school_groups)) {
-     // $vars['preprocess_page_classes'][] = 'page--school-subsection';
-   // }
- }
+    // Add a class to school subsection pages.
+    $school_groups = \Drupal::service('oho_group.group_service')->getEntityGroups($vars['node'], ['school']);
+    if (!empty($school_groups)) {
+      $vars['preprocess_page_classes'][] = 'page--school-subsection';
+    }
+  }
 }
 
 /**
  * Implements template_preprocess_node().
  */
 function iit_preprocess_maintenance_page(&$vars) {
-   /** Build the hero. */
+  // Build the hero.
   $vars['hero'] = [
     '#theme' => 'hero',
     '#overlay' => TRUE,
@@ -64,14 +89,14 @@ function iit_preprocess_breadcrumb(&$vars) {
   if (isset($vars['breadcrumb']) && !empty($vars['breadcrumb']) && !\Drupal::service('router.admin_context')->isAdminRoute()) {
     $node = \Drupal::request()->get('node');
     if (!empty($node) && is_object($node)) {
-      /**  Add a class to the current page breadcrumb. */
+      // Add a class to the current page breadcrumb.
       $count = count($vars['breadcrumb']);
       $vars['breadcrumb'][$count - 1]['class'] = 'active';
 
       // For school subsection pages.
       $school_groups = \Drupal::service('oho_group.group_service')->getEntityGroups($node, ['school']);
       if (!empty($school_groups)) {
-         /** Remove the home breadcrumb. */
+        // Remove the home breadcrumb.
         unset($vars['breadcrumb'][0]);
       }
     }
@@ -82,6 +107,121 @@ function iit_preprocess_breadcrumb(&$vars) {
  * Implements template_preprocess_views_active_filters().
  */
 function iit_preprocess_views_active_filters(&$vars) {
-  /** Add a class to the heading. */
+  // Add a class to the heading.
   $vars['heading']['#attributes']['class'] .= ' h6';
+}
+
+/**
+ * Implements hook_form_FORM_ID_alter() for views_exposed_form.
+ *
+ * Futures college pages: scope the "Filter by Department" (organization) dropdown
+ * to only the departments that actually have a program in THIS college — i.e. the
+ * departments in the college's school pair. Derived by query (not a file map), so
+ * it also includes the canonical top-level dept orgs that carry no
+ * field_organization_school, and every option is guaranteed to return results.
+ */
+function iit_form_views_exposed_form_alter(array &$form, \Drupal\Core\Form\FormStateInterface $form_state, $form_id) {
+  $view = $form_state->get('view');
+  if (!$view || empty($form['organization']['#options'])) {
+    return;
+  }
+  $view_id = $view->id();
+
+  // (A) College "Futures" listing pages: scope the dept dropdown to departments that actually
+  // have a published program in THIS college.
+  if ($view_id === 'program_college_listing') {
+    // The college tid pinned on this display (the field_school_college filter value).
+    $filters = $view->display_handler->getOption('filters');
+    $tid = NULL;
+    if (!empty($filters['field_school_college_target_id']['value'])) {
+      $tid = (int) reset($filters['field_school_college_target_id']['value']);
+    }
+    if (!$tid) {
+      return;
+    }
+
+    // Schools in this college -> published programs in those schools -> their depts.
+    $school_nids = \Drupal::entityQuery('node')
+      ->accessCheck(FALSE)
+      ->condition('type', 'school')
+      ->condition('field_school_college', $tid)
+      ->execute();
+    if (!$school_nids) {
+      return;
+    }
+    $program_nids = \Drupal::entityQuery('node')
+      ->accessCheck(FALSE)
+      ->condition('type', 'program')
+      ->condition('status', 1)
+      ->condition('field_program_schools', $school_nids, 'IN')
+      ->execute();
+    if (!$program_nids) {
+      return;
+    }
+    // Distinct department (organization) ids referenced by those programs — one query.
+    $dept_ids = \Drupal::database()->select('node__field_program_organizations', 'o')
+      ->fields('o', ['field_program_organizations_target_id'])
+      ->condition('entity_id', $program_nids, 'IN')
+      ->distinct()
+      ->execute()
+      ->fetchCol();
+    $dept_ids = array_flip($dept_ids);
+
+    // Keep the leading "All / - Any -" option, then only in-college departments.
+    $options = $form['organization']['#options'];
+    $all_key = array_key_first($options);
+    $scoped = [];
+    foreach ($options as $key => $label) {
+      if ($key === $all_key || isset($dept_ids[$key])) {
+        $scoped[$key] = $label;
+      }
+    }
+    $form['organization']['#options'] = $scoped;
+    return;
+  }
+
+  // (B) field_directory_role scoping (2026-07-24): keep the org dropdowns consistent with the
+  // directory/programs split. The program listing's "Filter by Department" shows program+both;
+  // the people search shows department+both. Runs ONLY on the rendered page (form-alter never
+  // fires in drush/setExposedInput — do not test the dropdown that way).
+  $allowed = NULL;
+  if ($view_id === 'program_listing') {
+    $allowed = ['program', 'both'];
+  }
+  elseif ($view_id === 'profile_listing') {
+    $allowed = ['department', 'both'];
+  }
+  if (!$allowed) {
+    return;
+  }
+  // Pre-cutover the field_directory_role field may not be installed yet (the cutover
+  // self-installs it). Querying its table below would fatal the exposed form / 500 the
+  // page. Skip cleanly when the table is absent — there is nothing to scope yet.
+  if (!\Drupal::database()->schema()->tableExists('node__field_directory_role')) {
+    return;
+  }
+
+  $options = $form['organization']['#options'];
+  $all_key = array_key_first($options);
+  $nids = array_filter(array_keys($options), 'is_numeric');
+  if (!$nids) {
+    return;
+  }
+  // org nid => field_directory_role value.
+  $roles = \Drupal::database()->select('node__field_directory_role', 'r')
+    ->fields('r', ['entity_id', 'field_directory_role_value'])
+    ->condition('entity_id', $nids, 'IN')
+    ->condition('deleted', 0)
+    ->execute()
+    ->fetchAllKeyed();
+
+  $scoped = [];
+  foreach ($options as $key => $label) {
+    // Keep the "All / - Any -" option; keep orgs whose role is in the allowed set. An org with
+    // no role row defaults to 'both' (fail-open) so a normal dept is never hidden by accident.
+    if ($key === $all_key || in_array($roles[$key] ?? 'both', $allowed, TRUE)) {
+      $scoped[$key] = $label;
+    }
+  }
+  $form['organization']['#options'] = $scoped;
 }

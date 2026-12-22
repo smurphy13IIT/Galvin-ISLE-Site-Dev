@@ -86,12 +86,12 @@ $desktop-header-height: rem-calc(225);
       margin-right: rem-calc(5);
     }
   }
+  // design review 2026-11-02: the 3 red buttons (Request Info, Visit, Apply)
+  // show in the Menu drawer at every size, full width (they were hidden at
+  // large up); iit-new-header-nav.css pins them to the drawer's bottom edge.
   .header-btns--mobile {
     order: 5;
     padding: rem-calc(10 30 0);
-    @include breakpoint(large up) {
-      display: none;
-    }
     .btn:not(:last-child) {
       margin-bottom: rem-calc(20);
     }
@@ -371,4 +371,57 @@ body {
       height: rem-calc(73);
     }
   }
+}
+// ══ Design review: hamburger drawer redesign (ported from compiled theme.css) ══
+// High-specificity + !important beat iit-new-header-nav.css (loaded AFTER theme.css
+// at runtime). Kept in theme.css output for reliable Drupal ?query cache-bust.
+
+// Top-bar "Request Info | Visit | Apply" links → 16px (.cell = 3,1,0 beats
+// iit-new-header-nav.css #nh #ho #lin {18px}).
+#nh #ho #lin.cell {
+  font-size: 16px;
+}
+#nh #ho #lin .btnx {
+  font-size: 16px;
+}
+
+// Drawer OPEN (fade in): width matches closed state so it doesn't jump.
+body.mobile-menu-open #nh #ho .site-header__main {
+  width: min(440px, 96vw) !important;
+  max-width: 440px;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.6s cubic-bezier(0.82, 0.06, 0.14, 0.97), visibility 0s linear 0s;
+}
+// Drawer CLOSED (fade out): always display:flex so opacity can transition;
+// same width as open so the right-anchored panel doesn't snap on close.
+body #nh #ho .site-header__main {
+  display: flex !important;
+  width: min(440px, 96vw) !important;
+  max-width: 440px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.6s cubic-bezier(0.82, 0.06, 0.14, 0.97), visibility 0s linear 0.6s;
+}
+// Inner layout constant open/closed (no 8px content jump on close).
+body #nh #ho .site-header__main .site-header__main__inner {
+  display: flex;
+  flex-flow: row wrap;
+  align-items: flex-start;
+  padding-top: 8px;
+}
+// column order: search full-width on top; main menu LEFT, utility/audience RIGHT.
+#nh #ho .site-header__main .site-search        { order: 0; flex: 0 0 100%; }
+#nh #ho .site-header__main .site-header__bottom { order: 1; flex: 0 0 56%; min-width: 0; box-sizing: border-box; padding-right: 10px; }
+#nh #ho .site-header__main .site-header__top    { order: 2; flex: 0 0 44%; min-width: 0; box-sizing: border-box; }
+
+// hamburger "Menu" label → weight 400, smaller.
+#nh #ho .mobile-menu-button {
+  font-weight: 400 !important;
+  font-size: 0.8em !important;
+}
+// scale condensed header logo to 80% (left-anchored).
+#nh #ho .site-header__logo--condensed img {
+  transform: scale(0.8);
+  transform-origin: left center;
 }

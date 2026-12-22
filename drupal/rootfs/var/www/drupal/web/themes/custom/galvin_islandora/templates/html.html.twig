@@ -43,6 +43,8 @@ db_offline ? 'db-offline',
             <title>{{ head_title|safe_join(' | ') }}</title>
             <css-placeholder token="{{ placeholder_token }}">
                 <js-placeholder token="{{ placeholder_token }}">
+                    
+                      <link rel="stylesheet" href="https://use.typekit.net/ywd6lua.css">
     </head>
     <!-- Google tag (gtag.js)
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-WWZLYY7TQP"></script>
@@ -65,8 +67,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
 })(window,document,'script','dataLayer','xxxxxx');</script> -->
 <!-- End Google Tag Manager -->
-                
-    <body{{ attributes.addClass(body_classes) }}>
+        
+                <!-- add data toggle attribute and id to body to facilitate menu button toggle -->
+    <body{{ attributes.addClass(body_classes).setAttribute('data-toggler', '.mobile-menu-open').setAttribute('id', 'body') }}>
 
         <a href="#main-content" class="visually-hidden focusable skip-link">
               {{ 'Skip to main content'|t }}

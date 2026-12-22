@@ -1,0 +1,439 @@
+/**
+ * HEADER Interactive flat base stylesheet.
+ * Version 2026-08-12
+ * https://www.iit.edu
+ */
+
+
+
+/**
+
+<link rel="stylesheet" href="https://use.typekit.net/ywd6lua.css">
+
+Source Sans Pro --> Neue Haas Grotesk Text Pro 55 Regular
+Neue Haas Grotesk Text Pro 65 Italic
+Neue Haas Grotesk Text Pro 75 Bold
+Neue Haas Grotesk Text Pro 76 Bold Italic
+
+Roboto Sla --> Futura 100 Regular
+Futura 100 Demibold
+Futura 100 Demibold Oblique
+Futura 100 Bold
+Futura 100 Bold Oblique
+Futura 100 Oblique
+
+**/
+
+
+#nh #ho .forms { text-align: right; }
+
+/* target the shared .search-input class (input ids are now unique per form,
+   2026-09-15) — restores the header search box look after the id=search rename */
+#nh #ho .search-input {
+	background: #57575759;
+	margin: 10px 0;
+	max-height: 63px;
+	max-width: 325px;
+    width: 325px;
+}
+
+/* Cludo's suggestion list (ul#search_autocomplete) is added inside the header
+   search form, so it inherited the header's white text on Cludo's white box.
+   Covers the header box and the mobile drawer box (2026-11-03). */
+#nh #ho #search_autocomplete li {
+    color: #222222;
+}
+
+#nh #ho #lin {
+	zzborder-top: 0.125rem solid #999; 
+	font-size: 18px;
+}
+
+#nh #ho #lin, 
+#nh #ho #lin a { 
+    color: #000;
+    font-size: 18px;
+}
+
+#nh #ho #btn-menu svg path {
+    fill: #999;
+}
+
+#nh #ho .site-header__sticky-container .site-header__logo { display: block; }
+
+#nh #ho .site-header__logo--condensed {
+    display: flex;
+    padding-top: 1.1875rem;
+    zzmax-width: 10.625rem;
+    width:430px;
+    max-width: 430px;
+    margin-top: 40px;
+}
+
+#nh #ho #new2 {
+	box-shadow: none;
+	border-bottom: none;
+	background: transparent;
+}
+
+#nh #ho #new2 #new2-inner { height: 205px; }
+
+#nh #ho .mobile-menu-button {
+    position: relative;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    display: flex !important;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    width: auto;
+    height: 3.875rem;
+    zzmargin: 0 1rem 0 0;
+    zzpadding: 0 0.75rem;
+    background: none;
+    line-height: normal;
+    white-space: nowrap;
+    color: #999;
+    font-weight: bold;
+    text-transform: none;
+}
+
+#nh #ho .mobile-menu-button svg {
+    width: 1.5rem;
+    height: auto;
+    max-width: 1.5rem;
+    flex: 0 0 auto;
+}
+
+#nh #ho {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 12;               /* above the school hero (.hero--colleges z-index 11) */
+    height: auto;
+    background: transparent;
+}
+
+.site-header__sticky-container:not(.sticky-header) { border-top: none; }
+
+#nh #ho .site-header__sticky-container {
+    height: 205px;
+    color: #ffffff;
+    box-shadow: none;
+    background: #FFFFFFD9;
+}
+
+#nh #ho .site-header__sticky-container #site-header__main.site-header__main
+{
+    background-color: #f2f2f2;   /* SOLID drawer — no alpha, fully opaque */
+}
+
+#nh #ho .sticky-header {
+    border-bottom: none !important;
+}
+
+#nh #ho .cell.ham,
+#nh #ho .cell.sear {
+    display: flex;
+    justify-content: flex-end;   /* pushes the button to the right edge */
+    align-items: center;
+    zzmargin: 0;
+}
+
+#nh #ho .site-header__main {
+    position: absolute;
+    z-index: 5;
+    top: 9.5rem;               /* drop below the search box (search bottom ~143px) */
+    right: 0;
+    left: auto;
+    width: 320px !important;    /* the 320px you want, all sizes      */
+    max-width: 320px;
+    display: none !important;   /* hidden by default                  */
+    height: auto;               /* size to the menu content, not the viewport */
+    max-height: calc(100vh - 9.5rem);
+    max-height: calc(100dvh - 9.5rem);   /* visible window height where supported */
+    background: #f2f2f2;
+    border: 1px solid #CC0000;
+    box-sizing: border-box;
+    overflow: auto;
+    box-shadow: none;
+}
+
+/* The 3 red buttons (Request Info, Visit, Apply) at the bottom of the drawer:
+   shown at every size, full width under both link columns, and pinned to the
+   drawer's bottom edge, so they stay on screen while the links scroll above
+   them when the drawer is taller than the window (design review 2026-11-02). */
+#nh #ho #site-header__main .header-btns--mobile {
+    flex: 0 0 100%;
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+    box-sizing: border-box;
+    padding-bottom: 20px;
+    background-color: #f2f2f2;   /* same as the drawer, so links scroll under it */
+}
+/* Scrolling to a link (keyboard Tab focus, scrollIntoView) stops above the
+   pinned buttons (3 x 49px buttons + 2 x 20px gaps + 10px/20px padding = 217px)
+   instead of leaving the link hidden under them. */
+#nh #ho #site-header__main {
+    scroll-padding-bottom: 230px;
+}
+
+/* Right-align the open drawer with the body content edge (max-width 1160px),
+   not the window, once the viewport is wide enough to have side margins. On
+   narrower viewports the body fills the width, so the drawer stays at right:0. */
+@media screen and (min-width: 1160px) {
+    #nh #ho .site-header__main {
+        right: calc((100% - 1160px) / 2);
+    }
+}
+
+/* THE MISSING RULE — show the drawer ONLY when the hamburger is clicked.
+   button-toggle.js toggles `mobile-menu-open` on <body>, so the "show"
+   selector MUST be scoped to body.mobile-menu-open (and !important, to beat
+   the display:none !important above). */
+body.mobile-menu-open #nh #ho .site-header__main {
+    display: flex !important;
+    align-items: flex-start;
+}
+
+/* The mobile Search icon button is hidden by default (desktop uses the
+   inline search input). It is revealed only in the mobile block below.
+   !important is required to beat `.mobile-menu-button { display: flex !important }`
+   (line 77), since the button carries both classes. */
+#nh #ho .search-menu-toggle { display: none !important; }
+
+/* Log in + Reset your password have no hero, so on desktop their content
+   started under the fixed 205px header (the Okta login link was covered).
+   Push it down by the header height. Mobile already gets the 84px
+   .page-wrapper offset in the block below. */
+@media screen and (min-width: 59.375em) {
+    #nh .main-content:has(> form.user-login-form, > form.user-pass) {
+        padding-top: 205px;
+    }
+}
+
+/* The user profile page (/user/{uid}, after log in) has no hero either: the
+   page-title block + the user <article> (no .node class) started under the
+   fixed header on desktop. Push it down (Peter 2026-11-03: 204px). */
+@media screen and (min-width: 59.375em) {
+    #nh .main-content:has(> #block-page-title-block + article:not(.node)) {
+        padding-top: 204px;
+    }
+}
+
+/* Blog posts (node--blog.html.twig) have no hero either: the title started
+   under the fixed header on desktop. Push it down by the header height
+   (2026-11-04). */
+@media screen and (min-width: 59.375em) {
+    #nh .main-content:has(> article.blog--detail) {
+        padding-top: 205px;
+    }
+}
+
+/* Access Denied (e.g. /user/register): the page-title block repeats the hero's
+   title right below it, and on desktop it sat under the fixed header. The hero
+   already shows the title, so hide the extra one. */
+#nh .main-content > #block-page-title-block:has(+ section.hero) {
+    display: none;
+}
+
+
+/* ============================================================
+   MOBILE / TABLET HEADER  (< 950px)
+   Matches the mobile design: small logo left, Search + Menu as
+   icon-over-label on the right. Both open the slide-in drawer,
+   which shows its search box at the top. The bar sits IN FLOW
+   above the hero (no overlay) so nothing hides under it.
+   Desktop (>= 950px) is untouched.
+   59.37375em = theme.css's own tablet limit; 59.3125em (949px) left
+   949.x px windows (zoom/scaling) with the desktop header over the
+   tablet page, title under the header (2026-11-04).
+   ============================================================ */
+@media screen and (max-width: 59.37375em) {
+
+  /* --- header pinned to the top of the window (fixed = always visible on
+     scroll, like desktop). Content is offset below by the header height so
+     nothing hides under it (see .page-wrapper padding-top). --- */
+  #nh #ho {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 12;             /* above the school hero (.hero--colleges z-index 11) */
+  }
+  #nh #ho .site-header__sticky-container,
+  #nh #ho .site-header__sticky-container.sticky-header {
+    position: relative;
+    height: auto;
+    background: #FFFFFFD9;   /* same semi-transparent white as desktop */
+  }
+  /* push the page content below the fixed header (header bar is ~84px) */
+  #nh .page-wrapper {
+    padding-top: 84px;
+  }
+  #nh #ho #new2 #new2-inner { height: auto; }
+
+  /* --- the condensed row: logo ......... Search  Menu --- */
+  #nh #ho #new2 > #new2-inner {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 84px;
+    padding: 10px 20px;
+  }
+  #nh #ho #new2 > #new2-inner > .cell {
+    margin-left: 0;
+    margin-right: 0;
+    padding-left: 0;
+    padding-right: 0;
+    max-width: none;
+  }
+  #nh #ho #new2 > #new2-inner > .cell.medium-4 { flex: 1 1 auto; min-width: 0; }
+  #nh #ho #new2 > #new2-inner > .cell.sear,
+  #nh #ho #new2 > #new2-inner > .cell.ham { flex: 0 0 auto; width: auto; }
+
+  /* --- logo: small, left-aligned, no big top padding --- */
+  #nh #ho .site-header__logo--condensed {
+    width: auto;
+    max-width: none;
+    padding-top: 0;
+    margin-top: 0;
+  }
+  #nh #ho .site-header__logo--condensed img {
+    width: 190px;
+    max-width: 50vw;
+    height: auto;
+    transform: none;   /* defeat the desktop scale(0.8) on mobile */
+  }
+
+  /* --- hide Request Info / Visit / Apply (they live in the drawer) --- */
+  #nh #ho #new2-inner #lin:has(> a.btnx) { display: none; }
+
+  /* --- swap the inline search input for the Search icon button --- */
+  #nh #ho .cell.sear #cludo-search-form { display: none; }
+  #nh #ho .search-menu-toggle { display: flex !important; }
+
+  /* --- design review 2026-09-16: Search | Menu ☰ on ONE row, right-aligned.
+     No magnifying-glass icon; hamburger sits AFTER the "Menu" label; on open the
+     hamburger becomes a red ✕ while "Search" stays plain text. --- */
+
+  /* remove the magnifying-glass icon — Search is now text-only */
+  #nh #ho .search-menu-icon { display: none !important; }
+
+  /* both buttons: inline text, dark, centered in the row */
+  #nh #ho .mobile-menu-button {
+    position: static;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    width: auto;
+    height: auto;
+    padding: 0 0.25rem;
+    color: #333333;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+  /* Menu: hamburger AFTER the "Menu" text, with a bit more space between them */
+  #nh #ho .ham .mobile-menu-button svg {
+    order: 1;
+    width: 1.5rem;
+    height: 1.5rem;
+    max-width: 1.5rem;
+    margin-left: 0.6rem;
+  }
+  #nh #ho .mobile-menu-button svg path { fill: #333333; }   /* dark hamburger */
+
+  /* pipe separator between Search and Menu */
+  #nh #ho #new2-inner > .cell.ham {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+  #nh #ho #new2-inner > .cell.ham::before {
+    content: "|";
+    color: #333333;
+    font-weight: 400;
+    font-size: 1rem;
+  }
+
+  /* OPEN state: Search stays "Search" text (never an X) … */
+  #nh #ho .search-menu-toggle::before { display: none !important; }
+  /* … and only the Menu hamburger turns into a RED ✕ */
+  body.mobile-menu-open #nh #ho .ham .mobile-menu-button svg { display: none !important; }
+  body.mobile-menu-open #nh #ho .ham .mobile-menu-button::before {
+    content: "\f00d";
+    font-family: "Font Awesome 6 Pro";
+    font-size: 1.4rem;
+    font-weight: 400;
+    color: #CC0000 !important;
+    display: inline-block !important;
+    order: 1;
+    /* occupy the SAME box as the hamburger svg (width + margin) and center the
+       ✕ in it, so Search/Menu don't shift when the menu opens/closes */
+    width: 1.5rem;
+    margin-left: 0.6rem;
+    text-align: center;
+    line-height: 1.5rem;
+  }
+
+  /* --- drawer: unhide the search box at its top + fix its text color --- */
+  body.mobile-menu-open #nh #ho #site-header__main .site-search { display: block; }
+  #nh #ho #site-header__main .site-search { width: 100%; max-width: 100%; box-sizing: border-box; }
+  #nh #ho #site-header__main .site-search .search-block-form {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;   /* was right-aligning → big left indent */
+    align-items: center;
+    gap: 16px;               /* space between the search box and the icon */
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;            /* was 300px min-width → caused the form to overflow */
+    box-sizing: border-box;
+    background: #ffffff;
+    padding: 1rem 1.25rem;
+  }
+  #nh #ho #site-header__main .site-search .search-block-form .form-item {
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: none;
+    width: auto;
+    margin: 0;
+  }
+  #nh #ho #site-header__main .site-search .search-block-form input.search-input {
+    flex: 1 1 auto;
+    width: 100%;
+    min-width: 0;
+    max-width: none !important;   /* beat the #search 325px cap */
+    margin: 0 !important;
+    padding-left: 0.75rem;        /* ~1 char of space before the text */
+    transform: none !important;   /* kill the #search scale(0.8) that shifted it right */
+    color: #222222;
+  }
+  /* the hidden label must be out of flow so it adds no flex space/gap */
+  #nh #ho #site-header__main .site-search .search-block-form .visually-hidden {
+    position: absolute;
+    width: 1px;
+  }
+  #nh #ho #site-header__main .site-search .search-block-form .form-actions {
+    flex: 0 0 auto;
+    margin: 0;
+  }
+  /* drawer: sit right below the 84px fixed header, taller, with room below the
+     last (Apply) button so it isn't cut off (20px here + the buttons' own 20px) */
+  #nh #ho #site-header__main {
+    top: 84px;
+    max-height: calc(100vh - 84px);
+    max-height: calc(100dvh - 84px);   /* phones: not under the browser toolbar */
+  }
+  #nh #ho #site-header__main .site-header__main__inner {
+    padding-bottom: 20px;
+  }
+
+}
+
+

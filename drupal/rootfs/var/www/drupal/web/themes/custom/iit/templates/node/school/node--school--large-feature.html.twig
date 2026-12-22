@@ -8,6 +8,8 @@
    */
 #}
 
+{% import "@oho_base/includes/oho-macros.html.twig" as oho_macros %}
+
 {% set header_video_url = content.field_header_video_url|render|trim %}
 {%
   set hero_classes = [
@@ -39,8 +41,12 @@
   <div class="hero__overlay" aria-hidden="true"></div>
   <div class="hero__content">
     <div class="hero__content__inner">
-      <nav data-sticky-container class='college-nav'>
-        <div data-sticky-item class='college-nav__sticky-container'>
+      {% if is_school_node and content.field_brand_name[0] is defined %}
+        {{ oho_macros.link_field_link(content.field_brand_name, 'eyebrow') }}
+      {% endif %}
+      {# Not sticky: the site header stays pinned on school pages instead. #}
+      <nav class='college-nav'>
+        <div class='college-nav__sticky-container'>
           <div class='grid-container college-nav__inner'>
             <div class="hero--school__content">
             {% if is_school_node %}

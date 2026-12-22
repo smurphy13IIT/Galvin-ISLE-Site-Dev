@@ -1,8 +1,13 @@
 global:
-  version: 1.x
+  # No version on purpose: Drupal then names the combined CSS/JS files from
+  # the file contents, so every theme change gets a new URL and browsers can't
+  # keep a stale copy (Pantheon caches them for a year). 2026-11-04
   css:
     theme:
-      '//fonts.googleapis.com/css?family=Roboto+Slab:400,700|Source+Sans+Pro:300,400,600,700|Source+Serif+Pro&display=swap': { type: external }
+      # Google Fonts (Roboto Slab, Source Sans Pro, Source Serif Pro) removed
+      # 2026-11-17 (Peter: the old design's fonts). The CSS names them only as
+      # fallbacks after the Typekit fonts (futura-100, neue-haas-grotesk-text),
+      # loaded in templates/system/html.html.twig.
       assets/js/dist/app.css: {}
       assets/css/theme.css: {}
   js:

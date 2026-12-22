@@ -1,19 +1,96 @@
 <article class="homepage">
-  {# {{ hero }} #}
-
+<div id="HPH1">
+    <h1 style="font-size: 0.1em; line-height: 0.1em; color: #FFF;">Welcome to Illinois Tech</h1>
+  </div>
   <div class='parallax-mask'>
-    <img src="{{ base_path ~ directory }}/assets/img/wsj-homepage_2400x1200-r1.jpg" width="2400" height="1200" alt="Campus image with overlay saying Rise with Us - #1 in Illinois | #23 in the U.S. Best Colleges" role="img" style="display:block;">
+        <section class="home-header-banner">
 
-    {{ content.field_differentiators_section }}
+          {% if content.field_header_banner_link_url|render %}<a href="{{ content.field_header_banner_link_url }}">{% endif %}
+
+              {% if content.field_header_video_url|render|trim is not empty %}
+                {# The box keeps the video's 16:9 shape on its own, so its height no longer
+                   waits for the header image (a slow or failed image collapsed it to ~26px
+                   and the page bounced when it arrived). Image and video both fill it. #}
+                <div style="overflow: hidden; position: relative; aspect-ratio: 16 / 9;" id="video-otter">
+                  {% if content.field_header_image_url|render|striptags|trim is not empty %}
+                    <img loading="eager" fetchpriority="high" id="VVV" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; display: block;" src="{{ content.field_header_image_url|render|striptags|trim }}" alt="You, Elevated | Learn More.">
+                  {% endif %}
+                  <video style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 2; display: block;" id="hero" autoplay="" muted="" loop="" playsinline="" preload="auto" poster="{{ content.field_header_image_url|render|striptags|trim }}">
+                    <source src="{{ content.field_header_video_url }}">
+                    <p>Your user agent does not support the HTML5 Video element.</p>
+                  </video>
+                </div>
+              {% elseif content.field_header_image_url|render|striptags|trim is not empty %}
+                <img loading="lazy" style="width: 100%; height:auto;" src="{{ content.field_header_image_url|render|striptags|trim }}" alt="You, Elevated | Learn More.">
+              {% elseif content.field_header_image|render is not empty %}
+                {{ content.field_header_image }}
+              {% endif %}
+
+          {% if content.field_header_banner_link_url|render %}</a>{% endif %}
+        </section>
+
+    {# Find-a-program search: a lightweight GET form that maps to the
+       /academics/programs listing's exposed filters (program_level + search). #}
+    <div class="home-program-search">
+      <form class="home-program-search__form grid-container" action="/academics/programs" method="get" role="search">
+        <span class="home-program-search__label">Find a program</span>
+        <div class="home-program-search__field home-program-search__field--level">
+          <label class="show-for-sr" for="hp-study-level">Study level</label>
+          <select id="hp-study-level" name="program_level">
+            <option value="All">Study level</option>
+            <option value="1">Undergraduate</option>
+            <option value="6">Graduate</option>
+            {# Not a study level: a program type on the listing (program_type=206);
+               the submit script below sends it under that name. #}
+            <option value="206" data-filter="program_type">Certificate/Non-degree</option>
+          </select>
+        </div>
+        <div class="home-program-search__field home-program-search__field--search">
+          <label class="show-for-sr" for="hp-program-search">Subject area or course name</label>
+          <input id="hp-program-search" type="text" name="search" placeholder="Subject area or course name">
+        </div>
+        <button type="submit" class="home-program-search__submit">Search <span aria-hidden="true">&rsaquo;</span></button>
+      </form>
+      <script>
+        // Send the chosen Study level option under its own filter name
+        // (Certificate/Non-degree is program_type, the others program_level).
+        document.querySelector('.home-program-search__form').addEventListener('submit', function () {
+          var sel = this.querySelector('#hp-study-level');
+          sel.name = sel.options[sel.selectedIndex].getAttribute('data-filter') || 'program_level';
+        });
+      </script>
+    </div>
 
     {{ content.field_home_cta_section }}
 
-    {{ content.field_outcome_stories_section }}
+    {{ content.field_differentiators_section }}
 
-    {{ content.field_home_news_section }}
+    {{ content.field_outcome_stories_section }}
 
     {{ content.field_checkerboard }}
 
+    {{ content.body }}
+
+    {{ content.field_home_news_section }}
+
     {{ content.field_home_events_section }}
   </div>
+  <style>
+    #main-content .hero__content__inner.sequence-anim-item.sequence-anim-item--active {
+        margin: 20em auto 0;
+    }
+    #main-content .hero--home .hero__content {
+        padding-left: 0;
+    }
+    #HPH1 {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    color: #FFF;
+    font-size: 1px;
+}
+  </style>
 </article>

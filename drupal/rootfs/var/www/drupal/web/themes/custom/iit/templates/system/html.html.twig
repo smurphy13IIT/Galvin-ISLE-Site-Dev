@@ -12,6 +12,36 @@
     <css-placeholder token="{{ placeholder_token|raw }}">
     <js-placeholder token="{{ placeholder_token|raw }}">
 
+    <!-- Google consent mode: the starting state, before Tag Manager loads. A saved
+         Klaro choice (cookie "klaro") wins; otherwise klaro_consent_default
+         (klaro_ext.settings). klaro_ext/js/consent-mode.js sends the updates. -->
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    (function () {
+      var fallback = '{{ klaro_consent_default|default('denied') }}', saved = {};
+      try {
+        var m = document.cookie.match(/(?:^|;\s*)klaro=([^;]*)/);
+        if (m) { saved = JSON.parse(decodeURIComponent(m[1])); }
+      } catch (e) {}
+      function state(service) {
+        return Object.prototype.hasOwnProperty.call(saved, service) ? (saved[service] ? 'granted' : 'denied') : fallback;
+      }
+      var ads = state('consent_advertising');
+      gtag('consent', 'default', {
+        analytics_storage: state('consent_analytics'),
+        ad_storage: ads,
+        ad_user_data: ads,
+        ad_personalization: ads,
+        functionality_storage: 'granted',
+        security_storage: 'granted',
+        wait_for_update: 500
+      });
+      gtag('set', 'ads_data_redaction', ads === 'denied');
+    })();
+    </script>
+    <!-- End Google consent mode -->
+
     <!-- Google Tag Manager dataLayer initial values for pageload -->
     <script>
     window.dataLayer = window.dataLayer || [];
@@ -29,16 +59,17 @@
     })(window,document,'script','dataLayer','GTM-PD4WGZ5');</script>
     <!-- End Google Tag Manager -->
 
-    <link rel="apple-touch-icon" sizes="180x180" href="{{ base_path ~ directory }}/assets/favicons/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="{{ base_path ~ directory }}/assets/favicons/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="{{ base_path ~ directory }}/assets/favicons/favicon-16x16.png">
-    <link rel="manifest" href="{{ base_path ~ directory }}/assets/favicons/site.webmanifest">
-    <link rel="shortcut icon" href="{{ base_path ~ directory }}/assets/favicons/favicon.ico">
-    <meta name="msapplication-TileColor" content="#da532c">
-    <meta name="msapplication-TileImage" content="{{ base_path ~ directory }}/assets/favicons/mstile-144x144.png">
-    <meta name="msapplication-config" content="{{ base_path ~ directory }}/assets/favicons/browserconfig.xml">
-    <meta name="theme-color" content="#ffffff">
+    <link rel="icon" href="{{ base_path ~ directory }}/assets/favicons/favicon.ico?v=2" sizes="32x32">
+    <link rel="icon" href="{{ base_path ~ directory }}/assets/favicons/pixel.svg?v=2" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="{{ base_path ~ directory }}/assets/favicons/apple-touch-icon.png?v=2">
+    <link rel="manifest" href="{{ base_path ~ directory }}/assets/favicons/site.webmanifest?v=2">
+
     <meta name="gecko_domain_verification" content="22VD00tyqbtif500006sydr2z8">
+    
+    {# ?v= changes the URL so browsers drop the old cached copy (static files are
+       cached for a year); bump it whenever iit-new-header-nav.css changes. #}
+    <link rel='stylesheet' id='iit-new-header-nav-css' href="{{ base_path ~ directory }}/assets/css/iit-new-header-nav.css?v=20261104bpgap7m4kx" media='all' />
+    <link rel="stylesheet" href="https://use.typekit.net/ywd6lua.css">
   </head>
   <body{{ attributes }}>
     <!-- Google Tag Manager (noscript) -->
@@ -47,12 +78,57 @@
     <!-- End Google Tag Manager (noscript) -->
 
     <div class="skip-link">
+      {# Marketing Landing pages have no main menu (#main-menu), so skip only to the content there. #}
+      {% if node_type != 'marketing_landing' %}
       <a href="#main-menu" class="element-invisible element-focusable">{{ 'Skip to main site navigation'|t }}</a>
+      {% endif %}
       <a href="#main-content" class="element-invisible element-focusable">{{ 'Skip to main content'|t }}</a>
     </div>
     {{ page_top }}
     {{ page }}
     {{ page_bottom }}
     <js-bottom-placeholder token="{{ placeholder_token|raw }}">
+
+    {# Group F #14: move the audience menu ("Resources for…") out of the right
+       column and append it to the BOTTOM of the LEFT column (below the main
+       menu). CSS order can't move it — it's nested in the right-column wrapper —
+       so this relocates the node. Runs while the drawer is display:none, so
+       there is no visible flash. #}
+    <script>
+    (function () {
+      // Cap the "Resources for…" popup to the viewport so it never runs off the
+      // bottom (esp. on phones); it scrolls internally when it would overflow.
+      function sizePopup() {
+        var sub = document.querySelector('#site-header__main #audience-menu li.menu-item--open > ul.menu');
+        if (!sub) return;
+        var top = sub.getBoundingClientRect().top;
+        var avail = window.innerHeight - top - 12;      // 12px breathing room at the bottom
+        sub.style.maxHeight = Math.max(120, avail) + 'px';
+        sub.style.overflowY = 'auto';
+      }
+      function setupAudience() {
+        var aud  = document.querySelector('#site-header__main #audience-menu');
+        var left = document.querySelector('#site-header__main .site-header__bottom');
+        if (aud && left && aud.parentNode !== left) left.appendChild(aud);
+        // The visible "Resources for…" is a plain <span>; only the chevron <button>
+        // toggles the submenu. Make the whole label clickable by forwarding to it.
+        if (aud) {
+          var label = aud.querySelector('li > span');
+          var btn = aud.querySelector('.menu-item__button');
+          if (btn && !btn.dataset.audSized) {
+            btn.dataset.audSized = '1';
+            btn.addEventListener('click', function () { setTimeout(sizePopup, 0); });
+          }
+          if (label && btn && !label.dataset.audBound) {
+            label.dataset.audBound = '1';
+            label.addEventListener('click', function () { btn.click(); });
+          }
+        }
+      }
+      if (document.readyState !== 'loading') setupAudience();
+      else document.addEventListener('DOMContentLoaded', setupAudience);
+      window.addEventListener('resize', sizePopup);
+    })();
+    </script>
   </body>
 </html>

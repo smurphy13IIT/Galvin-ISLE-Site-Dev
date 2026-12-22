@@ -11,8 +11,21 @@
     @include font-sizes(16,24,24);
     padding-bottom: 0;
     @extend %global-spacing--medium;
+    // design review: NeueHaas SVG quote mark sized via width/height (was font-size glyph)
     &:before {
-      @include font-sizes(40,55,55);
+      width: rem-calc(44);
+      height: rem-calc(40);
+      @include breakpoint(medium up) {
+        width: rem-calc(61);
+        height: rem-calc(56);
+      }
+    }
+  }
+  // design review: mobile center the testimonial text + author under the quote mark
+  @media screen and (max-width: 59.3125em) {
+    blockquote,
+    .author {
+      text-align: center;
     }
   }
   .slick-slider {
@@ -91,6 +104,27 @@
       }
     }
   }
+
+  // design review 2026-09-16: below 950 — put ONE arrow on each side of the
+  // centered text (prev left / next right, was both stacked on the right), a few
+  // em above the vertical middle of the text.
+  @media screen and (max-width: 59.3125em) {
+    .slick-slider .slick-prev {
+      left: 0;
+      right: auto;
+      top: calc(50% - 3rem);   /* a few em above the vertical middle of the text
+                                  (rem, not em — the arrow's font-size is 0 here) */
+      margin-top: 0;
+      transform: translateY(-50%);
+    }
+    .slick-slider .slick-next {
+      left: auto;
+      right: 0;
+      top: calc(50% - 3rem);
+      margin-top: 0;
+      transform: translateY(-50%);
+    }
+  }
 }
 
 .prev, .next {
@@ -155,7 +189,7 @@
   display: block;
   width: rem-calc(90);
   height: rem-calc(90);
-  border-radius: 50%;
+  border-radius: 0;   // design review: square author image (was 50% circle)
   overflow: hidden;
   position: relative;
   img {
@@ -174,9 +208,13 @@
 
 .quote-text {
   font-family: $serif-alternate;
+  // design review 2026-09-16: equal left/right space below 950 so the text is
+  // centered between the two side arrows (was right-only).
+  padding-left: rem-calc(50);
   padding-right: rem-calc(50);
   @include breakpoint(medium up) {
     text-align: center;
+    padding-left: 0;
     padding-right: 0;
   }
 }

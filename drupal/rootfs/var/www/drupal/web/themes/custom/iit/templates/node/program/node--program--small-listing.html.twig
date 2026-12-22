@@ -1,10 +1,10 @@
 {% import "@oho_base/includes/oho-macros.html.twig" as oho_macros %}
 <article class='program-large-list listing-item'>
-  <div class='grid-x grid-margin-x'>
+  <div class='grid-x grid-margin-x'> 
     <div class='cell initial-12 medium-12'>
       <h2 class='h3 listing-item__title arrow-link global-spacing--medium'>
         <a href="{{ url }}">{{ node.label }}</a>
-      </h2>
+      </h2> 
     </div>
     <div class='cell initial-12 medium-4 inlnine-spans'>
       <h3 class='eyebrow'>{{ 'Program Type'|t }}</h3>
@@ -15,9 +15,15 @@
       {{ content.field_program_degrees }}
     </div>
     <div class='cell initial-12 medium-4'>
-    <h3 class='eyebrow'>{{ 'Program Modality'|t }}</h3>
+    <h3 class='eyebrow'>{{ 'Program Location'|t }}</h3>
       {{ content.field_program_modality }}
     </div>
+
+    <div class='cell initial-12 medium-4'>
+    <h3 class='eyebrow'>{{ 'Contact Us'|t }}</h3>
+      {{ content.field_contact_us }}
+    </div>
+
     {% if online or stem or f1eligible %}
       <div class='cell initial-12 medium-12'>
         <ul class="program-listing-attributes">

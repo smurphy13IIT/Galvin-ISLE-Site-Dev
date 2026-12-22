@@ -1,0 +1,64 @@
+{#
+/**
+ * Futures college program listings — exposed form.
+ * Mirrors views-exposed-form--program-listing--program-listing-block so the
+ * Futures pages get the same search/filter grid as /academics/programs, PLUS the
+ * A–Z alpha bar below it (the Futures pages keep the letter-grouped paradigm).
+ *
+ * Hidden per design (still submit-able via URL — just not shown): `school`
+ * (College or Institute — redundant, the page is already one college) and
+ * `area_of_study`. The `Department` (organization) dropdown is scoped to the
+ * college's departments by iit_form_views_exposed_form_alter().
+ */
+#}
+{% if q is not empty %}
+{{ q }}
+{% endif %}
+
+{# All / Undergraduate / Graduate tabs #}
+<div class="search-tabs search-tabs--programs global-spacing--medium">
+  {{ form.program_level }}
+</div>
+
+<div class="grid-x grid-margin-x">
+  <div class="cell initial-12 medium-12 columns">
+    <div class="listing__form__submit-container">
+      {{ form.search }}
+      {{ form.actions }}
+    </div>
+  </div>
+  <div class="cell initial-12 medium-4 columns">
+    {{ form.program_type }}
+  </div>
+  <div class="cell initial-12 medium-4 columns">
+    {{ form.program_modality }}
+  </div>
+  <div class="cell initial-12 medium-4 columns">
+    {{ form.organization }}
+  </div>
+  <div class="cell initial-12 medium-12 columns">
+    <fieldset class="listing__form__additional-filters">
+      <legend>Additional Filters</legend>
+      <div class="listing__form__additional-filters__itemwrapper">
+        {{ form.stem_designated }}
+        {{ form.f1_eligible }}
+      </div>
+      <div class="listing__form__additional-filters__footnotes">
+        <a href="/blog/benefits-stem-designated-degree">Learn more about STEM designated programs and their advantage for international students.</a>
+      </div>
+    </fieldset>
+  </div>
+
+  {# Carried but hidden (reversible: unwrap to reveal). Still functional via URL. #}
+  <div style="display:none;">
+    {{ form.school }}
+    {{ form.area_of_study }}
+  </div>
+
+  {{ form|without('program_level', 'ol', 'search', 'program_type', 'program_modality', 'area_of_study', 'school', 'organization', 'actions', 'stem_designated', 'f1_eligible', 'alpha') }}
+</div>
+
+{# A–Z alpha bar BELOW the filter grid. #}
+<div class="alpha-filter alpha-filter--programs">
+  {{ form.alpha }}
+</div>

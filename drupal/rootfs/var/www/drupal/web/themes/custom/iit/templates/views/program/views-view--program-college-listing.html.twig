@@ -1,0 +1,46 @@
+{#
+/**
+ * Futures college program listings (Tech / Design / Professional).
+ * View-level template — serves all 3 page displays (tech_futures/design_futures/
+ * professional_futures). Mirrors views-view--program-listing--program-listing-block
+ * so the .listing/.listing-programs chrome + the A–Z .alpha-filter bar are styled by
+ * the existing compiled theme.css (no SCSS build needed).
+ */
+#}
+{%
+  set classes = [
+    dom_id ? 'js-view-dom-id-' ~ dom_id,
+    'listing listing-programs listing-programs--college global-spacing--large',
+  ]
+%}
+<div{{ attributes.addClass(classes) }}>
+  {{ title_prefix }}
+  {{ title_suffix }}
+
+  <div class="listing__form listing__form--programs listing__form--college">
+    <div class="grid-container">
+      {{ exposed }}
+    </div>
+  </div>
+
+  {{ header }}
+
+  {{ attachment_before }}
+
+  <div class='grid-container'>
+    {{ rows }}
+    {{ empty }}
+    {{ pager }}
+  </div>
+
+  {{ attachment_after }}
+  {{ more }}
+
+  {% if footer %}
+    <footer>
+      {{ footer }}
+    </footer>
+  {% endif %}
+
+  {{ feed_icons }}
+</div>

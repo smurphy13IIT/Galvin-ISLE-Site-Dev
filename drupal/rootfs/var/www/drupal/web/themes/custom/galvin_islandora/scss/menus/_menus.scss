@@ -5,11 +5,12 @@
 ////
 /// All Breakpoints
 /// ---------------
+
 .main-menu {
     li,
     a,
     span {
-        display: block;
+        display: inline;
     }
 
     a,
@@ -118,17 +119,18 @@
 /// -----------------
 @mixin large-main-menu() {
     .main-menu {
-        &:before {
-            content: "";
-            display: block;
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            left: -100vw;
-            width: 250vw;
-            top: 0;
-            background: $primary-color;
-        } /// All Levels
+        //&:before {
+        //   content: "";
+        //   display: block;
+        //    position: absolute;
+        //    width: 100%;
+        //    height: 100%;
+        //    left: -100vw;
+        //    width: 250vw;
+        //    top: 0;
+        //background: $primary-color;
+        //    background: #ffffffd9;
+        //} /// All Levels
         /// ----------
         ul {
             display: flex;
@@ -136,10 +138,14 @@
         }
 
         li {
+            &:after {
+                content: "|";
+            }
+
             &:hover {
                 > a,
                 > span {
-                    background-color: #610000;
+                    text-decoration: dotted;
                 }
 
                 > ul {
@@ -150,9 +156,17 @@
 
         a,
         span {
-            padding: rem-calc(13 20);
-            text-align: center;
-            background-color: $primary-color;
+            background: none;
+            font-weight: 300;
+            padding: 0;
+            line-height: 18px;
+            font-size: 16px;
+            text-decoration: underline;
+            padding: 0 0.5em 0 0.75em;
+
+            //padding: rem-calc(13 20);
+            //text-align: center;
+            //background-color: $primary-color;
         } /// Second Level
         /// ------------
         ul {
@@ -204,6 +218,8 @@
 /// All Breakpoints
 /// ---------------
 .audience-menu {
+   
+    display: block;
     a,
     li,
     span {
@@ -217,6 +233,13 @@
 
     span {
         cursor: default;
+    }
+    
+    .audience-menu-dropdown {
+        display: none;
+        &.audience-menu-open {
+            display: block;
+        }
     }
 }
 
@@ -281,6 +304,15 @@
 /// -----------------------
 @mixin large-audience() {
     .audience-menu {
+display: block;
+
+        #audience-menu-dropdown {
+            display: none;
+            &.audience-menu-open {
+                display: block;
+            }
+        }
+        
         /// All Levels
         /// ----------
         &.accessible-menu .menu-item__button {
@@ -303,10 +335,28 @@
         ul {
             display: flex;
             border: none;
+            
+            &.menu--level-1 {
+                overflow-y: scroll;
+               max-height: 22rem !important;
+                width: auto;
+                        max-width: 167px;
+            }
         }
 
         > ul > li {
-            width: rem-calc(175);
+            //width: rem-calc(175);
+            
+            a {
+                   font-size: 14px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+    border: 0 !important;
+                text-decoration: underline;
+                &:hover {
+                    text-decoration: red dotted;
+                }
+            }
         }
 
         li {
@@ -337,10 +387,10 @@
 
             &:hover,
             &:focus {
-                background-color: $white;
+                //background-color: $white;
 
                 > a {
-                    background-color: $white;
+                  //  background-color: $white;
                     color: $black;
                 }
 
@@ -352,10 +402,17 @@
 
         a,
         span {
-            padding: rem-calc(10.5 18 15 18);
+           // padding: rem-calc(10.5 18 15 18);
 
-            font-size: rem-calc(16);
+            //font-size: rem-calc(16);
 
+            padding: 0.875rem 0;
+        text-align: left;
+        font-size: 0.9375rem;
+        position: relative;
+        font-weight: 600;
+        color: #222222;
+            
             &:hover {
                 text-decoration: none;
                 span:after {
@@ -383,7 +440,7 @@
         } /// Top Level
         // -----------
         > ul {
-            max-height: rem-calc(46);
+           // max-height: rem-calc(46);
             &:hover,
             &:focus {
                 box-shadow: 0 1px 4px 0 rgba(0, 0, 0, 0.22);
@@ -410,17 +467,17 @@
             border-bottom: rem-calc(2) dashed $light-gray;
         }
 
-        ul ul {
-            z-index: 1;
-            right: 0;
-            display: none;
-            min-width: rem-calc(175);
-            background-color: $white;
+      //  ul ul {
+        //    z-index: 1;
+          //  right: 0;
+         //display: none;
+          //  min-width: rem-calc(175);
+        //    background-color: $white;
 
-            li {
+            li:not(menu-item--expanded) {
                 display: block;
                 margin: 0;
-                padding: rem-calc(0 18);
+                //padding: rem-calc(0 18);
             }
 
             a {
@@ -434,19 +491,39 @@
                     color: $primary-color;
                 }
             }
-        }
+        
     }
 }
 
 //Utility Menu
-.utility-menu {
+#nh #ho .site-header__main #utility-menu,
+.block-galvin-islandora-iitedumainmenu {
+    a {
+        //padding-top: 8px;
+        //padding-bottom: 8px;
+        //padding-left: 30px;
+        //padding-right: 30px;
+        //font-size: 14px;
+        //font-family: $sans-serif;
+        
+         padding: 8px 0px;
+            font-size: 14px;
+            text-align: left;
+            position: relative;
+            color: #222;
+            font-weight: bold;
+            text-decoration: underline;
+    }
+
+
     a,
     li {
         display: block;
+        width: 100%;
     }
 
     a {
-        font-family: $sans-serif;
+        
     }
 
     a[href*="my.iit.edu"] {
@@ -462,13 +539,14 @@
             font-size: rem-calc(13);
         }
     }
+
 }
 
 /// Condensed Utility Menu
 /// ---------------------------
 @mixin condensed-utility() {
     .utility-menu {
-        background: $dark-gray;
+        //background: $dark-gray;
 
         li + li a:before {
             content: "";
@@ -501,25 +579,28 @@
     }
 }
 
-/// Large Utility Menu
+/// Large Utility, IIT Menus
 /// --------------------
 @mixin large-utility() {
-    .utility-menu {
+    .utility-menu,
+    .block-galvin-islandora-iitedumainmenu {
         ul.menu {
             display: flex;
         }
 
         li {
             position: relative;
+            width: 100%;
         }
 
         a {
-            padding: 0 1em;
-            line-height: 1;
+            padding: 8px 0px;
+            font-size: 14px;
+            text-align: left;
+            position: relative;
+            color: #222;
             font-weight: bold;
-            font-size: rem-calc(16);
-            color: #fff;
-            padding: rem-calc(10 15);
+            text-decoration: underline;
         }
     }
 }
@@ -828,7 +909,7 @@
         &--open {
             > .menu-item__button:before {
                 color: $brand-gray;
-                               content: "\f107";
+                content: "\f107";
             }
         }
     } /// Mobile
@@ -865,7 +946,7 @@
                 font-weight: 900;
 
                 .sidebar-menu-open & {
-                                 content: "\f106";
+                    content: "\f106";
                 }
             }
 

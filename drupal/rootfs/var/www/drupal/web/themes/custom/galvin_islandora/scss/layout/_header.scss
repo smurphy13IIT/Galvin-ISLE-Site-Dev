@@ -8,15 +8,16 @@
 /// @type Number
 $mobile-header-height: rem-calc(62);
 //$desktop-header-height: rem-calc(250);
-$desktop-header-height: rem-calc(240);
+$desktop-header-height: rem-calc(225);
 
 /// Header Styles
 /// -------------
 .site-header {
-    height: rem-calc(76);
+    //height: rem-calc(76);
     background: $white;
     position: relative;
     z-index: 13;
+    height:14.0625rem;
 
     @include breakpoint(large) {
         height: $desktop-header-height !important;
@@ -28,10 +29,19 @@ $desktop-header-height: rem-calc(240);
         right: rem-calc(20);
         top: rem-calc(60);
     }
+
+    #new2 {
+        box-shadow: none;
+        border-bottom: none;
+        background: transparent;
+        #new2 #new2-inner {
+            height: 205px;
+        }
+    }
 }
 
 .site-header__sticky-container {
-    height: $mobile-header-height !important;
+    height: $mobile-header-height;
     background-color: $white;
     position: relative;
     z-index: 5;
@@ -46,7 +56,7 @@ $desktop-header-height: rem-calc(240);
     }
 
     // All ULs and LIs in the header (all menu items) need these rules set.
-    ul {
+    ul:not(.contextual-links) {
         margin: 0;
         padding: 0;
         list-style: none;
@@ -59,6 +69,7 @@ $desktop-header-height: rem-calc(240);
 
     .site-header__logo {
         display: none; /// there are condensed and large logos, we unhide the appropriate one within each mixin
+        //display: block;
     }
 
     @include breakpoint(medium down) {
@@ -121,6 +132,10 @@ $desktop-header-height: rem-calc(240);
 /// or site-wide by editing the page_classes array in layouts/page.html.twig.
 .site-header__sticky-container.sticky-header {
     position: fixed;
+    z-index: 10;
+    top: 0;
+    transition: transform 250ms ease-in-out;
+    width: 100%;
 }
 
 .fixed-header {
@@ -192,9 +207,9 @@ $desktop-header-height: rem-calc(240);
     }
 
     .site-header__logo--condensed {
-        display: block;
-        padding-top: rem-calc(10);
-        max-width: rem-calc(340); // max-width: 20rem;
+        display: flex;
+        padding-top: rem-calc(19);
+        max-width: rem-calc(170);
     }
 
     .hours-block-header {
@@ -333,7 +348,7 @@ $desktop-header-height: rem-calc(240);
 /// Large Header
 /// --------------
 @mixin large-header() {
-    border-top: rem-calc(60) solid $brand-gray;
+  //  border-top: rem-calc(60) solid $brand-gray;
 
     .site-header__logo--large {
         max-width: rem-calc(640);
@@ -382,15 +397,15 @@ $desktop-header-height: rem-calc(240);
     /// Top Menu Area
     /// -------------
     .site-header__top {
-        position: absolute;
-        top: rem-calc(-60);
-        right: 0;
+        position: relative;
+        //top: rem-calc(-60);
+        //right: 0;
         display: flex;
-        z-index: 2;
-        align-items: center;
-        width: 100%;
-        justify-content: flex-end;
-        padding: rem-calc(10 0);
+        //z-index: 2;
+        //align-items: center;
+        //width: 100%;
+        //justify-content: flex-end;
+       // padding: rem-calc(10 0);
 
         .site-header__top__inner,
         .site-header__top__inner > div {
@@ -403,6 +418,64 @@ $desktop-header-height: rem-calc(240);
         }
     }
 }
+
+
+
+// ══ Design review: hamburger drawer redesign (ported from compiled theme.css) ══
+// High-specificity + !important beat iit-new-header-nav.css (loaded AFTER theme.css
+// at runtime). Kept in theme.css output for reliable Drupal ?query cache-bust.
+
+// Top-bar "Request Info | Visit | Apply" links → 16px (.cell = 3,1,0 beats
+// iit-new-header-nav.css #nh #ho #lin {18px}).
+#nh #ho #lin.cell {
+  font-size: 16px;
+}
+#nh #ho #lin .btnx {
+  font-size: 16px;
+}
+
+// Drawer OPEN (fade in): width matches closed state so it doesn't jump.
+//body #nh #ho #site-header__main{
+ //&.mobile-menu-open {
+  //width: min(440px, 96vw) !important;
+  //max-width: 440px;
+  //opacity: 1;
+  //visibility: visible;
+  //transition: opacity 0.6s cubic-bezier(0.82, 0.06, 0.14, 0.97), visibility 0s linear 0s;
+  //  }}
+// Drawer CLOSED (fade out): always display:flex so opacity can transition;
+// same width as open so the right-anchored panel doesn't snap on close.
+//body #nh #ho #site-header__main {
+//  display: flex !important;
+//  width: min(440px, 96vw) !important;
+//  max-width: 440px;
+  //opacity: 0;
+  //visibility: hidden;
+  //transition: opacity 0.6s cubic-bezier(0.82, 0.06, 0.14, 0.97), visibility 0s linear 0.6s;
+//}
+// Inner layout constant open/closed (no 8px content jump on close).
+body #nh #ho #site-header__main .site-header__main__inner {
+  display: flex;
+  flex-flow: row wrap;
+  align-items: flex-start;
+  padding-top: 8px;
+}
+// column order: search full-width on top; main menu LEFT, utility/audience RIGHT.
+#nh #ho .site-header__main .site-search        { order: 0; flex: 0 0 100%; }
+#nh #ho .site-header__main .site-header__bottom { order: 1; flex: 0 0 56%; min-width: 0; box-sizing: border-box; padding-right: 10px; }
+#nh #ho .site-header__main .site-header__top    { order: 2; flex: 0 0 44%; min-width: 0; box-sizing: border-box; }
+
+// hamburger "Menu" label → weight 400, smaller.
+#nh #ho .mobile-menu-button {
+  font-weight: 400 !important;
+  font-size: 0.8em !important;
+}
+// scale condensed header logo to 80% (left-anchored).
+#nh #ho .site-header__logo--condensed img {
+  //transform: scale(0.8);
+  //transform-origin: left center;
+}
+
 
 // ------ Small overrides for Mobile
 body {

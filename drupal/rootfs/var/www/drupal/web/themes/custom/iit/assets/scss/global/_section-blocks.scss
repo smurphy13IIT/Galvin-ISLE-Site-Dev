@@ -3,8 +3,9 @@
 /// Styles for sections blocks.
 ////
 
-section:not(.grid-container, .section--program-detail-intro, .section--checkerboard, [class="clearfix"], .section--detail-page-image, .hero--colleges) {
+section:not(.grid-container, .section--program-detail-intro, .section--checkerboard, [class="clearfix"], .section--detail-page-image, .hero--colleges, .hero--no-img, .section--wysiwyg) {
   min-width: 100%;
+  min-height: 205px;
   width: 100%;
   overflow: hidden;
 }
@@ -114,6 +115,46 @@ section [class*='block-grid-'] > li {
   }
 }
 
+// "Explore More News" links only fill ~127px, but the generic section rule
+// forces min-height:205px -> ~83px of empty slack below the links. Drop it.
+.section--tags.global-spacing--xlarge {
+  min-height: 0;
+}
+
+// A section whose grid-container has NO visible content — either empty
+// (<div class="grid-container"> </div>, e.g. directory profiles / blog) or holding
+// only a leftover <style>/<script> (e.g. /financial-aid) — was still reserving the
+// generic min-height:205px + spacing -> a big empty band. Collapse those sections.
+// :has() is dynamic, so if JS later injects content the section un-collapses.
+// (also a <section> with no element descendants at all, e.g. /blog — :not(:has(*))
+// rather than :empty, which Chrome won't match when whitespace/comments are present)
+section:not(:has(*)),
+section:has(> .grid-container):not(:has(> .grid-container > :not(style):not(script))) {
+  min-height: 0 !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+// design review: the HP CTAs section content is short; the generic min-height:205px
+// leaves empty slack below it -> drop it. Also tighten the gap to the cards below
+// (margin-bottom was 80px from global-spacing--large).
+.section--home-ctas.global-spacing--large {
+  min-height: 0;
+  margin-bottom: 20px;
+}
+
+// The gray background section right after "Explore More News" (.section--tags)
+// used padding-top for its top spacing, which can't collapse with the tags
+// section's margin-bottom -> a doubled gap. Use margin-top (collapses) for the
+// inter-section gap, plus a small padding-top so the heading isn't flush to the
+// gray edge.
+.section--tags + .section--background {
+  padding-top: rem-calc(40);
+  @include margins-top($spacing--large, $spacing--xxlarge, $spacing--xxxlarge);
+}
+
 /// ----- Adjacent background sections need to blend together
 
 /// spacing
@@ -152,14 +193,8 @@ section [class*='block-grid-'] > li {
 }
 
 // --- Homepage Upper Content Spacing
-.section--home-ctas,
-.page--home .section--cards {
-  .grid-container {
-    @include breakpoint(large up) {
-      @include column-indent;
-    }
-  }
-}
+// (column-indent removed: homepage cards/CTA sections align to the content rail
+//  — logo <-> hamburger — like everything else, not the extra one-column indent.)
 
 .section--home-ctas {
   h2,

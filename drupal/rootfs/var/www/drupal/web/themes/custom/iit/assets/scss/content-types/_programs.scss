@@ -244,6 +244,13 @@
   }
 }
 
+// program-detail meta item values (.h4 spans, arrow-link or not).
+// !important on weight to beat the global `h4, .h4 { font-weight: 700 !important }`.
+.program-detail__meta__item__row .h4 {
+  font-weight: 500 !important;
+  font-size: 19px;
+}
+
 /// ------ Large List specifics
 .home-tab-panel label {
   @include show-for-sr;

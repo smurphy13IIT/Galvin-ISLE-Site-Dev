@@ -39,7 +39,11 @@
 }
 
 /// Sticky
-.page:not(.page--school-subsection) .sticky-header {
+/// School pages included: the new header is condensed on every page (the old
+/// school-page large-header exception broke the new header on school pages).
+/// Two selectors keep the original specificity (0,3,0) on every page.
+.page:not(.page--school-subsection) .sticky-header,
+.page.page--school-subsection .sticky-header {
   @include breakpoint(large) {
     @include condensed-header;
     @include condensed-main-menu;
@@ -47,17 +51,5 @@
     @include condensed-accessible-menu;
     @include condensed-utility;
     @include condensed-search;
-  }
-}
-
-/// School page needs special treatment for the nav
-.page--school-subsection .sticky-header {
-  @include breakpoint(large) {
-    @include large-header;
-    @include large-main-menu;
-    @include large-audience;
-    @include large-accessible-menu;
-    @include large-utility;
-    @include large-search;
   }
 }

@@ -1,6 +1,6 @@
 ////
 /// @group components
-/// Styles for breadcrumbs.
+/// Styles for breadcrumbs. (redeploy-sync-nudge)
 ////
 
 /// Base Breadcrumbs
@@ -109,4 +109,27 @@
 
 .hero.hero--no-img .breadcrumbs .active {
   color: $text-color;
+}
+
+/* ── design review G item 18: remove the orange→gray decorative line under the
+   hero copy (the .breadcrumbs ::before orange + ::after gray line). Hero only. ── */
+.hero .breadcrumbs::before,
+.hero .breadcrumbs::after,
+.hero-breadcrumbs .breadcrumbs::before,
+.hero-breadcrumbs .breadcrumbs::after {
+  display: none;
+}
+/* G item 17: breadcrumbs relocated below the header image — hug the image
+   (collapse the hero's 100px section margin) + rail-aligned; keep normal
+   spacing before content. */
+.hero:has(+ .hero-breadcrumbs) {
+  margin-bottom: 0;
+}
+.hero-breadcrumbs {
+  padding-top: 28px;
+  padding-bottom: 2.5rem;
+}
+.hero-breadcrumbs .breadcrumbs {
+  margin-top: 0;
+  margin-bottom: 0;
 }

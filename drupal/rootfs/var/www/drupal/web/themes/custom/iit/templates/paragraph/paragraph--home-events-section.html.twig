@@ -1,4 +1,6 @@
-{% if event_listing %}
+{# Only render when there are actual (non-past) events — the rendered field
+   leaves empty wrapper markup after past events are removed, which is truthy. #}
+{% if event_listing|striptags|trim is not empty %}
   <section class="grid-container global-spacing--large section--events-feature sequence-anim-parent">
     <div class='global-spacing--small'>
       {% include '@iit/includes/lined-section-heading.html.twig' with {

@@ -6,8 +6,7 @@ global:
       assets/js/dist/app.css: {}
       assets/css/theme.css: {}
   js:
-   assets/js/dist/app.js: {}
+    assets/js/dist/app.js: {}
   dependencies:
     - core/drupal
     - core/jquery
-    - core/modernizr

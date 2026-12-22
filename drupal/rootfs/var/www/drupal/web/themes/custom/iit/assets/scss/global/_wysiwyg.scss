@@ -89,6 +89,7 @@ h4 span::after {
     width: 100%;
 
     &:after {
+      display: none;
       content: "";
       height: rem-calc(1);
       background: $accent-yellow;
@@ -214,6 +215,36 @@ figure.obj-right {
   }
   + figcaption {
     display: block;
+  }
+}
+
+// design review 2026-10-29: while a video waits for cookie consent, Klaro's prompt
+// placeholder (inline 854x480, from the iframe) stacked on top of the 16:9 ::after
+// spacer, leaving white space under the prompt (947px tall box on /stuart/givenow).
+// Lay the placeholder over the spacer at 16:9; it only grows when the prompt needs
+// more room (phones). After consent Klaro hides it (inline display: none).
+.video-embed-field-responsive-video {
+  > [data-type="placeholder"] {
+    display: flex;
+    flex-direction: column;
+    max-width: none !important; // Klaro's inline 854px
+    height: auto !important; // Klaro's inline 480px
+    aspect-ratio: 16 / 9;
+    margin-bottom: -56.25%; // the ::after spacer's height
+    > .klaro {
+      display: flex;
+      flex: 1 0 auto;
+      flex-direction: column;
+      height: auto;
+      .context-notice {
+        flex: 1 0 auto;
+        flex-wrap: nowrap; // keep the button under the text in a short box
+        height: auto;
+      }
+    }
+  }
+  &::after {
+    pointer-events: none; // the spacer now lies over the prompt
   }
 }
 

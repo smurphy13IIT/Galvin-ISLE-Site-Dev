@@ -61,6 +61,11 @@ GLOBAL HERO STYLES
   }
 }
 
+// Hide the eyebrow (section label) in heroes.
+.hero .eyebrow {
+  display: none;
+}
+
 .hero__media {
   display: block;
   width: 100%;
@@ -153,7 +158,7 @@ GLOBAL HERO STYLES
   bottom: 0;
   left: 0;
   background: $hero-overlay;
-  opacity: 0.75;
+  opacity: 0.50;   // design review 2026-09-08: lighter hero overlay (was 0.75)
 
   @include breakpoint(small down) {
     display: none;
@@ -167,10 +172,21 @@ BASIC HERO With Image *Most Common* (No masking) -- Most effective with Title, a
 .hero--no-img {
   background: $hero-background-fallback;
   @include paddings-top(30,40,80);
-  @include paddings-bottom(30,40,80);
+  padding-bottom: rem-calc(40);   // gap below hero content so following content (incl. descenders) clears the title
   margin-bottom: 0;
   height: auto;
   max-height: none;
+  // No-img heroes sit under the transparent, absolutely-positioned site header.
+  // Pad the top enough to clear the header and let the hero grow downward, so a
+  // multi-line title never tucks its first line behind the header. (This block
+  // must follow paddings-top so its padding-top wins at desktop widths.)
+  @include breakpoint(medium up) {
+    min-height: 405px;
+    align-items: flex-end;
+    // was rem-calc(195)=12.1875rem; +15px top room so bottom-anchored content
+    // (e.g. event time top line) isn't clipped at exact-fit height
+    padding-top: rem-calc(210);
+  }
   .breadcrumbs,
   .eyebrow {
     text-shadow: none;
@@ -282,6 +298,12 @@ HERO VIDEO IMAGE WITH PARALLAX
 
   .hero--no-img {
     padding-top: 0;
+    // design review 2026-10-29: this hero follows the school header hero, not the
+    // site header, so drop the 405px minimum (meant for heroes under the site
+    // header) and let the title sit right below the image, as on live.
+    @include breakpoint(medium up) {
+      min-height: 0;
+    }
   }
 }
 .hero--colleges {
@@ -305,8 +327,24 @@ HERO VIDEO IMAGE WITH PARALLAX
 }
 .page--school .hero--colleges {
   max-height: none;
+  // design review 2026-10-02: same height as the homepage hero (16:9 of the
+  // page width) instead of the image's own ratio capped at 72vh; the image
+  // fills + crops like the interior heroes.
   @include breakpoint(large up) {
-    max-height: 72vh;
+    aspect-ratio: 16 / 9;
+    .hero__media {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 50% 50%;
+      }
+    }
   }
   .hero__overlay {
     @include breakpoint(medium down) {
@@ -316,6 +354,28 @@ HERO VIDEO IMAGE WITH PARALLAX
 }
 .page--school .hero--no-img {
   padding: 0;
+}
+// design review 2026-10-29: school subpages (e.g. /stuart/admission-aid) get the
+// same header height as every other page (16:9 of the page width, like /elevate
+// and the school landing pages above). Desktop only; mobile is unchanged.
+.page--school-subsection .hero--colleges {
+  @include breakpoint(large up) {
+    max-height: none;
+    aspect-ratio: 16 / 9;
+    .hero__media {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 50% 50%;
+      }
+    }
+  }
 }
 
 .hero--img,
@@ -405,8 +465,124 @@ HERO VIDEO IMAGE WITH PARALLAX
     }
   }
   .hero__overlay {
-    background-image: linear-gradient(180deg, rgba(0,0,0,0.00) 18%, rgba(0,0,0,0.75) 56%);
+    background-image: linear-gradient(0deg, rgba(51,51,51,1) 0%, rgba(255,255,255,0.020045518207282953) 80%);
     opacity: .94;
     display: block;
+  }
+}
+
+/* ── Fix: interior hero with image/video was collapsing to the generic
+   section:not(...) min-height:205px (its <img> is position:absolute, so no
+   in-flow height) → the hero image + title were clipped to a 205px sliver.
+   Give it a real height at desktop and make the media/image fill it, like the
+   homepage hero (.hero--home) does. Excludes the homepage + colleges heroes
+   which have their own height rules. ── */
+@media print, screen and (min-width: 59.375em) {
+  .hero--img:not(.hero--home):not(.hero--colleges),
+  .hero--video:not(.hero--home):not(.hero--colleges) {
+    // design review 2026-10-02: same height as the homepage hero (its 1280x720
+    // poster shown full width = 16:9 of the page width) on every page; was
+    // calc(100vh - 250px), which tracked window HEIGHT instead of width.
+    aspect-ratio: 16 / 9;
+    min-height: auto;
+    max-height: none;
+  }
+  .hero--img:not(.hero--home):not(.hero--colleges) .hero__media,
+  .hero--video:not(.hero--home):not(.hero--colleges) .hero__media {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: auto;
+    bottom: 0;
+    width: 100%;   /* design review 2026-09-08: interior hero image FULL width (was 80% centered) */
+    height: 100%;
+  }
+  .hero--img:not(.hero--home):not(.hero--colleges) .hero__media img,
+  .hero--video:not(.hero--home):not(.hero--colleges) .hero__media img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 50%;
+  }
+  /* design review 2026-09-16: the hero VIDEO should fill + crop (object-fit:cover)
+     exactly like the img poster — same ratio, overflow hidden — instead of sitting
+     at its natural aspect and overflowing the hero. */
+  .hero--video:not(.hero--home):not(.hero--colleges) .hero__media .video-feature {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+  .hero--video:not(.hero--home):not(.hero--colleges) .hero__media .video-feature video,
+  .hero--video:not(.hero--home):not(.hero--colleges) .hero__media video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 50%;
+  }
+}
+
+/* ── design review 2026-09-16: keep the interior hero's title OVERLAID on the
+   image at mobile too. Below 950px the hero was stacking the title BELOW the
+   image (media in-flow + content static). Mirror the desktop treatment: fill the
+   hero with the image, give it a height, overlay the content at the bottom, show
+   the gradient, and use white text. Excludes the home + colleges heroes. ── */
+@include breakpoint(small down) {
+  .hero--img:not(.hero--home):not(.hero--colleges),
+  .hero--video:not(.hero--home):not(.hero--colleges) {
+    position: relative;
+    min-height: 60vh;
+    // keep the SAME bottom margin below 950 as above it (global-spacing--xlarge
+    // otherwise drops from 100px to 50px at mobile).
+    margin-bottom: rem-calc($spacing--xxxlarge);
+
+    .hero__media {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      height: 100%;
+
+      img {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 50% 50%;
+      }
+    }
+
+    .hero__content {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      flex-direction: column;
+      // match the desktop content bottom padding ($spacing--large) so the title
+      // sits the same distance from the image bottom above and below 950.
+      padding-bottom: rem-calc($spacing--large);
+
+      h1,
+      p {
+        color: #fff;
+        text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+      }
+    }
+
+    .hero__overlay {
+      display: block;
+    }
   }
 }

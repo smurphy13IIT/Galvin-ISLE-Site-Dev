@@ -24,9 +24,9 @@
 
   .menu-item--active-trail > a {
     // Always use the active trail color.
-    text-decoration: underline;
+    text-decoration: none;
   }
-  
+
   ul ul {
     display: none;
   }
@@ -51,7 +51,7 @@
     > ul > li + li a {
       border-top: rem-calc(1) solid $medium-gray;
     }
-    
+
     li.menu-item--open + li a:before,
     li.menu-item--open li:first-child a:before {
       display: none;
@@ -139,12 +139,12 @@
         min-width: 16rem;
         background-color: $gray;
         padding: rem-calc(10 30);
-        
+
         li:hover > a {
           color: $accent-yellow;
           background: none;
         }
-        
+
         li:not(:last-child) a {
           border-bottom: rem-calc(1) solid rgba( $gray--light, .14 );
           margin-bottom: rem-calc(5);
@@ -157,7 +157,7 @@
           font-size: rem-calc(16);
           font-weight: normal;
           background: none;
-          
+
           &:focus {
             color: $accent-yellow;
           }
@@ -167,3 +167,24 @@
   }
 }
 /// -----------
+
+// ══ Design review: drawer main-menu (ported from compiled theme.css) ══
+#nh #ho .site-header__main #main-menu.main-menu { background: transparent; }
+// plain links in drawer left column — hide expand chevrons; no right padding.
+#nh #ho .site-header__main #main-menu .menu-item__button { display: none; }
+#nh #ho .site-header__main #main-menu ul.menu > li > a { padding-right: 0; }
+// drop the border-top/bottom rules between items ("no horizontal rules").
+#nh #ho .site-header__main #main-menu a { border-top: 0 !important; border-bottom: 0 !important; }
+// tighter rhythm + drop drawer menu type to 14px across main + utility columns.
+#nh #ho .site-header__main #main-menu a,
+#nh #ho .site-header__main #utility-menu a {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  font-size: 14px;
+}
+#nh #ho .site-header__main #main-menu a { font-weight: 600; }
+#nh #ho .site-header__main #main-menu {
+  animation-duration: 1.5s;
+  animation-iteration-count: 1;
+  animation-timing-function: cubic-bezier(0.82, 0.06, 0.14, 0.97);
+}

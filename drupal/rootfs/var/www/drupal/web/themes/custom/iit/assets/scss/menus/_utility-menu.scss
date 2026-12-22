@@ -85,3 +85,8 @@
     }  
   }
 }
+
+// ══ Design review: drawer utility-menu flatten (ported from compiled theme.css) ══
+#nh #ho .site-header__main #utility-menu.utility-menu { background: transparent; }
+#nh #ho .site-header__main #utility-menu.utility-menu,
+#nh #ho .site-header__main #utility-menu.utility-menu a { color: #000; }

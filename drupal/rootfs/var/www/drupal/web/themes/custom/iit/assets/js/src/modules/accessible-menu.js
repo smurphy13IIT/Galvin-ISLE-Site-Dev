@@ -71,49 +71,49 @@ export default class AccessibleMenu extends ComponentBase {
   /**
    * Add the accessible menu behaviors or each menu.
    */
-  init() {
-    this.items.forEach(menu => {
-      menu.querySelectorAll(this.options.hasItemsSelector).forEach(menuLink => {
-        // Create the open and close text for each button from the link text.
-        const openText = menu.openText.replace(
-          this.options.regex,
-          menuLink.innerHTML,
-        );
-        const closeText = menu.closeText.replace(
-          this.options.regex,
-          menuLink.innerHTML,
-        );
+init() {
+  this.items.forEach(menu => {
+    menu.querySelectorAll(this.options.hasItemsSelector).forEach(menuLink => {
+      // Create the open and close text for each button from the link text.
+      const openText = this.options.openText.replace(
+        this.options.regex,
+        menuLink.innerHTML,
+      );
+      const closeText = this.options.closeText.replace(
+        this.options.regex,
+        menuLink.innerHTML,
+      );
 
-        // The menu item's ul.
-        const ul = menuLink.parentElement.querySelector('ul');
+      // The menu item's ul.
+      const ul = menuLink.parentElement.querySelector('ul');
 
-        // Create the button and add the class toggle and update the button text
-        // on click.
-        const button = this.createButton(openText);
-        button.addEventListener('click', event => {
-          event.preventDefault();
-          menuLink.parentElement.classList.toggle(this.options.openClass);
-          button.innerHTML =
-            button.innerHTML === openText ? closeText : openText;
+      // Create the button and add the class toggle and update the button text
+      // on click.
+      const button = this.createButton(openText);
+      button.addEventListener('click', event => {
+        event.preventDefault();
+        menuLink.parentElement.classList.toggle(this.options.openClass);
+        button.innerHTML =
+          button.innerHTML === openText ? closeText : openText;
 
-          /**
-           * Emit a 'toggle' event on all every button click.
-           *
-           * @event AccessibleMenu#toggle
-           * @type {string} state
-           *   The current state of the menu item, either 'open' or 'closed'.
-           */
-          this.emit('toggle', {
-            event,
-            clicked: button.innerHTML === openText,
-          });
+        /**
+         * Emit a 'toggle' event on all every button click.
+         *
+         * @event AccessibleMenu#toggle
+         * @type {string} state
+         *   The current state of the menu item, either 'open' or 'closed'.
+         */
+        this.emit('toggle', {
+          event,
+          clicked: button.innerHTML === openText,
         });
-
-        // Add the button before the ul.
-        menuLink.parentElement.insertBefore(button, ul);
       });
+
+      // Add the button before the ul.
+      menuLink.parentElement.insertBefore(button, ul);
     });
-  }
+  });
+}
 
   /**
    * Create the button to insert.

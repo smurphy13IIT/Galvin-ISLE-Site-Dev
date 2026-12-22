@@ -69,21 +69,32 @@
     }
   }
 
-  &__contact,
-  &__campus,
-  &__web-links {
-    a:before {
-      font-family: $font-awesome !important;
-      content: "\f105";
-      //content: fa-content($fa-var-angle-right);
-      color: $secondary-color;
-      margin-right: rem-calc(5);
-      font-weight: 900;
+  &__contact-column,
+  &__campus-column {
+    @include breakpoint(medium up) {
+      border-right:1px solid #fff;
     }
-  }
+    //a:before {
+      //font-family: $font-awesome !important;
+      //content: "\f105";
+      //content: fa-content($fa-var-angle-right);
+      //color: $secondary-color;
+      //margin-right: rem-calc(5);
+      //font-weight: 900;
+    }
+  
+   &__contact,
+  &__weblinks {
+    @include breakpoint(medium up) {
+      //padding-left:2em;
+    }
+    }
+  
+
 
     ul {
         list-style-type: none;
+      padding: 0;
     }
     
   .phone {
@@ -96,11 +107,37 @@
   }
 
   &__social-media-column {
-      @include social-media-links;
+   //   @include social-media-links;
     @include breakpoint(medium) {
       display: flex;
       justify-content: flex-end;
-    }
+    }}
+    
+     &__social-media {
+    padding-top: 2em;
+       
+       .social-media {
+             margin: 0;
+    padding: 0;
+    list-style: none;
+         
+         
+         
+         li {
+           display: inline-block;
+           
+           &:not(:last-child) {
+             margin-right: 0.625em;
+           }
+           
+           a { display: block;
+    transition: color 250ms ease-in-out;
+    font-size: 1.6875rem;
+             line-height: 1;}
+         }
+       }
+  }
+
   }
     
     .eyebrow {
@@ -112,5 +149,5 @@
   font-family: $sans-serif;
   line-height: 1.3;
     }
-}
+  
 

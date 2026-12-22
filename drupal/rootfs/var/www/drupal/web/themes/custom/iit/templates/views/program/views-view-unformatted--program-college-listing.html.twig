@@ -1,0 +1,28 @@
+{#
+/**
+ * Futures college program listings — grouped rows.
+ * Renders the A/B/C letter-group header as .alpha-row (styled in _listings.scss),
+ * one per grouping value (first letter of field_sort_by). Copied from
+ * views-view-unformatted--program-listing--program-listing-block.
+ */
+#}
+{% if title %}
+  <div class="alpha-row">
+    <span class="alpha-row__title">{{ title }}</span>
+  </div>
+{% endif %}
+{% for row in rows %}
+  {%
+    set row_classes = [
+      default_row_class ? 'views-row',
+    ]
+  %}
+  {% set row_attributes = row.attributes.addClass(row_classes)|render %}
+  {% if row_attributes %}
+    <div{{ row_attributes }}>
+      {{ row.content }}
+    </div>
+  {% else %}
+    {{ row.content }}
+  {% endif %}
+{% endfor %}

@@ -6,6 +6,7 @@
 /// All Styles & Mobile
 /// -------------------
 .site-search {
+  display: none;
   .search-block-form {
     width: auto;
     min-width: rem-calc(300);
@@ -51,7 +52,7 @@
         content: "\f002";
         transition: color 250ms ease-in-out;
         color: $gray--dark;
-        font-family: "Font Awesome 5 Pro";
+        font-family: "Font Awesome 6 Pro";
         font-size: rem-calc(20);
         font-weight: 400;
       }
@@ -163,14 +164,41 @@ ul#search_autocomplete {
   position: absolute;
   top: rem-calc(80);
   box-shadow: 0px 2px 10px 0px rgba(0, 0, 0, 0.3);
+  // design review 2026-09-15: pin the Cludo suggestions dropdown to its form's
+  // box — full form width, never wider, never spilling past the body. Without a
+  // positioned form it was anchoring to the top-right header search input with
+  // left:888px + ~full-viewport width and running off the right edge.
+  left: 0;
+  right: 0;
+  width: auto;
+  max-width: 100%;
 }
+// Every search form is a positioning context, so the Cludo dropdown drops
+// straight below ITS OWN input at form width instead of escaping to the far
+// right. (The header form was position:static; combined with the old duplicate
+// id="search" markup the dropdown got left:888px + ~full-viewport width and ran
+// off the body. Inputs/forms now have unique ids — 2026-09-15.)
+#cludo-search-form,
+#cludo-search-form-drawer,
 #cludo-search-form-full {
   position: relative;
-  ul#search_autocomplete {
-    top: rem-calc(60);
-  }
+}
+// Drop the dropdown directly below the form (its input), so it never covers the
+// search box regardless of the input's offset within the form.
+#cludo-search-form ul#search_autocomplete,
+#cludo-search-form-drawer ul#search_autocomplete,
+#cludo-search-form-full ul#search_autocomplete {
+  top: 100%;
 }
 #search_autocomplete li {
   padding-left: rem-calc(20);
   padding-right: rem-calc(20);
+}
+
+// ── Design review (ported from theme.css): scale the header search box to 80%
+//    (right-anchored in the .sear cell). Target the shared .search-input class
+//    (the input ids are now unique per form — 2026-09-15).
+#nh #ho .search-input {
+  transform: scale(0.8);
+  transform-origin: right center;
 }

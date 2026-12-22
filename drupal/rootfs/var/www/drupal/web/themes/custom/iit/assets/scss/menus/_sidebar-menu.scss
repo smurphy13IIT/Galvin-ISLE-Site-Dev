@@ -15,8 +15,18 @@
     @include margins-top(20,0,0);
   }
 
+  // design review 2026-09-15: the section heading (h3.arrow-link, e.g.
+  // "Undergraduate Admission") wraps to two lines; the base .arrow-link
+  // line-height:28px (= font-size, so the lines/underlines collide) is too
+  // tight — loosen it for the sidebar heading only.
+  &__container h3.arrow-link,
+  &__container h3 .arrow-link {
+    line-height: 1.2;
+  }
+
+  // design review #16: no divider lines between left-nav items
   ul > li:not(:last-child) a {
-    border-bottom: rem-calc(1) solid $medium-gray;
+    border-bottom: 0;
   }
 
   ul {
@@ -26,7 +36,7 @@
   }
   li li a {
     padding: rem-calc(10 30 10 20);
-    background: $gray--light;
+    // design review #16: drop the sub-item gray background
   }
   li a {
     position: relative;
@@ -121,14 +131,15 @@
       display: block;
       width: 100%;
       margin: 0;
-      transition: color $primary-transition;
-      color: $primary-color;
+      transition: background-color $primary-transition;
       border: 0;
-      background: #fff;
+      // design review 2026-09-16: "More In This Section" toggle = red button,
+      // white text + white chevron.
+      background: $primary-color;
+      color: $white;
       text-align: left;
       letter-spacing: 0;
       text-transform: none;
-      color: $text-color;
       margin-bottom: 0 !important;
       padding-right: rem-calc(45);
 
@@ -141,15 +152,45 @@
         transform: translateY(-50%);
         font-family: $font-awesome;
         font-size: rem-calc(13);
+        color: $white;   // white chevron
 
         .sidebar-menu-open & {
           content: fa-content($fa-var-chevron-up);
         }
       }
 
-      &:hover {
-        color: $primary-color--dark;
-        background: none;
+      // design review 2026-09-16: hover = dark gray (white text/chevron).
+      &:hover,
+      &:focus {
+        color: $white;
+        background: $gray;
+
+        &:after {
+          color: $white;
+        }
+      }
+
+      // design review 2026-09-16: when the section is OPEN, the top bar turns
+      // yellow/gold. Dark text + chevron for readability on the light bg (the
+      // theme uses dark text on $accent-yellow elsewhere).
+      .sidebar-menu-open & {
+        background: $accent-yellow;
+        color: $text-color;
+
+        &:after {
+          color: $text-color;
+        }
+
+        // hover stays dark gray (with white text/chevron) in the open state too.
+        &:hover,
+        &:focus {
+          background: $gray;
+          color: $white;
+
+          &:after {
+            color: $white;
+          }
+        }
       }
     }
 

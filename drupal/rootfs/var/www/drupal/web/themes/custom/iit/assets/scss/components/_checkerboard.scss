@@ -4,17 +4,33 @@
 ////
 
 .checkerboards {
-  max-width: 1200px;
+  max-width: 72.5rem;   // match .grid-container so it keeps a 20px side floor
   margin: auto;
+  padding: 0 1.25rem;
+}
+/* 1000px and below: first checkerboards on the HP gets a 3rem top margin */
+@media screen and (max-width: 62.5em) {
+  .page--home .section--checkerboard .checkerboards {
+    margin-top: 3rem;
+  }
+  .page--home .section--checkerboard ~ .section--checkerboard .checkerboards {
+    margin-top: 0;
+  }
 }
 
 .checkerboard-item {
   position: relative;
   z-index: 1;
 
-  &:nth-child(n+2) .checkerboard-item__media {
+  /* Mobile: 24px below each checkerboard item (they stack flush on mobile) */
+  @media screen and (max-width: 59.3125em) {
+    margin-bottom: 24px;
+  }
+
+  .checkerboard-item__media {
     @include breakpoint(medium up) {
-      margin-top: rem-calc(-$spacing--default);
+      margin-top: rem-calc($spacing--default);
+      margin-bottom: rem-calc($spacing--default);
     }
   }
 
@@ -83,6 +99,19 @@
     &:nth-child(odd) {
       position: relative;
       flex-direction: row-reverse;
+      justify-content: flex-end;
+
+      // widen the media by the -50px overlap so its right edge reaches the
+      // container (matches the even rows' panel right edge)
+      .checkerboard-item__media {
+        flex-basis: calc(50% + 50px);
+        width: calc(50% + 50px);
+        max-width: calc(50% + 50px);
+      }
+    }
+
+    &:nth-child(even) .checkerboard-item__info-wrap {
+      padding-right: 0;
     }
 
     &__image {
@@ -91,21 +120,26 @@
     }
 
     &__media {
-      flex: 0 0 60%;
-      width: 60%;
-      max-width: 60%;
+      flex: 0 0 50%;
+      width: 50%;
+      max-width: 50%;
+      align-self: center;
     }
 
     &__info {
-      flex: 0 0 40%;
+      flex: 0 0 50%;
       align-items: center;
-      width: 40%;
-      max-width: 40%;
+      width: 50%;
+      max-width: 50%;
+      background-color: #333;   // design review 2026-08-25: checkerboard info box #333 (was #000)
+      color: #FFF;
+      margin-right: -50px;
+      padding-right: 60px;
     }
 
     &__info-wrap {
-      padding: rem-calc(20 30 80 30);
-      max-width: rem-calc(466);
+      padding: rem-calc(20 30 40 30);
+      max-width: rem-calc(540);
     }
 
     &__description {
@@ -138,5 +172,213 @@
     @include breakpoint(medium up) {
       flex-direction: row;
     }
+  }
+}
+
+/// Linked checkerboard titles read as the title text, not as theme links.
+.checkerboard-item__title a {
+  color: inherit;
+  text-decoration: none;
+}
+// design review 2026-09-14: title-link underline behaviour by item type.
+// DEFAULT (the full-width / big item, which has a visible button): NO underline,
+// even on hover — the button is the affordance. The :hover none !important beats
+// the global `a:not(.btn)...:hover { text-decoration: underline dotted !important }`.
+.checkerboards .checkerboard-item__title a {
+  text-decoration: none;
+  &:hover,
+  &:focus {
+    text-decoration: none !important;
+  }
+}
+// ...EXCEPT the smaller CB CARD items (3+ group, nth-child(n+2)) where the title
+// IS the link affordance: SOLID underline normally, DOTTED (red) on hover.
+.checkerboards:has(> .checkerboard-item:nth-child(3)) .checkerboard-item:nth-child(n+2) .checkerboard-item__title a {
+  text-decoration: underline !important;
+  &:hover,
+  &:focus {
+    text-decoration: underline dotted #CC0000 !important;
+  }
+}
+
+/// A-3: narrow the leading of checkerboard + card body copy slightly (1.75 -> 1.5).
+.checkerboard-item__description,
+.checkerboard-item__description p {
+  line-height: 1.5;
+}
+
+/// Inline body links match the surrounding text color (white on the dark
+/// panels, dark on the card variants) instead of the theme link color.
+.checkerboard-item__description a:not(.btn) {
+  color: inherit;
+  font-weight: 600;   // design review: inline links in checkerboard body are semibold
+
+  &:hover,
+  &:focus {
+    color: inherit;
+  }
+}
+
+/// -------------------------------------------------------------------------
+/// design review 2026-08-25: "big first item + card grid" checkerboard layout,
+/// applied SITE-WIDE (was .homepage-only). Item #1 stays the big checkerboard;
+/// items #2+ become stacked cards (image top, title-link caption flush at the
+/// image bottom with wrap lines below, description below, NO button) — but only
+/// when the group has a 3rd item (:has). Un-scoped from .homepage.
+/// -------------------------------------------------------------------------
+@include breakpoint(medium up) {
+  .checkerboards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    row-gap: rem-calc(50);
+  }
+
+  // No drop shadow on the checkerboard images in this layout.
+  .checkerboards .checkerboard-item img {
+    box-shadow: none;
+  }
+
+  // Item 1 keeps the big checkerboard treatment, full width, larger title/body.
+  .checkerboards .checkerboard-item:first-child {
+    flex: 0 0 100%;
+    width: 100%;
+
+    .checkerboard-item__title {
+      font-size: rem-calc(40);
+    }
+    .checkerboard-item__description {
+      font-size: rem-calc(20);
+    }
+  }
+
+  // Items 2+ become cards ONLY when the group has a 3rd item.
+  .checkerboards:has(> .checkerboard-item:nth-child(3)) .checkerboard-item:nth-child(n+2) {
+    flex: 0 0 calc(50% - #{rem-calc(20)});
+    flex-direction: column;
+    justify-content: flex-start;
+
+    .checkerboard-item__media {
+      flex: 0 0 auto;
+      width: 100%;
+      max-width: 100%;
+      align-self: stretch;
+      margin: 0;
+    }
+
+    .checkerboard-item__info {
+      flex: 0 0 auto;
+      width: 100%;
+      max-width: 100%;
+      position: relative;
+      margin-right: 0;
+      padding: 0;
+      background: none;
+      color: $text-color;
+      align-items: flex-start;
+      justify-content: flex-start;
+    }
+
+    .checkerboard-item__info-wrap {
+      padding: 0;
+      max-width: none;
+    }
+
+    // card-style title: first line flush at the image bottom, wrap lines below
+    // (was absolute/grow-up).
+    .checkerboard-item__title {
+      position: static;
+      margin: -1.5em 0 0 0;
+      z-index: 2;
+      font-size: 1.35em;   // design review 2026-08-26: CB card title
+      line-height: 1.5;
+      color: $text-color;
+    }
+
+    .checkerboard-item__title .checkerboard-item__title-text {
+      color: inherit;
+      background: #fff;
+      // padding-bottom extends the white box down to cover the image sliver
+      // below CB card titles (Windows Chrome; overhang below image is
+      // white-on-white = invisible).
+      padding: 0 0.75em 10px 0;
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
+    }
+
+    .checkerboard-item__description {
+      margin-top: rem-calc(20);
+      color: $text-color;
+    }
+
+    // cards show no CTA button (the button stays on the big first item only).
+    .checkerboard-item__description .btn {
+      display: none;
+    }
+  }
+}
+
+/* ── design review 2026-08-25: checkerboard buttons get the > carat (same as
+   .btn--more). Excludes external-link buttons (.elf-external adds its own icon). ── */
+.checkerboard-item__description .btn:not(.elf-external):after {
+  content: "\f105";
+  font-family: "Font Awesome 6 Pro";
+  margin-left: 0.5rem;
+  font-size: 1.1em;
+  line-height: 1;
+}
+
+/* ── design review 2026-09-08: checkerboard titles font-weight 600. ── */
+.checkerboard-item__title,
+.checkerboard-item__title a,
+.checkerboard-item__title .checkerboard-item__title-text {
+  font-weight: 600 !important;
+}
+
+/* ── design review 2026-08-25: checkerboard COUNT-AWARE layout (pure CSS, per group).
+   1 item = full-width big; EXACTLY 2 = both full-width big (2nd flips image/text via
+   the base :nth-child(even) alternating); 3+ = big first + cards (the gated rules above).
+   When a group has no 3rd item, the 2nd item is full-width big like the first. ── */
+@media print, screen and (min-width: 59.375em) {
+  .checkerboards:not(:has(> .checkerboard-item:nth-child(3))) .checkerboard-item:nth-child(2) {
+    flex: 0 0 100%;
+    width: 100%;
+  }
+  .checkerboards:not(:has(> .checkerboard-item:nth-child(3))) .checkerboard-item:nth-child(2) .checkerboard-item__title {
+    font-size: 2.5rem;
+  }
+  .checkerboards:not(:has(> .checkerboard-item:nth-child(3))) .checkerboard-item:nth-child(2) .checkerboard-item__description {
+    font-size: 1.25rem;
+  }
+}
+
+/* ── design review 2026-08-26: EVEN checkerboard item (flipped, image left) — the
+   IMAGE overlaps OVER the text box (mirror of the odd item, but image-on-top), and
+   the box gets a wide left padding so the text isn't covered by the overlapping image. ── */
+@media screen and (min-width: 59.375em) {
+  .checkerboards:not(:has(> .checkerboard-item:nth-child(3))) .checkerboard-item:nth-child(even) .checkerboard-item__media {
+    flex-basis: calc(50% + 50px);
+    width: calc(50% + 50px);
+    max-width: calc(50% + 50px);
+    position: relative;
+    z-index: 2;
+  }
+  .checkerboards:not(:has(> .checkerboard-item:nth-child(3))) .checkerboard-item:nth-child(even) .checkerboard-item__info {
+    margin-left: -50px;
+    margin-right: 0;
+    padding-left: 60px;
+    padding-right: 3.75rem;   /* design review 2026-08-26: bigger right padding so text clears the right edge */
+  }
+}
+
+/* ── design review 2026-08-26: the base rule zeroes the LAST checkerboard item's
+   info-wrap bottom padding — fine for transparent card items, but the dark-box
+   (alternating/full-width) items then have the button flush to the box bottom.
+   Restore bottom padding for dark-box last items (1- and 2-item groups + any
+   single first+last item). Card groups (3+) keep 0. ── */
+@media screen and (min-width: 59.375em) {
+  .checkerboards:not(:has(> .checkerboard-item:nth-child(3))) .checkerboard-item:last-child .checkerboard-item__info-wrap,
+  .checkerboards .checkerboard-item:first-child:last-child .checkerboard-item__info-wrap {
+    padding-bottom: 2.5rem;
   }
 }

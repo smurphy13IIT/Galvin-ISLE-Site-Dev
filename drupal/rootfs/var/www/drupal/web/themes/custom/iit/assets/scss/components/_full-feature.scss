@@ -1,0 +1,74 @@
+////
+/// @group components
+/// Full Feature paragraph (design review 2026-09-04).
+/// Full-bleed 1200x650 image with a dark box overlaid bottom-left (title, body,
+/// red CTA) on desktop; the box stacks below the image on mobile.
+////
+
+.full-feature {
+  position: relative;
+}
+.full-feature__media {
+  line-height: 0;
+}
+.full-feature__media img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.full-feature__overlay {
+  box-sizing: border-box;
+  background: rgba(17, 17, 17, 0.55);
+  color: #fff;
+  padding: 1.875rem;
+}
+.full-feature__title {
+  color: #fff;
+  margin: 0 0 0.75rem;
+}
+.full-feature__body {
+  color: #fff;
+  margin-bottom: 1.5rem;
+}
+.full-feature__body p {
+  font-size: 22px;
+  line-height: 28px;
+}
+.full-feature__body p:last-child {
+  margin-bottom: 0;
+}
+.full-feature__overlay .btn {
+  background: #cc0000;
+  color: #fff;
+}
+/* same arrow as the find-a-program Search button (.slider__arrow:after) */
+.full-feature__overlay .btn::after {
+  content: "\f054";
+  font-family: "Font Awesome 6 Pro";
+  font-weight: 700;
+  font-size: 1.25rem;
+  margin-left: 0.5em;
+  vertical-align: middle;
+}
+/* design review 2026-11-02: gold hover, like the site's other buttons (.btn) */
+.full-feature__overlay .btn:hover,
+.full-feature__overlay .btn:focus-visible {
+  background: $accent-yellow;
+  color: $text-color;
+}
+@media screen and (min-width: 59.375em) {
+  .full-feature__overlay {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 38%;
+    max-width: 34rem;
+    padding: 2.5rem;
+  }
+}
+/* below 550px: full-feature title -> 20px */
+@media screen and (max-width: 34.375em) {
+  .full-feature .full-feature__title {
+    font-size: 20px;
+  }
+}

@@ -21,6 +21,7 @@ regions:
   search: "Search"
   secondary_nav: "Secondary nav"
   primary_nav: "Primary nav"
+  galvin_nav: "Galvin nav"
   subsection_nav: "Subsection nav"
   highlighted: "Highlighted"
   title: "Title"

@@ -1,0 +1,560 @@
+name: galvin-isle-dev
+services:
+  activemq:
+    image: islandora/activemq:7.0.22
+    networks:
+      default: null
+    restart: unless-stopped
+    secrets:
+      - source: ACTIVEMQ_PASSWORD
+        target: /run/secrets/ACTIVEMQ_PASSWORD
+      - source: ACTIVEMQ_WEB_ADMIN_PASSWORD
+        target: /run/secrets/ACTIVEMQ_WEB_ADMIN_PASSWORD
+    security_opt:
+      - label=type:container_runtime_t
+    tty: true
+    volumes:
+      - type: volume
+        source: activemq-data
+        target: /opt/activemq/data
+        volume: {}
+  alpaca:
+    depends_on:
+      activemq:
+        condition: service_healthy
+        required: true
+    environment:
+      ALPACA_TRIPLESTORE_INDEXER_ENABLED: "true"
+      CAMEL_LOG_BODY: "true"
+      CAMEL_LOG_DEBUG: "true"
+      CAMEL_LOG_HEADERS: "true"
+      CAMEL_MESSAGE_HISTORY: "true"
+      CAMEL_MESSAGE_HISTORY_MAX_SIZE: "5000"
+      CAMEL_TRACE_FILTER: '*'
+      CAMEL_TRACING: "true"
+      JAVA_OPTS: |
+        -Dorg.slf4j.simpleLogger.log.org.apache.camel.component.http=DEBUG -Dorg.slf4j.simpleLogger.log.org.apache.http=DEBUG -Dorg.slf4j.simpleLogger.log.org.apache.http.wire=DEBUG
+    image: islandora/alpaca:7.0.22
+    networks:
+      default: null
+    restart: unless-stopped
+    secrets:
+      - source: ALPACA_JMS_PASSWORD
+        target: /run/secrets/ALPACA_JMS_PASSWORD
+      - source: CERT_PUBLIC_KEY
+        target: /run/secrets/CERT_PUBLIC_KEY
+      - source: CERT_AUTHORITY
+        target: /run/secrets/CERT_AUTHORITY
+    security_opt:
+      - label=type:container_runtime_t
+    tty: true
+  blazegraph:
+    image: islandora/blazegraph:6.4.3@sha256:015e308ae0a296cdb87c83c10da976ed970d2bfa971290aa1147593df8cf445d
+    networks:
+      default: null
+    restart: unless-stopped
+    security_opt:
+      - label=type:container_runtime_t
+    tty: true
+    volumes:
+      - type: volume
+        source: blazegraph-data
+        target: /data
+        volume: {}
+  cantaloupe:
+    image: islandora/cantaloupe:7.0.22
+    networks:
+      default: null
+    restart: unless-stopped
+    secrets:
+      - source: CERT_PUBLIC_KEY
+        target: /run/secrets/CERT_PUBLIC_KEY
+      - source: CERT_AUTHORITY
+        target: /run/secrets/CERT_AUTHORITY
+    security_opt:
+      - label=type:container_runtime_t
+    tty: true
+    volumes:
+      - type: volume
+        source: cantaloupe-data
+        target: /data
+        volume: {}
+  crayfits:
+    image: islandora/crayfits:7.0.22
+    networks:
+      default: null
+    restart: unless-stopped
+    secrets:
+      - source: CERT_PUBLIC_KEY
+        target: /run/secrets/CERT_PUBLIC_KEY
+      - source: CERT_AUTHORITY
+        target: /run/secrets/CERT_AUTHORITY
+      - source: JWT_ADMIN_TOKEN
+        target: /run/secrets/JWT_ADMIN_TOKEN
+      - source: JWT_PUBLIC_KEY
+        target: /run/secrets/JWT_PUBLIC_KEY
+    security_opt:
+      - label=type:container_runtime_t
+    tty: true
+  drupal:
+    build:
+      context: /var/www/html/Galvin-ISLE-Site-Dev/drupal
+      dockerfile: Dockerfile
+      args:
+        REPOSITORY: islandora
+        TAG: 7.0.22
+      x-bake:
+        cache-from:
+          - type=registry,ref=islandora.io/galvin-isle-dev:local
+          - type=registry,ref=islandora.io/galvin-isle-dev:latest
+        cache-to:
+          - type=inline
+        platforms:
+          - linux/amd64
+          - linux/arm64
+    environment:
+      DEVELOPMENT_ENVIRONMENT: "true"
+      DRUPAL_DEFAULT_BROKER_URL: tcp://activemq:61613
+      DRUPAL_DEFAULT_CANTALOUPE_URL: https://dev.voices.library.iit.edu/cantaloupe/iiif/2
+      DRUPAL_DEFAULT_CONFIGDIR: /var/www/drupal/config/sync
+      DRUPAL_DEFAULT_FCREPO_HOST: fcrepo
+      DRUPAL_DEFAULT_FCREPO_PORT: "8080"
+      DRUPAL_DEFAULT_FCREPO_URL: https://fcrepo.dev.voices.library.iit.edu/fcrepo/rest/
+      DRUPAL_DEFAULT_INSTALL_EXISTING_CONFIG: "true"
+      DRUPAL_DEFAULT_NAME: Islandora Digital Collections
+      DRUPAL_DEFAULT_PROFILE: minimal
+      DRUPAL_DEFAULT_SITE_URL: dev.voices.library.iit.edu
+      DRUPAL_DEFAULT_SOLR_CORE: default
+      DRUPAL_ENABLE_HTTPS: "false"
+      DRUSH_OPTIONS_URI: https://dev.voices.library.iit.edu
+      NGINX_CLIENT_BODY_TIMEOUT: 3600s
+      NGINX_FASTCGI_CONNECT_TIMEOUT: 3600s
+      NGINX_FASTCGI_READ_TIMEOUT: 3600s
+      NGINX_FASTCGI_SEND_TIMEOUT: 3600s
+      NGINX_KEEPALIVE_TIMEOUT: 3600s
+      NGINX_LINGERING_TIMEOUT: 50s
+      NGINX_PROXY_CONNECT_TIMEOUT: 3600s
+      NGINX_PROXY_READ_TIMEOUT: 3600s
+      NGINX_PROXY_SEND_TIMEOUT: 3600s
+      NGINX_REAL_IP_RECURSIVE: "off"
+      NGINX_SEND_TIMEOUT: 3600s
+      NGINX_SET_REAL_IP_FROM: 127.0.0.1/32
+      NGINX_SET_REAL_IP_FROM2: 172.0.0.0/8
+      NGINX_SET_REAL_IP_FROM3: 192.168.0.0/16
+      PHP_DEFAULT_SOCKET_TIMEOUT: "3600"
+      PHP_MAX_EXECUTION_TIME: "3600"
+      PHP_MAX_INPUT_TIME: "3600"
+      PHP_MEMORY_LIMIT: 1G
+      PHP_POST_MAX_SIZE: 100G
+      PHP_PROCESS_CONTROL_TIMEOUT: "3600"
+      PHP_REQUEST_TERMINATE_TIMEOUT: "3600"
+      PHP_UPLOAD_MAX_FILESIZE: 100G
+    healthcheck:
+      retries: 3
+      start_period: 0s
+    image: islandora.io/galvin-isle-dev:local
+    networks:
+      default: null
+    restart: unless-stopped
+    secrets:
+      - source: CERT_PUBLIC_KEY
+        target: /run/secrets/CERT_PUBLIC_KEY
+      - source: CERT_AUTHORITY
+        target: /run/secrets/CERT_AUTHORITY
+      - source: UID
+        target: /run/secrets/UID
+      - source: DB_ROOT_PASSWORD
+        target: /run/secrets/DB_ROOT_PASSWORD
+      - source: DRUPAL_DEFAULT_ACCOUNT_PASSWORD
+        target: /run/secrets/DRUPAL_DEFAULT_ACCOUNT_PASSWORD
+      - source: DRUPAL_DEFAULT_DB_PASSWORD
+        target: /run/secrets/DRUPAL_DEFAULT_DB_PASSWORD
+      - source: DRUPAL_DEFAULT_SALT
+        target: /run/secrets/DRUPAL_DEFAULT_SALT
+      - source: JWT_PRIVATE_KEY
+        target: /run/secrets/JWT_PRIVATE_KEY
+      - source: JWT_PUBLIC_KEY
+        target: /run/secrets/JWT_PUBLIC_KEY
+    security_opt:
+      - label=type:container_runtime_t
+    tty: true
+    volumes:
+      - type: volume
+        source: drupal-public-files
+        target: /var/www/drupal/web/sites/default/files
+      - type: volume
+        source: drupal-private-files
+        target: /var/www/drupal/private
+      - type: volume
+        source: drupal-solr-config
+        target: /opt/solr/server/solr/default
+        bind:
+          selinux: z
+        volume: {}
+      - type: bind
+        source: /var/www/html/Galvin-ISLE-Site-Dev/drupal/rootfs/var/www/drupal/assets
+        target: /var/www/drupal/assets
+        bind:
+          selinux: z
+      - type: bind
+        source: /var/www/html/Galvin-ISLE-Site-Dev/drupal/rootfs/var/www/drupal/composer.json
+        target: /var/www/drupal/composer.json
+        bind:
+          selinux: z
+      - type: bind
+        source: /var/www/html/Galvin-ISLE-Site-Dev/drupal/rootfs/var/www/drupal/composer.lock
+        target: /var/www/drupal/composer.lock
+        bind:
+          selinux: z
+      - type: bind
+        source: /var/www/html/Galvin-ISLE-Site-Dev/drupal/rootfs/var/www/drupal/config
+        target: /var/www/drupal/config
+        bind:
+          selinux: z
+      - type: bind
+        source: /var/www/html/Galvin-ISLE-Site-Dev/drupal/rootfs/var/www/drupal/web/modules/custom
+        target: /var/www/drupal/web/modules/custom
+        bind:
+          selinux: z
+      - type: bind
+        source: /var/www/html/Galvin-ISLE-Site-Dev/drupal/rootfs/var/www/drupal/web/themes/custom
+        target: /var/www/drupal/web/themes/custom
+        bind:
+          selinux: z
+  fcrepo:
+    depends_on:
+      activemq:
+        condition: service_healthy
+        required: true
+    environment:
+      DB_HOST: mariadb
+      DB_PORT: "3306"
+      FCREPO_ALLOW_EXTERNAL_DEFAULT: http://default/
+      FCREPO_ALLOW_EXTERNAL_DRUPAL: https://dev.voices.library.iit.edu/
+      FCREPO_PERSISTENCE_TYPE: mysql
+    image: islandora/fcrepo:7.0.22
+    networks:
+      default: null
+    restart: unless-stopped
+    secrets:
+      - source: DB_ROOT_PASSWORD
+        target: /run/secrets/DB_ROOT_PASSWORD
+      - source: FCREPO_DB_PASSWORD
+        target: /run/secrets/FCREPO_DB_PASSWORD
+      - source: JWT_ADMIN_TOKEN
+        target: /run/secrets/JWT_ADMIN_TOKEN
+      - source: JWT_PUBLIC_KEY
+        target: /run/secrets/JWT_PUBLIC_KEY
+    security_opt:
+      - label=type:container_runtime_t
+    tty: true
+    volumes:
+      - type: bind
+        source: /nfs/islandora/fcrepo-data
+        target: /data
+        bind: {}
+  fits:
+    image: islandora/fits:7.0.22
+    networks:
+      default: null
+    restart: unless-stopped
+    security_opt:
+      - label=type:container_runtime_t
+    tty: true
+    volumes:
+      - type: bind
+        source: /var/www/html/Galvin-ISLE-Site-Dev/fits-service.properties.filesize-fix
+        target: /opt/tomcat/webapps/fits/WEB-INF/classes/fits-service.properties
+        bind: {}
+  homarus:
+    image: islandora/homarus:7.0.22
+    networks:
+      default: null
+    restart: unless-stopped
+    secrets:
+      - source: CERT_PUBLIC_KEY
+        target: /run/secrets/CERT_PUBLIC_KEY
+      - source: CERT_AUTHORITY
+        target: /run/secrets/CERT_AUTHORITY
+      - source: JWT_ADMIN_TOKEN
+        target: /run/secrets/JWT_ADMIN_TOKEN
+      - source: JWT_PUBLIC_KEY
+        target: /run/secrets/JWT_PUBLIC_KEY
+    security_opt:
+      - label=type:container_runtime_t
+    tty: true
+  houdini:
+    image: islandora/houdini:7.0.22
+    networks:
+      default: null
+    restart: unless-stopped
+    secrets:
+      - source: CERT_PUBLIC_KEY
+        target: /run/secrets/CERT_PUBLIC_KEY
+      - source: CERT_AUTHORITY
+        target: /run/secrets/CERT_AUTHORITY
+      - source: JWT_ADMIN_TOKEN
+        target: /run/secrets/JWT_ADMIN_TOKEN
+      - source: JWT_PUBLIC_KEY
+        target: /run/secrets/JWT_PUBLIC_KEY
+    security_opt:
+      - label=type:container_runtime_t
+    tty: true
+  hypercube:
+    image: islandora/hypercube:7.0.22
+    networks:
+      default: null
+    restart: unless-stopped
+    secrets:
+      - source: CERT_PUBLIC_KEY
+        target: /run/secrets/CERT_PUBLIC_KEY
+      - source: CERT_AUTHORITY
+        target: /run/secrets/CERT_AUTHORITY
+      - source: JWT_ADMIN_TOKEN
+        target: /run/secrets/JWT_ADMIN_TOKEN
+      - source: JWT_PUBLIC_KEY
+        target: /run/secrets/JWT_PUBLIC_KEY
+    security_opt:
+      - label=type:container_runtime_t
+    tty: true
+  mariadb:
+    image: islandora/mariadb:7.0.22
+    networks:
+      default: null
+    ports:
+      - mode: ingress
+        target: 3306
+        published: "3306"
+        protocol: tcp
+    restart: unless-stopped
+    secrets:
+      - source: DB_ROOT_PASSWORD
+        target: /run/secrets/DB_ROOT_PASSWORD
+    security_opt:
+      - label=type:container_runtime_t
+    tty: true
+    volumes:
+      - type: volume
+        source: mariadb-data
+        target: /var/lib/mysql
+        volume: {}
+  mergepdf:
+    image: islandora/mergepdf:7.0.22
+    networks:
+      default: null
+    restart: unless-stopped
+    secrets:
+      - source: CERT_PUBLIC_KEY
+        target: /run/secrets/CERT_PUBLIC_KEY
+      - source: CERT_AUTHORITY
+        target: /run/secrets/CERT_AUTHORITY
+      - source: JWT_ADMIN_TOKEN
+        target: /run/secrets/JWT_ADMIN_TOKEN
+      - source: JWT_PUBLIC_KEY
+        target: /run/secrets/JWT_PUBLIC_KEY
+    security_opt:
+      - label=type:container_runtime_t
+    tty: true
+  milliner:
+    environment:
+      MILLINER_FEDORA6: "true"
+    image: islandora/milliner:7.0.22
+    networks:
+      default: null
+    restart: unless-stopped
+    secrets:
+      - source: CERT_PUBLIC_KEY
+        target: /run/secrets/CERT_PUBLIC_KEY
+      - source: CERT_AUTHORITY
+        target: /run/secrets/CERT_AUTHORITY
+      - source: JWT_ADMIN_TOKEN
+        target: /run/secrets/JWT_ADMIN_TOKEN
+      - source: JWT_PUBLIC_KEY
+        target: /run/secrets/JWT_PUBLIC_KEY
+    security_opt:
+      - label=type:container_runtime_t
+    tty: true
+  solr:
+    depends_on:
+      drupal:
+        condition: service_healthy
+        required: true
+    image: islandora/solr:6.3.12
+    networks:
+      default: null
+    restart: unless-stopped
+    security_opt:
+      - label=type:container_runtime_t
+    tty: true
+    volumes:
+      - type: volume
+        source: solr-data
+        target: /data
+        volume: {}
+      - type: volume
+        source: drupal-solr-config
+        target: /opt/solr/server/solr/default
+        volume:
+          nocopy: true
+  traefik:
+    command:
+      - --entrypoints.https.http.tls.certResolver=letsencrypt
+      - --certificatesresolvers.letsencrypt.acme.httpchallenge=true
+      - --certificatesresolvers.letsencrypt.acme.httpchallenge.entrypoint=http
+      - --certificatesresolvers.letsencrypt.acme.storage=/acme/acme.json
+      - --certificatesresolvers.letsencrypt.acme.email=smurphy13@illinoistech.edu
+      - --certificatesresolvers.letsencrypt.acme.caserver=https://acme-v02.api.letsencrypt.org/directory
+      - --ping=true
+      - --log.level=DEBUG
+      - --entryPoints.http.address=:80
+      - --entryPoints.http.forwardedHeaders.trustedIPs=127.0.0.1/32,172.0.0.0/8,192.168.0.0/16
+      - --entryPoints.http.http.encodedCharacters.allowEncodedSlash=true
+      - --entryPoints.http.http.encodedCharacters.allowEncodedPercent=true
+      - --entryPoints.http.http.encodedCharacters.allowEncodedQuestionMark=true
+      - --entryPoints.http.http.encodedCharacters.allowEncodedHash=true
+      - --entryPoints.http.transport.respondingTimeouts.readTimeout=60
+      - --entryPoints.https.address=:443
+      - --entryPoints.https.forwardedHeaders.trustedIPs=127.0.0.1/32,172.0.0.0/8,192.168.0.0/16
+      - --entryPoints.https.http.encodedCharacters.allowEncodedSlash=true
+      - --entryPoints.https.http.encodedCharacters.allowEncodedPercent=true
+      - --entryPoints.https.http.encodedCharacters.allowEncodedQuestionMark=true
+      - --entryPoints.https.http.encodedCharacters.allowEncodedHash=true
+      - --entryPoints.https.transport.respondingTimeouts.readTimeout=3600
+      - --providers.file.directory=/etc/traefik/dynamic
+      - --providers.docker=true
+      - --providers.docker.network=default
+      - --providers.docker.exposedByDefault=false
+      - --api.insecure=true
+      - --api.dashboard=true
+      - --api.debug=true
+    depends_on:
+      drupal:
+        condition: service_healthy
+        required: true
+    environment:
+      DEVELOPMENT_ENVIRONMENT: "true"
+      DOMAIN: dev.voices.library.iit.edu
+      TLS_PROVIDER: letsencrypt
+      URI_SCHEME: https
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - traefik healthcheck --ping
+      start_period: 10s
+    image: traefik:v3.7.13@sha256:f86a2cab1b5c649070c49f883c743dd32d8485a56e3368c5f93b9e91f1e91259
+    networks:
+      default:
+        aliases:
+          - activemq.dev.voices.library.iit.edu
+          - blazegraph.dev.voices.library.iit.edu
+          - fcrepo.dev.voices.library.iit.edu
+          - dev.voices.library.iit.edu
+          - solr.dev.voices.library.iit.edu
+    ports:
+      - mode: ingress
+        target: 80
+        published: "80"
+        protocol: tcp
+      - mode: ingress
+        target: 443
+        published: "443"
+        protocol: tcp
+    restart: unless-stopped
+    secrets:
+      - source: CERT_PUBLIC_KEY
+        target: /run/secrets/CERT_PUBLIC_KEY
+      - source: CERT_PRIVATE_KEY
+        target: /run/secrets/CERT_PRIVATE_KEY
+    security_opt:
+      - label=type:container_runtime_t
+    tty: true
+    volumes:
+      - type: bind
+        source: /var/run/docker.sock
+        target: /var/run/docker.sock
+        bind:
+          selinux: z
+      - type: bind
+        source: /var/www/html/Galvin-ISLE-Site-Dev/conf/traefik
+        target: /etc/traefik/dynamic
+        read_only: true
+        bind: {}
+      - type: volume
+        source: acme-data
+        target: /acme
+        volume: {}
+networks:
+  default:
+    name: galvin-isle-dev_default
+volumes:
+  acme-data:
+    name: galvin-isle-dev_acme-data
+  activemq-data:
+    name: galvin-isle-dev_activemq-data
+  blazegraph-data:
+    name: galvin-isle-dev_blazegraph-data
+  cantaloupe-data:
+    name: galvin-isle-dev_cantaloupe-data
+  drupal-private-files:
+    name: galvin-isle-dev_drupal-private-files
+  drupal-public-files:
+    name: galvin-isle-dev_drupal-public-files
+  drupal-solr-config:
+    name: galvin-isle-dev_drupal-solr-config
+  mariadb-data:
+    name: galvin-isle-dev_mariadb-data
+  solr-data:
+    name: galvin-isle-dev_solr-data
+secrets:
+  ACTIVEMQ_PASSWORD:
+    name: galvin-isle-dev_ACTIVEMQ_PASSWORD
+    file: /var/www/html/Galvin-ISLE-Site-Dev/secrets/ACTIVEMQ_PASSWORD
+  ACTIVEMQ_WEB_ADMIN_PASSWORD:
+    name: galvin-isle-dev_ACTIVEMQ_WEB_ADMIN_PASSWORD
+    file: /var/www/html/Galvin-ISLE-Site-Dev/secrets/ACTIVEMQ_WEB_ADMIN_PASSWORD
+  ALPACA_JMS_PASSWORD:
+    name: galvin-isle-dev_ALPACA_JMS_PASSWORD
+    file: /var/www/html/Galvin-ISLE-Site-Dev/secrets/ACTIVEMQ_PASSWORD
+  CERT_AUTHORITY:
+    name: galvin-isle-dev_CERT_AUTHORITY
+    file: /var/www/html/Galvin-ISLE-Site-Dev/certs/rootCA.pem
+  CERT_PRIVATE_KEY:
+    name: galvin-isle-dev_CERT_PRIVATE_KEY
+    file: /var/www/html/Galvin-ISLE-Site-Dev/certs/privkey.pem
+  CERT_PUBLIC_KEY:
+    name: galvin-isle-dev_CERT_PUBLIC_KEY
+    file: /var/www/html/Galvin-ISLE-Site-Dev/certs/cert.pem
+  DB_ROOT_PASSWORD:
+    name: galvin-isle-dev_DB_ROOT_PASSWORD
+    file: /var/www/html/Galvin-ISLE-Site-Dev/secrets/DB_ROOT_PASSWORD
+  DRUPAL_DEFAULT_ACCOUNT_PASSWORD:
+    name: galvin-isle-dev_DRUPAL_DEFAULT_ACCOUNT_PASSWORD
+    file: /var/www/html/Galvin-ISLE-Site-Dev/secrets/DRUPAL_DEFAULT_ACCOUNT_PASSWORD
+  DRUPAL_DEFAULT_DB_PASSWORD:
+    name: galvin-isle-dev_DRUPAL_DEFAULT_DB_PASSWORD
+    file: /var/www/html/Galvin-ISLE-Site-Dev/secrets/DRUPAL_DEFAULT_DB_PASSWORD
+  DRUPAL_DEFAULT_SALT:
+    name: galvin-isle-dev_DRUPAL_DEFAULT_SALT
+    file: /var/www/html/Galvin-ISLE-Site-Dev/secrets/DRUPAL_DEFAULT_SALT
+  FCREPO_DB_PASSWORD:
+    name: galvin-isle-dev_FCREPO_DB_PASSWORD
+    file: /var/www/html/Galvin-ISLE-Site-Dev/secrets/FCREPO_DB_PASSWORD
+  JWT_ADMIN_TOKEN:
+    name: galvin-isle-dev_JWT_ADMIN_TOKEN
+    file: /var/www/html/Galvin-ISLE-Site-Dev/secrets/JWT_ADMIN_TOKEN
+  JWT_PRIVATE_KEY:
+    name: galvin-isle-dev_JWT_PRIVATE_KEY
+    file: /var/www/html/Galvin-ISLE-Site-Dev/secrets/JWT_PRIVATE_KEY
+  JWT_PUBLIC_KEY:
+    name: galvin-isle-dev_JWT_PUBLIC_KEY
+    file: /var/www/html/Galvin-ISLE-Site-Dev/secrets/JWT_PUBLIC_KEY
+  UID:
+    name: galvin-isle-dev_UID
+    file: /var/www/html/Galvin-ISLE-Site-Dev/certs/UID
+x-common:
+  networks:
+    default: null
+  restart: unless-stopped
+  security_opt:
+    - label=type:container_runtime_t
+  tty: true

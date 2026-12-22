@@ -85,6 +85,19 @@ th {
   }
 }
 
+// design review 2026-09-14: header cells have dark backgrounds (thead = red,
+// tbody first-column row headers = dark-gray) with white text, so links inside
+// them (e.g. the "Tuition" anchor on /financial-aid/tuition-fees-and-costs)
+// must be white too.
+thead th a,
+tbody th a {
+  color: $white;
+  &:hover,
+  &:focus {
+    color: $white;
+  }
+}
+
 td {
   padding: rem-calc(13 16);
   border-right: 1px solid $medium-gray;
@@ -100,7 +113,8 @@ td {
 
     &--scroll {
       overflow-y: scroll;
-      box-shadow:  inset -123px 0px 68px -30px rgba(255,255,255,1);
+      box-shadow:  unset;
+///      box-shadow:  inset -123px 0px 68px -30px rgba(255,255,255,1);
       width: calc(100% + 20px);
       th:last-child,
       td:last-child {
@@ -110,8 +124,10 @@ td {
 
     table {
       margin-bottom: 0;
-      position: relative;
-      z-index: -1;
+      position: unset;
+      z-index: unset;
+///      position: relative;
+///      z-index: -1;
     }
   }
 }

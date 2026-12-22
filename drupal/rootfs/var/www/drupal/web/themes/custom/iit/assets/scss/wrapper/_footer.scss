@@ -4,6 +4,7 @@
 ////
 
 .section--footer-sock {
+  display: none;
   color: #fff;
   position: relative;
   z-index: 4;
@@ -15,7 +16,7 @@
   }
   h2 {
     font-size: 30px;
-    @include font-sizes(24,30,30)
+    @include font-sizes(24,30,30);
     letter-spacing: rem-calc(0.29);
     font-weight: 600;
     @include breakpoint(medium up) {
@@ -69,15 +70,25 @@
     }
   }
 
+  .cell.site-footer__contact-column,
+  .cell.site-footer__campus-column {
+    @include breakpoint(medium up) {
+      border-right: 1px solid #fff;
+    }
+  }
+
+  .cell.site-footer__campus-column,
+  .cell.site-footer__web-links-column {
+    @include breakpoint(medium up) {
+      padding-left: 2em;
+    }
+  }
+
   &__contact,
   &__campus,
   &__web-links {
     a:before {
-      font-family: $font-awesome;
-      content: fa-content($fa-var-angle-right);
-      color: $accent-yellow;
-      margin-right: rem-calc(5);
-      font-weight: 300;
+      content: none;
     }
   }
 
@@ -96,4 +107,15 @@
       justify-content: flex-end;
     }
   }
+
+  &__social-media {
+    padding-top: 2em;
+  }
+}
+
+// ── Design review (ported from theme.css): remove list left-padding on the
+//    campus + web-links footer columns.
+.site-footer__campus ul,
+.site-footer__web-links ul {
+  padding-left: 0;
 }

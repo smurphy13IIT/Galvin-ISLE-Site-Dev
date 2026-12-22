@@ -23,9 +23,13 @@
   &:not(.page--school-subsection) .sticky-header {
     box-shadow: none;
   }
+  // the new header (#nh #ho) has ONLY the condensed logo — there is no --large
+  // variant — so DON'T hide it at large. The old rule hid it expecting a --large
+  // logo that doesn't exist here, which left landing pages with no Illinois Tech
+  // logo at desktop.
   .sticky-header .site-header__logo--condensed {
     @include breakpoint(large) {
-      display: none !important;
+      display: block !important;
     }
   }
   .site-header .site-header__logo--condensed {
@@ -39,5 +43,31 @@
       max-width: 18.75rem;
       padding: 2.25rem 0;
     }
+  }
+
+  // design review 2026-09-14: the FormAssembly "Get in Touch" submit button has a
+  // red background but GRAY text/border from the vendor CSS — make it WHITE.
+  // !important to beat the embedded form's own styles.
+  .form_button_submit {
+    color: #fff !important;
+    border-color: #fff !important;
+    &:hover,
+    &:focus {
+      color: #fff !important;
+      border-color: #fff !important;
+    }
+  }
+
+  // design review 2026-09-15: landing (/lp/) pages get a clean, focused header —
+  // hide the header search box (.sear cell), the Search/Menu hamburger buttons
+  // (.ham cell), and the Request Info | Visit | Apply links. The two #lin cells
+  // are [logo, then buttons], so `#lin + #lin` = the buttons cell only, leaving
+  // the logo. (Adjacent-sibling, not :has() — one unsupported :has() in a comma
+  // list drops the WHOLE rule in browsers without :has support.)
+  // Hiding whole cells beats the buttons' own display:flex !important.
+  #ho .sear,
+  #ho .ham,
+  #ho #new2-inner #lin + #lin {
+    display: none !important;
   }
 }

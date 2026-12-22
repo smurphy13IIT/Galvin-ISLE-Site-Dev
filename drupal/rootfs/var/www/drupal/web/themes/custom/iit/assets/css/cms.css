@@ -55,61 +55,61 @@
   }
 }
 
-@media screen and (min-width: 40em) and (max-width: 53.12375em) {
+@media screen and (min-width: 40em) and (max-width: 59.37375em) {
   .hide-for-small-only {
     display: none !important;
   }
 }
 
-@media screen and (max-width: 39.99875em), screen and (min-width: 53.125em) {
+@media screen and (max-width: 39.99875em), screen and (min-width: 59.375em) {
   .show-for-small-only {
     display: none !important;
   }
 }
 
-@media print, screen and (min-width: 53.125em) {
+@media print, screen and (min-width: 59.375em) {
   .hide-for-medium {
     display: none !important;
   }
 }
 
-@media screen and (max-width: 53.12375em) {
+@media screen and (max-width: 59.37375em) {
   .show-for-medium {
     display: none !important;
   }
 }
 
-@media screen and (min-width: 53.125em) and (max-width: 64.06125em) {
+@media screen and (min-width: 59.375em) and (max-width: 59.37375em) {
   .hide-for-medium-only {
     display: none !important;
   }
 }
 
-@media screen and (max-width: 53.12375em), screen and (min-width: 64.0625em) {
+@media screen and (max-width: 59.37375em), screen and (min-width: 59.375em) {
   .show-for-medium-only {
     display: none !important;
   }
 }
 
-@media print, screen and (min-width: 64.0625em) {
+@media print, screen and (min-width: 59.375em) {
   .hide-for-large {
     display: none !important;
   }
 }
 
-@media screen and (max-width: 64.06125em) {
+@media screen and (max-width: 59.37375em) {
   .show-for-large {
     display: none !important;
   }
 }
 
-@media screen and (min-width: 64.0625em) and (max-width: 74.99875em) {
+@media screen and (min-width: 59.375em) and (max-width: 74.99875em) {
   .hide-for-large-only {
     display: none !important;
   }
 }
 
-@media screen and (max-width: 64.06125em), screen and (min-width: 75em) {
+@media screen and (max-width: 59.37375em), screen and (min-width: 75em) {
   .show-for-large-only {
     display: none !important;
   }
@@ -140,14 +140,12 @@
 .hide-for-portrait {
   display: block !important;
 }
-
 @media screen and (orientation: landscape) {
   .show-for-landscape,
   .hide-for-portrait {
     display: block !important;
   }
 }
-
 @media screen and (orientation: portrait) {
   .show-for-landscape,
   .hide-for-portrait {
@@ -159,14 +157,12 @@
 .show-for-portrait {
   display: none !important;
 }
-
 @media screen and (orientation: landscape) {
   .hide-for-landscape,
   .show-for-portrait {
     display: none !important;
   }
 }
-
 @media screen and (orientation: portrait) {
   .hide-for-landscape,
   .show-for-portrait {
@@ -185,14 +181,12 @@
   margin-right: auto;
   margin-left: auto;
 }
-
 .padded-row::before, .padded-row::after {
   display: table;
-  content: ' ';
+  content: " ";
   flex-basis: 0;
   order: 1;
 }
-
 .padded-row::after {
   clear: both;
 }
@@ -202,12 +196,11 @@
  * Styling for toolbar module icons.
  */
 .toolbar .toolbar-icon {
-  padding-left: 2.75em;
-  /* LTR */
+  padding-left: 2.75em; /* LTR */
   position: relative;
 }
 
-[dir="rtl"] .toolbar .toolbar-icon {
+[dir=rtl] .toolbar .toolbar-icon {
   padding-left: 1.3333em;
   padding-right: 2.75em;
 }
@@ -218,17 +211,16 @@
   background-position: center center;
   background-repeat: no-repeat;
   background-size: 100% auto;
-  content: '';
+  content: "";
   display: block;
   height: 100%;
-  left: 0.6667em;
-  /* LTR */
+  left: 0.6667em; /* LTR */
   position: absolute;
   top: 0;
   width: 20px;
 }
 
-[dir="rtl"] .toolbar .toolbar-icon:before {
+[dir=rtl] .toolbar .toolbar-icon:before {
   left: auto;
   right: 0.6667em;
 }
@@ -240,11 +232,10 @@
 }
 
 .toolbar .toolbar-menu ul .toolbar-icon {
-  padding-left: 1.3333em;
-  /* LTR */
+  padding-left: 1.3333em; /* LTR */
 }
 
-[dir="rtl"] .toolbar .toolbar-menu ul .toolbar-icon {
+[dir=rtl] .toolbar .toolbar-menu ul .toolbar-icon {
   padding-left: 0;
   padding-right: 1.3333em;
 }
@@ -254,33 +245,29 @@
 }
 
 .toolbar .toolbar-tray-vertical .toolbar-menu ul a {
-  padding-left: 2.75em;
-  /* LTR */
+  padding-left: 2.75em; /* LTR */
 }
 
-[dir="rtl"] .toolbar .toolbar-tray-vertical .toolbar-menu ul a {
+[dir=rtl] .toolbar .toolbar-tray-vertical .toolbar-menu ul a {
   padding-left: 0;
   padding-right: 2.75em;
 }
 
 .toolbar .toolbar-tray-vertical .toolbar-menu ul ul a {
-  padding-left: 3.75em;
-  /* LTR */
+  padding-left: 3.75em; /* LTR */
 }
 
-[dir="rtl"] .toolbar .toolbar-tray-vertical .toolbar-menu ul ul a {
+[dir=rtl] .toolbar .toolbar-tray-vertical .toolbar-menu ul ul a {
   padding-left: 0;
   padding-right: 3.75em;
 }
 
 .toolbar .toolbar-tray-vertical .toolbar-menu a {
-  padding-left: 2.75em;
-  /* LTR */
-  padding-right: 4em;
-  /* LTR */
+  padding-left: 2.75em; /* LTR */
+  padding-right: 4em; /* LTR */
 }
 
-[dir="rtl"] .toolbar .toolbar-tray-vertical .toolbar-menu a {
+[dir=rtl] .toolbar .toolbar-tray-vertical .toolbar-menu a {
   padding-left: 4em;
   padding-right: 2.75em;
 }
@@ -296,50 +283,43 @@
   }
   .toolbar .toolbar-bar .toolbar-tab > .toolbar-icon:before {
     background-size: 42% auto;
-    left: 0;
-    /* LTR */
+    left: 0; /* LTR */
     width: 100%;
   }
   .no-svg .toolbar .toolbar-bar .toolbar-tab > .toolbar-icon:before {
     background-size: auto auto;
   }
-  [dir="rtl"] .toolbar .toolbar-bar .toolbar-tab > .toolbar-icon:before {
+  [dir=rtl] .toolbar .toolbar-bar .toolbar-tab > .toolbar-icon:before {
     left: auto;
     right: 0;
   }
 }
-
 @media only screen and (min-width: 36em) {
   .toolbar .toolbar-bar .toolbar-tab > .toolbar-icon {
-    background-position: left center;
-    /* LTR */
-    padding-left: 2.75em;
-    /* LTR */
-    padding-right: 1.3333em;
-    /* LTR */
+    background-position: left center; /* LTR */
+    padding-left: 2.75em; /* LTR */
+    padding-right: 1.3333em; /* LTR */
     text-indent: 0;
     width: auto;
   }
-  [dir="rtl"] .toolbar .toolbar-bar .toolbar-tab > .toolbar-icon {
+  [dir=rtl] .toolbar .toolbar-bar .toolbar-tab > .toolbar-icon {
     background-position: right center;
     padding-left: 1.3333em;
     padding-right: 2.75em;
   }
   .toolbar .toolbar-bar .toolbar-tab > .toolbar-icon:before {
     background-size: 100% auto;
-    left: 0.6667em;
-    /* LTR */
+    left: 0.6667em; /* LTR */
     width: 20px;
   }
   .no-svg .toolbar .toolbar-bar .toolbar-tab > .toolbar-icon:before {
     background-size: auto auto;
   }
-  [dir="rtl"] .toolbar .toolbar-bar .toolbar-tab > .toolbar-icon:before {
+  [dir=rtl] .toolbar .toolbar-bar .toolbar-tab > .toolbar-icon:before {
     left: 0;
     right: 0.6667em;
   }
 }
-
 /**
  *  Accessibility/focus
  */
@@ -376,11 +356,10 @@
 }
 
 .toolbar .toolbar-icon.toolbar-handle:before {
-  left: 1.6667em;
-  /* LTR */
+  left: 1.6667em; /* LTR */
 }
 
-[dir="rtl"] .toolbar .toolbar-icon.toolbar-handle:before {
+[dir=rtl] .toolbar .toolbar-icon.toolbar-handle:before {
   left: auto;
   right: 1.6667em;
 }
@@ -401,7 +380,7 @@
   margin: 0 auto;
 }
 
-[dir="rtl"] .toolbar .toolbar-toggle-orientation .toolbar-icon {
+[dir=rtl] .toolbar .toolbar-toggle-orientation .toolbar-icon {
   padding: 0;
 }
 
@@ -409,7 +388,7 @@
  * @file toolbar.menu.css
  */
 .toolbar .toolbar-menu,
-[dir="rtl"] .toolbar .toolbar-menu {
+[dir=rtl] .toolbar .toolbar-menu {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -417,8 +396,7 @@
 
 .toolbar .toolbar-box {
   display: block;
-  line-height: 1em;
-  /* this prevents the value "normal" from being returned as the line-height */
+  line-height: 1em; /* this prevents the value "normal" from being returned as the line-height */
   position: relative;
   width: auto;
 }
@@ -445,16 +423,14 @@
 }
 
 .toolbar .toolbar-tray-vertical li.open > ul {
-  display: block;
-  /* Show the sub-menus */
+  display: block; /* Show the sub-menus */
 }
 
 .toolbar .toolbar-tray-vertical .toolbar-handle + a {
-  margin-right: 3em;
-  /* LTR */
+  margin-right: 3em; /* LTR */
 }
 
-[dir="rtl"] .toolbar .toolbar-tray-vertical .toolbar-handle + a {
+[dir=rtl] .toolbar .toolbar-tray-vertical .toolbar-handle + a {
   margin-left: 3em;
   margin-right: 0;
 }
@@ -471,7 +447,6 @@
     width: 100%;
   }
 }
-
 /**
  * Items.
  */
@@ -530,13 +505,12 @@
   height: 100%;
   padding: 0;
   position: absolute;
-  right: 0;
-  /* LTR */
+  right: 0; /* LTR */
   top: 0;
   z-index: 1;
 }
 
-[dir="rtl"] .toolbar .toolbar-icon.toolbar-handle {
+[dir=rtl] .toolbar .toolbar-icon.toolbar-handle {
   left: 0;
   padding: 0;
   right: auto;
@@ -567,7 +541,6 @@
     display: none;
   }
 }
-
 .toolbar-loading #toolbar-administration {
   overflow: hidden;
 }
@@ -651,7 +624,6 @@
     display: block;
   }
 }
-
 /* Layer the bar just above the trays and above contextual link triggers. */
 .toolbar-oriented .toolbar-bar {
   z-index: 502;
@@ -678,13 +650,12 @@ body.toolbar-tray-open.toolbar-fixed.toolbar-vertical .toolbar-oriented {
 .toolbar-loading.toolbar-horizontal .toolbar .toolbar-tray .toolbar-menu > li,
 .toolbar .toolbar-bar .toolbar-tab,
 .toolbar .toolbar-tray-horizontal li {
-  float: left;
-  /* LTR */
+  float: left; /* LTR */
 }
 
-[dir="rtl"] .toolbar-loading.toolbar-horizontal .toolbar .toolbar-tray .toolbar-menu > li,
-[dir="rtl"] .toolbar .toolbar-bar .toolbar-tab,
-[dir="rtl"] .toolbar .toolbar-tray-horizontal li {
+[dir=rtl] .toolbar-loading.toolbar-horizontal .toolbar .toolbar-tray .toolbar-menu > li,
+[dir=rtl] .toolbar .toolbar-bar .toolbar-tab,
+[dir=rtl] .toolbar .toolbar-tray-horizontal li {
   float: right;
 }
 
@@ -693,40 +664,35 @@ body.toolbar-tray-open.toolbar-fixed.toolbar-vertical .toolbar-oriented {
 @media only screen {
   .toolbar .toolbar-bar .toolbar-tab,
   .toolbar .toolbar-tray-horizontal li {
-    float: none;
-    /* LTR */
+    float: none; /* LTR */
   }
-  [dir="rtl"] .toolbar .toolbar-bar .toolbar-tab,
-  [dir="rtl"] .toolbar .toolbar-tray-horizontal li {
+  [dir=rtl] .toolbar .toolbar-bar .toolbar-tab,
+  [dir=rtl] .toolbar .toolbar-tray-horizontal li {
     float: none;
   }
 }
-
 /* This min-width media query is meant to provide basic horizontal layout to
  * the main menu tabs when JavaScript is disabled on user agents that understand
  * media queries. */
 @media (min-width: 16.5em) {
   .toolbar .toolbar-bar .toolbar-tab,
   .toolbar .toolbar-tray-horizontal li {
-    float: left;
-    /* LTR */
+    float: left; /* LTR */
   }
-  [dir="rtl"] .toolbar .toolbar-bar .toolbar-tab,
-  [dir="rtl"] .toolbar .toolbar-tray-horizontal li {
+  [dir=rtl] .toolbar .toolbar-bar .toolbar-tab,
+  [dir=rtl] .toolbar .toolbar-tray-horizontal li {
     float: right;
   }
 }
-
 /* Present the admin toolbar tabs horizontally when the configured narrow
  * breakpoint is active. */
 .toolbar-oriented .toolbar-bar .toolbar-tab,
 .toolbar-oriented .toolbar-tray-horizontal li {
-  float: left;
-  /* LTR */
+  float: left; /* LTR */
 }
 
-[dir="rtl"] .toolbar-oriented .toolbar-bar .toolbar-tab,
-[dir="rtl"] .toolbar-oriented .toolbar-tray-horizontal li {
+[dir=rtl] .toolbar-oriented .toolbar-bar .toolbar-tab,
+[dir=rtl] .toolbar-oriented .toolbar-tray-horizontal li {
   float: right;
 }
 
@@ -739,14 +705,13 @@ body.toolbar-tray-open.toolbar-fixed.toolbar-vertical .toolbar-oriented {
 }
 
 .toolbar-oriented .toolbar-tray-vertical {
-  left: -100%;
-  /* LTR */
+  left: -100%; /* LTR */
   position: absolute;
   width: 240px;
   width: 15rem;
 }
 
-[dir="rtl"] .toolbar-oriented .toolbar-tray-vertical {
+[dir=rtl] .toolbar-oriented .toolbar-tray-vertical {
   left: auto;
   right: -100%;
 }
@@ -761,10 +726,9 @@ body.toolbar-tray-open.toolbar-fixed.toolbar-vertical .toolbar-oriented {
 
 .toolbar-oriented .toolbar-tray-vertical > .toolbar-lining:before {
   bottom: 0;
-  content: '';
+  content: "";
   display: block;
-  left: 0;
-  /* LTR */
+  left: 0; /* LTR */
   position: fixed;
   top: 0;
   width: 240px;
@@ -772,7 +736,7 @@ body.toolbar-tray-open.toolbar-fixed.toolbar-vertical .toolbar-oriented {
   z-index: -1;
 }
 
-[dir="rtl"] .toolbar .toolbar-tray-vertical > .toolbar-lining:before {
+[dir=rtl] .toolbar .toolbar-tray-vertical > .toolbar-lining:before {
   left: auto;
   right: 0;
 }
@@ -806,11 +770,10 @@ body.toolbar-fixed .toolbar .toolbar-tray-vertical {
 
 /* Bring the tray into the viewport. By default it is just off-screen. */
 .toolbar-oriented .toolbar-tray-vertical.is-active {
-  left: 0;
-  /* LTR */
+  left: 0; /* LTR */
 }
 
-[dir="rtl"] .toolbar-oriented .toolbar-tray-vertical.is-active {
+[dir=rtl] .toolbar-oriented .toolbar-tray-vertical.is-active {
   left: auto;
   right: 0;
 }
@@ -818,10 +781,8 @@ body.toolbar-fixed .toolbar .toolbar-tray-vertical {
 /* When the configured standard breakpoint is active, the tray appears to push
  * the page content away from the edge of the viewport. */
 body.toolbar-tray-open.toolbar-vertical.toolbar-fixed {
-  margin-left: 240px;
-  /* LTR */
-  margin-left: 15rem;
-  /* LTR */
+  margin-left: 240px; /* LTR */
+  margin-left: 15rem; /* LTR */
 }
 
 @media print {
@@ -829,19 +790,17 @@ body.toolbar-tray-open.toolbar-vertical.toolbar-fixed {
     margin-left: 0;
   }
 }
-
-[dir="rtl"] body.toolbar-tray-open.toolbar-vertical.toolbar-fixed {
+[dir=rtl] body.toolbar-tray-open.toolbar-vertical.toolbar-fixed {
   margin-left: auto;
   margin-right: 240px;
   margin-right: 15rem;
 }
 
 @media print {
-  [dir="rtl"] body.toolbar-tray-open.toolbar-vertical.toolbar-fixed {
+  [dir=rtl] body.toolbar-tray-open.toolbar-vertical.toolbar-fixed {
     margin-right: 0;
   }
 }
-
 /**
  * ToolBar tray orientation toggle.
  */
@@ -860,23 +819,21 @@ body.toolbar-tray-open.toolbar-vertical.toolbar-fixed {
 .toolbar-oriented .toolbar-tray-horizontal .toolbar-toggle-orientation {
   bottom: 0;
   position: absolute;
-  right: 0;
-  /* LTR */
+  right: 0; /* LTR */
   top: auto;
 }
 
-[dir="rtl"] .toolbar-oriented .toolbar-tray-horizontal .toolbar-toggle-orientation {
+[dir=rtl] .toolbar-oriented .toolbar-tray-horizontal .toolbar-toggle-orientation {
   left: 0;
   right: auto;
 }
 
 .toolbar-oriented .toolbar-tray-vertical .toolbar-toggle-orientation {
-  float: right;
-  /* LTR */
+  float: right; /* LTR */
   width: 100%;
 }
 
-[dir="rtl"] .toolbar-oriented .toolbar-tray-vertical .toolbar-toggle-orientation {
+[dir=rtl] .toolbar-oriented .toolbar-tray-vertical .toolbar-toggle-orientation {
   float: left;
 }
 
@@ -925,12 +882,11 @@ body.toolbar-tray-open.toolbar-vertical.toolbar-fixed {
  */
 .toolbar .toolbar-bar {
   background-color: #0f0f0f;
-  box-shadow: -1px 0 3px 1px rgba(0, 0, 0, 0.3333);
-  /* LTR */
+  box-shadow: -1px 0 3px 1px rgba(0, 0, 0, 0.3333); /* LTR */
   color: #ddd;
 }
 
-[dir="rtl"] .toolbar .toolbar-bar {
+[dir=rtl] .toolbar .toolbar-bar {
   box-shadow: 1px 0 3px 1px rgba(0, 0, 0, 0.3333);
 }
 
@@ -959,24 +915,21 @@ body.toolbar-tray-open.toolbar-vertical.toolbar-fixed {
 }
 
 .toolbar-horizontal .toolbar-tray > .toolbar-lining {
-  padding-right: 5em;
-  /* LTR */
+  padding-right: 5em; /* LTR */
 }
 
-[dir="rtl"] .toolbar-horizontal .toolbar-tray > .toolbar-lining {
+[dir=rtl] .toolbar-horizontal .toolbar-tray > .toolbar-lining {
   padding-right: 0;
   padding-left: 5em;
 }
 
 .toolbar .toolbar-tray-vertical {
   background-color: #f5f5f5;
-  border-right: 1px solid #aaa;
-  /* LTR */
-  box-shadow: -1px 0 5px 2px rgba(0, 0, 0, 0.3333);
-  /* LTR */
+  border-right: 1px solid #aaa; /* LTR */
+  box-shadow: -1px 0 5px 2px rgba(0, 0, 0, 0.3333); /* LTR */
 }
 
-[dir="rtl"] .toolbar .toolbar-tray-vertical {
+[dir=rtl] .toolbar .toolbar-tray-vertical {
   border-left: 1px solid #aaa;
   border-right: 0 none;
   box-shadow: 1px 0 5px 2px rgba(0, 0, 0, 0.3333);
@@ -984,11 +937,10 @@ body.toolbar-tray-open.toolbar-vertical.toolbar-fixed {
 
 .toolbar-horizontal .toolbar-tray {
   border-bottom: 1px solid #aaa;
-  box-shadow: -2px 1px 3px 1px rgba(0, 0, 0, 0.3333);
-  /* LTR */
+  box-shadow: -2px 1px 3px 1px rgba(0, 0, 0, 0.3333); /* LTR */
 }
 
-[dir="rtl"] .toolbar-horizontal .toolbar-tray {
+[dir=rtl] .toolbar-horizontal .toolbar-tray {
   box-shadow: 2px 1px 3px 1px rgba(0, 0, 0, 0.3333);
 }
 
@@ -1016,21 +968,19 @@ body.toolbar-tray-open.toolbar-vertical.toolbar-fixed {
 }
 
 .toolbar-horizontal .toolbar-tray .menu-item + .menu-item {
-  border-left: 1px solid #ddd;
-  /* LTR */
+  border-left: 1px solid #ddd; /* LTR */
 }
 
-[dir="rtl"] .toolbar-horizontal .toolbar-tray .menu-item + .menu-item {
+[dir=rtl] .toolbar-horizontal .toolbar-tray .menu-item + .menu-item {
   border-left: 0 none;
   border-right: 1px solid #ddd;
 }
 
 .toolbar-horizontal .toolbar-tray .menu-item:last-child {
-  border-right: 1px solid #ddd;
-  /* LTR */
+  border-right: 1px solid #ddd; /* LTR */
 }
 
-[dir="rtl"] .toolbar-horizontal .toolbar-tray .menu-item:last-child {
+[dir=rtl] .toolbar-horizontal .toolbar-tray .menu-item:last-child {
   border-left: 1px solid #ddd;
 }
 
@@ -1056,11 +1006,10 @@ body.toolbar-tray-open.toolbar-vertical.toolbar-fixed {
 }
 
 .toolbar .toolbar-tray-vertical .toolbar-menu .toolbar-menu .toolbar-menu .toolbar-menu {
-  margin-left: 0.25em;
-  /* LTR */
+  margin-left: 0.25em; /* LTR */
 }
 
-[dir="rtl"] .toolbar .toolbar-tray-vertical .toolbar-menu .toolbar-menu .toolbar-menu .toolbar-menu {
+[dir=rtl] .toolbar .toolbar-tray-vertical .toolbar-menu .toolbar-menu .toolbar-menu .toolbar-menu {
   margin-left: 0;
   margin-right: 0.25em;
 }
@@ -1079,21 +1028,19 @@ body.toolbar-tray-open.toolbar-vertical.toolbar-fixed {
 }
 
 .toolbar-horizontal .toolbar-tray .toolbar-toggle-orientation {
-  border-left: 1px solid #c9c9c9;
-  /* LTR */
+  border-left: 1px solid #c9c9c9; /* LTR */
 }
 
-[dir="rtl"] .toolbar-horizontal .toolbar-tray .toolbar-toggle-orientation {
+[dir=rtl] .toolbar-horizontal .toolbar-tray .toolbar-toggle-orientation {
   border-left: 0 none;
   border-right: 1px solid #c9c9c9;
 }
 
 .toolbar .toolbar-toggle-orientation > .toolbar-lining {
-  float: right;
-  /* LTR */
+  float: right; /* LTR */
 }
 
-[dir="rtl"] .toolbar .toolbar-toggle-orientation > .toolbar-lining {
+[dir=rtl] .toolbar .toolbar-toggle-orientation > .toolbar-lining {
   float: left;
 }
 
@@ -1147,8 +1094,7 @@ body.toolbar-tray-open.toolbar-vertical.toolbar-fixed {
 .toolbar-tray-horizontal li.menu-item--expanded.hover-intent ul ul ul ul,
 .toolbar-tray-horizontal li.menu-item--expanded.hover-intent ul ul ul ul ul {
   display: none;
-  left: -999em;
-  /* LTR */
+  left: -999em; /* LTR */
 }
 
 /* Lists nested under hovered list items */
@@ -1158,8 +1104,7 @@ body.toolbar-tray-open.toolbar-vertical.toolbar-fixed {
 .toolbar-tray-horizontal li li li li.menu-item--expanded.hover-intent ul,
 .toolbar-tray-horizontal li li li li li.menu-item--expanded.hover-intent ul {
   display: block;
-  left: auto;
-  /* LTR */
+  left: auto; /* LTR */
 }
 
 .toolbar-tray-horizontal .menu ul li a,
@@ -1171,7 +1116,7 @@ body.toolbar-tray-open.toolbar-vertical.toolbar-fixed {
   display: block;
   position: absolute;
   width: 200px;
-  box-shadow: 2px 2px 3px rgba(0, 0, 0, 0.4);
+  box-shadow: 2px 2px 3px hsla(0, 0%, 0%, 0.4);
   z-index: 1;
 }
 
@@ -1210,103 +1155,101 @@ body.toolbar-tray-open.toolbar-vertical.toolbar-fixed {
   display: block;
 }
 
-[dir="rtl"] .toolbar-tray-horizontal .menu-item:hover {
+[dir=rtl] .toolbar-tray-horizontal .menu-item:hover {
   background: #fff;
 }
 
-[dir="rtl"] .toolbar-tray-horizontal .menu-item a:focus {
+[dir=rtl] .toolbar-tray-horizontal .menu-item a:focus {
   background: #abeae4;
 }
 
-[dir="rtl"] .toolbar-tray-horizontal .toolbar-menu:not(:first-child) li.menu-item--expanded > a:focus {
+[dir=rtl] .toolbar-tray-horizontal .toolbar-menu:not(:first-child) li.menu-item--expanded > a:focus {
   background-position: center right;
   background-image: url("../misc/icons/0074bd/chevron-right.svg");
   background-repeat: no-repeat;
 }
 
-[dir="rtl"] .toolbar-tray-horizontal .menu-item--expanded .menu {
+[dir=rtl] .toolbar-tray-horizontal .menu-item--expanded .menu {
   background: #fff;
   width: auto;
   height: auto;
 }
 
-[dir="rtl"] .toolbar-tray-horizontal .menu-item--expanded {
+[dir=rtl] .toolbar-tray-horizontal .menu-item--expanded {
   background-color: #f5f5f2;
 }
 
-[dir="rtl"] .toolbar-tray-horizontal ul li li.menu-item {
+[dir=rtl] .toolbar-tray-horizontal ul li li.menu-item {
   border-top: none transparent;
   border-right: 1px solid #dddddd;
   border-bottom: 1px solid #dddddd;
   border-left: 1px solid #dddddd;
 }
 
-[dir="rtl"] .toolbar .toolbar-tray-horizontal .menu-item:last-child {
+[dir=rtl] .toolbar .toolbar-tray-horizontal .menu-item:last-child {
   border-left: 1px solid #dddddd;
   border-right: 1px solid #dddddd;
 }
 
-[dir="rtl"] .toolbar .toolbar-tray-horizontal ul ul li.menu-item:first-child {
+[dir=rtl] .toolbar .toolbar-tray-horizontal ul ul li.menu-item:first-child {
   border-top: 1px solid #dddddd;
 }
 
-[dir="rtl"] .toolbar-tray-horizontal li.menu-item--expanded.hover-intent ul ul,
-[dir="rtl"] .toolbar-tray-horizontal li.menu-item--expanded.hover-intent ul ul ul,
-[dir="rtl"] .toolbar-tray-horizontal li.menu-item--expanded.hover-intent ul ul ul ul,
-[dir="rtl"] .toolbar-tray-horizontal li.menu-item--expanded.hover-intent ul ul ul ul ul {
+[dir=rtl] .toolbar-tray-horizontal li.menu-item--expanded.hover-intent ul ul,
+[dir=rtl] .toolbar-tray-horizontal li.menu-item--expanded.hover-intent ul ul ul,
+[dir=rtl] .toolbar-tray-horizontal li.menu-item--expanded.hover-intent ul ul ul ul,
+[dir=rtl] .toolbar-tray-horizontal li.menu-item--expanded.hover-intent ul ul ul ul ul {
   display: none;
-  left: -999em;
-  /* LTR */
+  left: -999em; /* LTR */
 }
 
 /* Lists nested under hovered list items */
-[dir="rtl"] .toolbar-tray-horizontal li.menu-item--expanded.hover-intent ul,
-[dir="rtl"] .toolbar-tray-horizontal li li.menu-item--expanded.hover-intent ul,
-[dir="rtl"] .toolbar-tray-horizontal li li li.menu-item--expanded.hover-intent ul,
-[dir="rtl"] .toolbar-tray-horizontal li li li li.menu-item--expanded.hover-intent ul,
-[dir="rtl"] .toolbar-tray-horizontal li li li li li.menu-item--expanded.hover-intent ul {
+[dir=rtl] .toolbar-tray-horizontal li.menu-item--expanded.hover-intent ul,
+[dir=rtl] .toolbar-tray-horizontal li li.menu-item--expanded.hover-intent ul,
+[dir=rtl] .toolbar-tray-horizontal li li li.menu-item--expanded.hover-intent ul,
+[dir=rtl] .toolbar-tray-horizontal li li li li.menu-item--expanded.hover-intent ul,
+[dir=rtl] .toolbar-tray-horizontal li li li li li.menu-item--expanded.hover-intent ul {
   display: block;
-  left: auto;
-  /* LTR */
+  left: auto; /* LTR */
 }
 
-[dir="rtl"] .toolbar-tray-horizontal .menu ul li a,
-[dir="rtl"] .toolbar-tray-horizontal .menu ul .toolbar-icon {
+[dir=rtl] .toolbar-tray-horizontal .menu ul li a,
+[dir=rtl] .toolbar-tray-horizontal .menu ul .toolbar-icon {
   padding: 12px 15px 12px 12px;
 }
 
-[dir="rtl"] .toolbar-tray-horizontal ul li.menu-item--expanded.hover-intent ul {
+[dir=rtl] .toolbar-tray-horizontal ul li.menu-item--expanded.hover-intent ul {
   display: block;
   position: absolute;
   width: 200px;
-  box-shadow: 2px 2px 3px rgba(0, 0, 0, 0.4);
+  box-shadow: 2px 2px 3px hsla(0, 0%, 0%, 0.4);
   z-index: 1;
 }
 
-[dir="rtl"] .toolbar-tray-horizontal ul li.menu-item--expanded .menu-item > ul {
+[dir=rtl] .toolbar-tray-horizontal ul li.menu-item--expanded .menu-item > ul {
   display: none;
 }
 
-[dir="rtl"] .toolbar-tray-horizontal ul li.menu-item--expanded ul li.menu-item--expanded {
+[dir=rtl] .toolbar-tray-horizontal ul li.menu-item--expanded ul li.menu-item--expanded {
   background-position: center left;
   background-image: url("../misc/icons/0074bd/chevron-left.svg");
   background-repeat: no-repeat;
 }
 
-[dir="rtl"] .toolbar-tray-horizontal ul li.menu-item--expanded .menu-item.hover-intent ul {
+[dir=rtl] .toolbar-tray-horizontal ul li.menu-item--expanded .menu-item.hover-intent ul {
   display: block;
   margin: -40px 197px 0 0;
 }
 
-[dir="rtl"] .toolbar-tray-horizontal li:hover ul li {
+[dir=rtl] .toolbar-tray-horizontal li:hover ul li {
   float: none;
 }
 
-[dir="rtl"] .toolbar-tray-horizontal li.hover-intent ul li {
+[dir=rtl] .toolbar-tray-horizontal li.hover-intent ul li {
   float: none;
 }
 
-[dir="rtl"] .toolbar-tray-horizontal .toolbar .level-2 > ul {
+[dir=rtl] .toolbar-tray-horizontal .toolbar .level-2 > ul {
   position: absolute;
   padding-top: 0;
   top: 0;
@@ -1314,20 +1257,18 @@ body.toolbar-tray-open.toolbar-vertical.toolbar-fixed {
   width: 200px;
 }
 
-[dir="rtl"] .toolbar .toolbar-tray-vertical li.open > ul.toolbar-menu.clearfix {
+[dir=rtl] .toolbar .toolbar-tray-vertical li.open > ul.toolbar-menu.clearfix {
   display: block;
 }
 
 .toolbar-fixed {
   padding-top: 39px;
 }
-
 @media screen and (max-width: 765px) {
   .toolbar-fixed .toolbar-tray {
     display: none !important;
   }
 }
-
 @media screen and (min-width: 976px) {
   .toolbar-fixed {
     padding-top: 79px;
@@ -1345,7 +1286,6 @@ body.toolbar-tray-open.toolbar-vertical.toolbar-fixed {
 .video-embed-field-responsive-video {
   position: relative;
 }
-
 .video-embed-field-responsive-video iframe {
   position: absolute;
   top: 0;
@@ -1356,11 +1296,9 @@ body.toolbar-tray-open.toolbar-vertical.toolbar-fixed {
   height: 100%;
   margin: 0;
 }
-
 .video-embed-field-responsive-video:after {
-  content: '';
+  content: "";
   display: block;
   padding-bottom: 56.25%;
 }
-
 /*# sourceMappingURL=../maps/cms.css.map */

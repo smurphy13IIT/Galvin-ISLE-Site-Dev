@@ -448,10 +448,10 @@
     }
     .views-field-title a {
         color: $black;
-        margin-bottom: none;
+        margin-bottom: 0;
         &:hover,
         &:focus {
-            text-decoration: none;
+            //text-decoration: none;
         }
     }
 

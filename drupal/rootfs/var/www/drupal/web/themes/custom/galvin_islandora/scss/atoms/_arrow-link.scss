@@ -18,17 +18,17 @@
     &:after {
       //font-family: "Flaticon";
       //content: $flaticon-long-arrow;
-      content: "\f061";
-      font-family: $font-awesome;
-      font-weight: 900;
-      transition: padding-left 0.31s ease;
-      padding-left: rem-calc(5);
-      color: $primary-color;
+      //content: "\f061";
+      //font-family: $font-awesome;
+      //font-weight: 900;
+      //transition: padding-left 0.31s ease;
+      //padding-left: rem-calc(5);
+      //color: $primary-color;
     }
     &:hover {
-      text-decoration: none;
+      //text-decoration: none;
       &:after {
-        padding-left: 0.625rem;
+        //padding-left: 0.625rem;
       }
     }
   }

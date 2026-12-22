@@ -3,39 +3,43 @@
 <div class="grid-container">
   <div class="grid-x grid-margin-x">
 
-    <div class="cell initial-12 medium-6 initial-order-1">
+    <div class="cell initial-12 medium-12 initial-order-1">
       <a class="site-footer__logo" href="/">
         <img src="{{ base_path ~ directory }}/assets/img/footer-logo.svg" width="425" height="33" alt='Illinois Institute of Technology Logo'>
       </a>
     </div>
 
-    <div class="cell initial-12 medium-3 medium-auto initial-order-2 site-footer__contact-column medium-order-3">
+    <div class="cell initial-12 medium-4 initial-order-2 site-footer__contact-column medium-order-3">
       <h2 class="eyebrow">{{ 'Contact'|t }}</h2>
       <div class="site-footer__contact">
         {{ content.field_component_body }}
         <p class='phone'><i class='fi flaticon-phone'></i><span>{{ content.field_fcb_phone_number }}</span></p>
         <p>{{ content.field_fcb_contact_link }}</p>
       </div>
-    </div>
-
-    <div class="cell initial-12 medium-6 site-footer__social-media-column initial-order-3 medium-order-2">
       <div class="site-footer__social-media">
         <h2 class="show-for-sr">{{ 'Social Media Links'|t }}</h2>
         {{ oho_macros.field_list(content.field_fcb_social_media_links, 'social-media') }}
       </div>
     </div>
 
-    <div class="cell initial-12 medium-3 site-footer__campus-column initial-order-4">
+    <div class="cell initial-12 medium-4 site-footer__campus-column initial-order-4">
       <div class="site-footer__campus">
         <h2 class="eyebrow">{{ 'Campus'|t }}</h2>
         {{ oho_macros.link_field_list(content.field_fcb_utility_links) }}
       </div>
     </div>
 
-    <div class="cell initial-12 medium-3 site-footer__web-links-column initial-order-4">
+    <div class="cell initial-12 medium-4 site-footer__web-links-column initial-order-4">
       <div class="site-footer__web-links">
         <h2 class="eyebrow">{{ 'Web Links'|t }}</h2>
-        {{ oho_macros.link_field_list(content.field_fcb_site_links) }}
+        {# Web links, then "Cookie settings": reopens the cookie banner so visitors can change their choice at any time
+           (Klaro opens it for any rel="open-consent-manager" link; href="#" because the theme's jump-link script grabs every other "#..." link). 2026-10-20 #}
+        <ul>
+          {% for link_item in content.field_fcb_site_links|field_value %}
+            <li>{{ link(link_item['#title'], link_item['#url']) }}</li>
+          {% endfor %}
+          <li><a href="#" role="button" rel="open-consent-manager" aria-haspopup="dialog">{{ 'Cookie settings'|t }}</a></li>
+        </ul>
       </div>
     </div>
 

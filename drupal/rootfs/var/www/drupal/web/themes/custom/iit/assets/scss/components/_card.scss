@@ -157,7 +157,7 @@ $content-item-scope: 'p, span, a' !default;
   }
 }
 
-// --------------- Unbounded
+// --------------- Unbounded (sync-nudge)
 .card.card--unbounded {
   .card__content__inner {
     padding: 0;
@@ -167,7 +167,9 @@ $content-item-scope: 'p, span, a' !default;
 }
 // --------------- Grid Rows
 .card-grid-row {
-  max-width: rem-calc(1320);
+  max-width: rem-calc(1160);   // design review: match .grid-container (72.5rem) so it keeps a 20px side floor
+  padding: rem-calc(0 20);     // design review: keep a 20px side floor (was 0)
+
   @include breakpoint(medium up) {
     display: grid;
     grid-gap: rem-calc(35);
@@ -176,14 +178,8 @@ $content-item-scope: 'p, span, a' !default;
     grid-template-areas: "first first first first first second second" "first first first first first third third" ". even even even odd odd odd";
     position: relative;
   }
-  @include breakpoint(medium up) {
-    transform: translateX(-50px);
-  }
-  @media screen and (min-width: rem-calc(1300)) {
-    transform: translateX(-69px);
-  }
 
-  .card--news {
+  .card--news, .card--blog {
     &:nth-child(even) {
       @include breakpoint(medium up) {
         grid-area: even;
@@ -199,7 +195,8 @@ $content-item-scope: 'p, span, a' !default;
   }
 
   .card--medium,
-  .card--news:first-child {
+  .card--news:first-child,
+  .card--blog:first-child {
     @include breakpoint(medium up) {
       grid-area: first;
       transform: none;
@@ -207,7 +204,9 @@ $content-item-scope: 'p, span, a' !default;
   }
   .card--small,
   .card--news:nth-child(2),
-  .card--news:nth-child(3) {
+  .card--news:nth-child(3),
+  .card--blog:nth-child(2),
+  .card--blog:nth-child(3) {
     @include breakpoint(medium up) {
       grid-area: second;
       grid-row: auto;
@@ -222,6 +221,118 @@ $content-item-scope: 'p, span, a' !default;
   }
 }
 
+// design review 2026-09-17: news LISTING pages + the News-section paragraph
+// (.section--cards-grid on EVERYTHING except the home page, which keeps its own
+// higher-specificity .page--home override in content-types/_home.scss untouched)
+// now use the SAME feature layout as the home page — a tall feature image
+// (~1.28 ratio) with its title in DARK below it, two stacked cards on the right,
+// and any story after the top 3 as a uniform 3-up small card. (Was: a white
+// title overlaid on a shorter, ~1.5-ratio image via the .card--news:first-child
+// overlay further down. These rules mirror the .page--home rules, minus the
+// .page--home scope, plus .card--blog, plus the -n+3 cap needed because listing
+// pages have MANY cards — the home section only ever has 3.)
+
+// feature (1st) card title 32px + body 22px (all widths, as on the home page).
+.section--cards-grid .card-grid-row .card--news:first-child .card__content__inner .arrow-link,
+.section--cards-grid .card-grid-row .card--news:first-child .card__content__inner .arrow-link a,
+.section--cards-grid .card-grid-row .card--blog:first-child .card__content__inner .arrow-link,
+.section--cards-grid .card-grid-row .card--blog:first-child .card__content__inner .arrow-link a {
+  font-size: 32px !important;
+}
+.section--cards-grid .card-grid-row .card--news:first-child .card__content__inner p,
+.section--cards-grid .card-grid-row .card--blog:first-child .card__content__inner p {
+  font-size: 22px !important;
+}
+
+.section--cards-grid .card-grid-row {
+  @include breakpoint(medium up) {
+    // minmax(0,1fr), NOT 1fr: bare 1fr = minmax(auto,1fr), so a card image's
+    // min-content floors each track and the 6 tracks overflow the ~1120 rail.
+    // minmax(0,…) lets tracks shrink to the fr share so feature (span 4) ~735px,
+    // secondary (span 2) ~350px.
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-column-gap: 2.1875rem;
+    grid-row-gap: 1.25rem;
+    // feature spans both image rows PLUS the title row between them, so its
+    // bottom always meets the second right image regardless of title height.
+    grid-template-areas:
+      "feat feat feat feat rimg1 rimg1"
+      "feat feat feat feat rtxt1 rtxt1"
+      "feat feat feat feat rimg2 rimg2"
+      "ftxt ftxt ftxt ftxt rtxt2 rtxt2"
+      "more more more more more more";
+    align-content: start;
+
+    // dissolve ONLY the first three cards so their media/content flow into the
+    // grid areas; cards 4+ stay real cards for the uniform 3-up row below.
+    > .card--news:nth-child(-n+3),
+    > .card--blog:nth-child(-n+3) {
+      display: contents;
+    }
+    // feature (1st): image fills the tall feat area, title/copy in the row below
+    > .card--news:nth-child(1) .card__media,
+    > .card--blog:nth-child(1) .card__media {
+      grid-area: feat;
+      // beat the .card--news/.card--blog:first-child overlay's position:absolute
+      // (news pages already resolve to relative, but blog pages did not, leaving
+      // the feature image tall/portrait instead of filling the feat area).
+      position: relative;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+    }
+    > .card--news:nth-child(1) .card__media img,
+    > .card--blog:nth-child(1) .card__media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+    > .card--news:nth-child(1) .card__content,
+    > .card--blog:nth-child(1) .card__content { grid-area: ftxt; }
+    // right column: 2nd + 3rd cards, image row above text row
+    > .card--news:nth-child(2) .card__media,
+    > .card--blog:nth-child(2) .card__media { grid-area: rimg1; margin: 0; }
+    > .card--news:nth-child(2) .card__content,
+    > .card--blog:nth-child(2) .card__content { grid-area: rtxt1; }
+    > .card--news:nth-child(3) .card__media,
+    > .card--blog:nth-child(3) .card__media { grid-area: rimg2; margin: 0; }
+    > .card--news:nth-child(3) .card__content,
+    > .card--blog:nth-child(3) .card__content { grid-area: rtxt2; }
+    > .btn--more {
+      grid-area: more;
+      justify-self: start;
+      width: max-content;
+    }
+
+    // Every story after the top 3 renders as a uniform VERTICAL small card,
+    // 3-up (~350px), image on top.
+    .card--news:nth-child(n+4),
+    .card--blog:nth-child(n+4) {
+      grid-area: auto;
+      grid-column: span 2;   // 3-up within the 6-col rail (~350px)
+      grid-row: auto;
+      max-width: none;
+      width: auto;
+      transform: none;
+      display: block;        // undo card('small','horizontal') flex row
+
+      .card__media {
+        flex: none;
+        width: 100%;
+        max-width: 100%;
+        margin-bottom: rem-calc(20);   // image back on top
+      }
+      .card__content {
+        padding-left: 0;
+      }
+      .card__content p {
+        display: block;      // secondary items keep their teaser copy
+      }
+    }
+  }
+}
+
 .podcast-icon {
   font-weight: bold;
   text-transform: uppercase;
@@ -231,7 +342,7 @@ $content-item-scope: 'p, span, a' !default;
 }
 
 /// -------- NEWS CARDS
-.card--news {
+.card--news, .card--blog {
   position: relative;
   // first card is 'large' for desktop and 'medium' for mobile
   &:first-child {
@@ -350,6 +461,106 @@ $content-item-scope: 'p, span, a' !default;
   }
 }
 
+// Unbounded news + blog cards: always stack vertically (image on top,
+// title/text below), overriding the position-based horizontal / first-child
+// overlay layouts. design review 2026-09-17: extended to .card--blog so the
+// blog page's feature + grid cards match the news pages — this rule was
+// .card--news only, which left blog cards on the old white-text-on-image
+// overlay (scrim + centered white text). The feature card's IMAGE still fills
+// its area because the .section--cards-grid grid rules above out-specify the
+// height:auto / img{height:auto} here.
+.card.card--unbounded.card--news,
+.card.card--unbounded.card--blog {
+  display: block;
+  min-height: 0;
+  background: transparent;
+
+  .card__media {
+    position: relative;
+    flex: none;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    margin-bottom: 1em;
+
+    &:before { content: none; }
+    img { height: auto; }
+  }
+
+  .card__content {
+    position: relative;
+    width: 100%;
+    display: block;
+    padding-left: 0;
+  }
+
+  // white content area, black + left-aligned text
+  .card__content__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0;
+    background: #fff;
+    color: #000;
+    text-align: left;
+
+    h2, h3, h3 a, p, a {
+      color: #000;
+    }
+
+    h3, h3 a {
+      font-weight: 600;
+    }
+    // design review: non-feature news title 16px (the HP feature/first card is
+    // overridden to 32px in content-types/_home.scss).
+    h3 a {
+      font-size: rem-calc(16);
+    }
+  }
+
+  // tags above the title, red tag links (they ARE links, so keep the underline).
+  .listing-item__tags {
+    order: -1;
+    a {
+      color: #CC0000;
+      font-weight: 600;          // design review 2026-09-15: FW 600 (was normal)
+      font-size: rem-calc(14);   // design review 2026-09-15: FS 14px (was 16)
+    }
+  }
+  .tags li:before {
+    content: none;
+  }
+
+  // comma-separate tags: drop the inter-tag margin, add a comma after each
+  .tags > ul > li:not(:last-child) {
+    margin-right: 0;
+
+    &:after {
+      content: ",";
+      color: #CC0000;
+    }
+  }
+}
+
+// Non-news content cards: pull the wysiwyg content up over the image.
+// .card__content is display:flex, so .card__content__inner is a flex item
+// (margins don't collapse) — margin-top moves it reliably.
+.card.card--unbounded:not(.card--news) .card__content__inner.full-wysiwyg {
+  margin-top: -56px;   // design review: first title line flush to the image bottom (was -50 -> box overhung 6px); wrap lines fall below the image
+
+  h3 {
+    line-height: 1.5;
+    font-weight: 600;
+  }
+  h3 a {
+    background: #fff;
+    padding: 0 0.75em rem-calc(8) 0;   // design review: padding-bottom extends the white box down to cover the image sliver below the HP CTA card title
+    font-weight: 600;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+}
+
 /// Specialties Card
 .section--specializations {
   .grid-margin-x {
@@ -394,4 +605,59 @@ $content-item-scope: 'p, span, a' !default;
       margin-bottom: rem-calc(40);
     }
   }
+}
+
+// =====================================================================
+// Design review: .section--cards card-grid tweaks (ported from theme.css)
+// =====================================================================
+.section--cards {
+  // Cards left-justified (packed from the left, aligned in a grid — a partial
+  // row sits under the row above, not re-centered), at their natural width.
+  // The grid lives inside the already-centered .grid-container, so the block
+  // as a whole stays centered on the page. (Do NOT use width:fit-content —
+  // the cells are 33.3% .medium-4, so fit-content shrinks the cards.)
+  .grid-x.grid-margin-x {
+    justify-content: flex-start;
+  }
+  // card content (title + body copy) left-justified
+  .card__content,
+  .card__content__inner {
+    text-align: left;
+  }
+  // section--cards headings force 600 over the global h3 700
+  h3 {
+    font-weight: 600 !important;
+  }
+  .lined-section-heading--linked h2 {
+    font-weight: 600 !important;
+  }
+}
+
+// Below 775px: cards go full width (one per row) keeping the 20px (2.5rem
+// total) gutter padding; overrides the 21.875rem .medium-4 cap + Foundation width.
+@media screen and (max-width: 48.4375em) {
+  .section--cards .grid-x.grid-margin-x > .cell {
+    width: calc(100% - 2.5rem);
+    max-width: 100%;
+  }
+}
+// 775-949px: cards FILL 2-up (drop the 350px cap) and stay left-justified, so
+// full rows span the width (balanced, no empty right) and the odd last card sits
+// left under column 1 (not centered / not stranded far-left with a big gap).
+@media screen and (min-width: 48.4375em) and (max-width: 59.3125em) {
+  .section--cards .grid-x.grid-margin-x > .cell {
+    width: calc(50% - 2.5rem);
+    max-width: none;
+  }
+}
+
+// full-wysiwyg card arrow-link title 25px
+.card__content__inner.full-wysiwyg .arrow-link {
+  font-size: 25px !important;
+}
+
+// news-grid feature (first) card 2-line title: tighten line-height
+.section--cards .card-grid-row .card:first-child h3.arrow-link,
+.section--cards .card-grid-row .card:first-child h3.arrow-link a {
+  line-height: 1.3;
 }

@@ -80,7 +80,7 @@ function oho_base_preprocess_breadcrumb(&$vars) {
  * Implements template_preprocess_html().
  */
 function oho_base_preprocess_html(&$vars) {
-   //Make the base path var available.
+  // Make the base path var available.
   $vars['base_path'] = base_path();
 }
 
@@ -88,8 +88,8 @@ function oho_base_preprocess_html(&$vars) {
  * Implements template_preprocess_page().
  */
 function oho_base_preprocess_page(&$vars) {
-   //Check whether this is a node page
-   //Need the is_object when viewing past revisions.
+  // Check whether this is a node page
+  // Need the is_object when viewing past revisions.
   $is_node = isset($vars['node']) && is_object($vars['node']);
 
   $page_classes = [];
@@ -101,7 +101,7 @@ function oho_base_preprocess_page(&$vars) {
     $current_path = \Drupal::service('path.current')->getPath();
     $current_alias = \Drupal::service('path_alias.manager')->getAliasByPath($current_path);
     $alias_parts = explode('/', $current_alias);
-   if (count($alias_parts) > 1) {
+    if (count($alias_parts) > 1) {
       if ($alias_parts[1] == 'user') {
         $page_classes[] = 'page--utility page--user';
         $content_classes[] = 'grid-container';
@@ -110,9 +110,9 @@ function oho_base_preprocess_page(&$vars) {
         $page_classes[] = 'page--utility page--search';
         $content_classes[] = 'grid-container';
       }
-  elseif ($alias_parts[1] == 'media') {
+      elseif ($alias_parts[1] == 'media') {
         $page_classes[] = 'page--utility page--media';
-     }
+      }
     }
   } else {
     // Add classes for nodes.
@@ -122,7 +122,7 @@ function oho_base_preprocess_page(&$vars) {
     if (in_array($vars['node']->bundle(), ['page', 'webform'])) {
       $wrapper_classes[] = 'grid-container';
       $content_classes[] = 'grid-x grid-margin-x';
-   }
+    }
     elseif (in_array($vars['node']->bundle(), ['event', 'news', 'profile', 'story'])) {
       $wrapper_classes[] = 'grid-container';
     }

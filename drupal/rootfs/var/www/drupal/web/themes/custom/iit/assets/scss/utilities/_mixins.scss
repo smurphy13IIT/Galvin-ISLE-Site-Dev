@@ -48,8 +48,10 @@
   &:not(:last-child) {
     @include margins-bottom(10,10,20);
   }
+  // :focus-visible, not :focus: keyboard focus still turns gold, but a mouse
+  // click no longer leaves the button gold after the pointer moves off (2026-11-04).
   &:hover,
-  &:focus {
+  &:focus-visible {
     text-decoration: none;
     background-color: $accent-yellow;
     color: $text-color;
@@ -84,19 +86,9 @@
   a {
     display: inline;
     color: $black;
+    // .arrow-link a:after (Font Awesome arrow glyph) removed per request
     &:hover {
       text-decoration: none;
-      &:after {
-        padding-left: rem-calc(10)
-      }
-    }
-    &:after {
-      font-family: $font-awesome;
-      content: "\f178";
-      font-weight: 300;
-      transition: padding-left .3s ease;
-      padding-left: rem-calc(5);
-      color: $link-color;
     }
   }
 }
@@ -169,11 +161,11 @@
 //------
 
 @mixin padded-row {
-  @include grid-row()
+  @include grid-row();
 }
 
 .padded-row {
-  @include grid-row()
+  @include grid-row();
 }
 
 

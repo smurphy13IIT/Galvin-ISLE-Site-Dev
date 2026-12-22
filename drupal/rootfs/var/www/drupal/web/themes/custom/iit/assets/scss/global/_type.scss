@@ -13,7 +13,7 @@ h6 {
 }
 
 @mixin h1 {
-  @include font-sizes(30,48,70);
+  font-size: 3em;   // design review 2026-08-25: h1 flat 3em (the responsive 30/48/70px ladder was superseded)
   line-height: 1.1;
   @include margins-bottom(15,20,20);
   font-family: $serif;
@@ -26,11 +26,11 @@ h1, .h1, %h1 {
 }
 
 @mixin h2 {
-  @include font-sizes(30,30,48);
+  font-size: 2em;
   line-height: 1.2;
   @include margins-bottom(15,20,20);
   font-family: $serif;
-  font-weight: 400;
+  font-weight: 600;
   letter-spacing: rem-calc(-.5);
 }
 
@@ -43,7 +43,7 @@ h2, .h2, %h2 {
   line-height: 1.4;
   @include margins-bottom(15,20,20);
   font-family: $serif;
-  font-weight: 400;
+  font-weight: 600;
 }
 
 h3, .h3, %h3 {
@@ -93,14 +93,22 @@ p {
 }
 
 a {
-  text-decoration: none;
+  text-decoration: underline;
   color: $link-color;
 
   &:hover,
   &:focus {
-    text-decoration: underline;
-    outline: none;
+    outline: none;   // E: the red dotted-underline hover lives in the a:not(...) rule below so image links (logo/icons) are excluded
   }
+}
+
+// E: every real link (not a button) shows a red dotted underline on hover.
+// !important overrides the per-component text-decoration:none hover rules
+// (.arrow-link card/story/program titles, .lined-section-heading, menus, etc.)
+// — user: "it must be all links."
+a:not(.btn):not(:has(img)):not(:has(svg)):hover,
+a:not(.btn):not(:has(img)):not(:has(svg)):focus {
+  text-decoration: underline dotted $primary-color !important;
 }
 
 em {
@@ -117,14 +125,17 @@ blockquote {
   max-width: none;
   margin: 0 auto;
   @include font-sizes(20,24,24);
+  // design review 2026-09-15: the intro pull-quote inherited body line-height
+  // 1.5 (24px -> 36px leading), too loose for the large type — tighten it.
+  line-height: 1.3;
   font-family: $serif-alternate;
   @include paddings-top(20,30,30);
   @include paddings-bottom(30,50,50);
   @include fi(before);
 
-  @include breakpoint(medium up) {
-    padding-left: rem-calc(65);
-  }
+  // design review: quote mark centered above the text (SVG), not absolute-left,
+  // so no left inset is needed.
+  padding-left: 0;
 
   p:first-child {
     @include breakpoint(medium up) {
@@ -132,19 +143,21 @@ blockquote {
     }
   }
 
+  // design review: NeueHaas red quote SVG (was the Flaticon \f100 glyph),
+  // centered as a block above the quote text.
   &:before {
     display: block;
-    content: $flaticon-quote;
-    color: $primary-color;
+    content: "";
+    width: rem-calc(44);
+    height: rem-calc(40);
+    background: url("../img/NeueHaas_quote_cc0000.svg") no-repeat center;
+    background-size: contain;
     line-height: 1;
-    font-weight: 600;
-    font-size: rem-calc(40);
-    @include margins-bottom(20,0,0);
+    margin: 0 auto rem-calc(20);
     @include breakpoint(medium up) {
-      font-size: rem-calc(45);
-      position: absolute;
-      top: rem-calc(30);
-      left: 0;
+      width: rem-calc(50);      // design review: desktop quote mark 50x46, no bottom margin
+      height: rem-calc(46);
+      margin-bottom: 0;
     }
   }
 }
@@ -219,13 +232,20 @@ figure {
   + h6,
   + .h6 {
     // values are not added to the margins-bottom - they overlap
-    @include margins-top(20, 60, 60);
+    @include margins-top(20, 32, 32);
   }
 }
 
-.arrow-link,
 %arrow-link {
  @include link-arrow;
+}
+// design review: base arrow-link (card/story/program titles) sizing.
+.arrow-link {
+  @include link-arrow;
+  font-weight: 600;
+  font-size: 28px;
+  line-height: 28px;
+  margin-bottom: 5px;
 }
 
 @mixin eyebrow {
@@ -247,4 +267,39 @@ figure {
 %intro-text {
   @include font-sizes(18,20,22);
   line-height: 1.7;
+}
+// design review 2026-08-25: all headings render at font-weight 600.
+// !important beats higher-specificity component rules (.arrow-link card titles, .eyebrow, etc.)
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6 {
+  font-weight: 600 !important;
+}
+
+// design review 2026-08-26: h4 back to 700 (overrides the global headings-600 rule)
+h4, .h4 {
+  font-weight: 700 !important;
+}
+
+// design review 2026-08-26: h3 margin-bottom flat 10px (was responsive 15/20/20)
+h3, .h3 {
+  margin-bottom: 10px;
+}
+
+// design review 2026-08-26: h3 weight 700 (no !important — the global
+// h1..h6 600!important wins, matching the deployed render) + 2px smaller
+h3, .h3 {
+  font-weight: 700;
+  @include font-sizes(18,22,24);
+}
+
+// design review 2026-08-26: ALL card h3 titles font-size 1.25rem (!important)
+.card h3 {
+  font-size: 1.25rem !important;
+}
+
+// design review 2026-08-26: h2 weight 700 (no !important — the global
+// h1..h6 600!important wins, matching the deployed render) + 2px smaller
+h2, .h2 {
+  font-weight: 700;
+  font-size: calc(2em - 2px);
 }

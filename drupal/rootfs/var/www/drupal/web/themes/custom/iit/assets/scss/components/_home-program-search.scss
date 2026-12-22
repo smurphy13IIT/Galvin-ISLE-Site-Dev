@@ -1,0 +1,161 @@
+////
+/// @group components
+/// Home "Find a program" search bar. A lightweight GET form that maps to the
+/// /academics/programs listing's exposed filters (program_level + search).
+////
+
+// Overlap the bar up onto the bottom of the hero (per the mockup), straddling
+// the hero's bottom edge evenly (bar is 96px tall → -48px centers it on the
+// edge). The bar is opaque, so its own text stays readable over the image.
+.home-program-search {
+  position: relative;
+  z-index: 3;
+  // White band below the bar, separating it from the gray section beneath.
+  margin-bottom: rem-calc(49);
+  @include breakpoint(medium up) {
+    margin-top: rem-calc(-48);
+  }
+}
+
+// The wrapper spans full width, but the gray bar itself is constrained to the
+// body (grid-container) width via the inner .grid-container form below.
+.home-program-search__form {
+  background: #bcbcbc;
+  border: rem-calc(1) solid #fff;   // design review: white 1px border around the HP program-search form
+  display: flex;
+  // design review: nowrap keeps all 4 controls (title, level, search, submit) on
+  // ONE desktop row (they shrink to fit); below 950px the form stacks to a column.
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: rem-calc(16);
+  padding-top: rem-calc(20);
+  padding-bottom: rem-calc(20);
+}
+
+.home-program-search__label {
+  font-family: $sans-serif;
+  font-weight: 700;
+  font-size: rem-calc(24);
+  color: $text-color;
+  white-space: nowrap;
+  margin-right: rem-calc(8);
+}
+
+.home-program-search__field {
+  flex: 1 1 rem-calc(200);
+
+  &--level {
+    @include breakpoint(medium up) {
+      flex: 0 1 rem-calc(280);
+    }
+  }
+  &--search {
+    @include breakpoint(medium up) {
+      flex: 1 1 rem-calc(340);
+    }
+  }
+}
+
+// Reset Foundation form defaults inside this bar so the fields read as the
+// mockup's clean white boxes.
+.home-program-search {
+  select,
+  input[type="text"] {
+    width: 100%;
+    height: rem-calc(56);
+    margin: 0;
+    padding: rem-calc(0 16);
+    background-color: #fff;
+    border: 1px solid #fff;
+    box-shadow: none;
+    font-family: $sans-serif;
+    font-size: rem-calc(16);
+    color: $text-color;
+  }
+
+  ::placeholder {
+    color: $text-color;
+    opacity: 1;
+  }
+}
+
+.home-program-search__submit {
+  display: inline-flex;
+  align-items: center;
+  gap: rem-calc(8);
+  height: rem-calc(56);
+  padding: rem-calc(0 28);
+  background: #000;
+  color: #fff;
+  border: 0;
+  font-family: $sans-serif;
+  font-size: rem-calc(16);
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+
+  // design review 2026-11-02: gold hover, like the site's other buttons (.btn).
+  &:hover,
+  &:focus-visible {
+    background: $accent-yellow;
+    color: $text-color;
+  }
+
+  // design review: hide the literal "›"; add a Font Awesome chevron-right
+  // (\f054, weight 700) after it to match .slider__arrow:after.
+  span { font-size: 0; }
+  span::after {
+    content: "\f054";
+    font-family: "Font Awesome 6 Pro";
+    font-weight: 700;
+    font-size: rem-calc(20);
+  }
+}
+
+// Stack into a single column below 950px (was small/640 down): the mobile
+// find-a-program is a 4-row column.
+@include breakpoint(medium down) {
+  .home-program-search__form {
+    flex-direction: column;
+    align-items: stretch;
+    border: none;   // design review: drop the white 1px border on mobile
+  }
+  // In the column the base `flex: 1 1 200px` makes each field a 200px-TALL box
+  // (flex-basis is vertical here) with huge gaps — size to content instead.
+  .home-program-search__field {
+    flex: 0 0 auto;
+  }
+  .home-program-search__label { text-align: left; }
+  .home-program-search__submit { justify-content: center; }
+}
+
+// design review: below 640px (Foundation `tiny down`, under `small`) the
+// find-a-program bar gets shorter fields and button and smaller text
+// (Peter 2026-10-30: first below 320px, every size down another 5%, then
+// moved up to the 640 step).
+@include breakpoint(tiny down) {
+  .home-program-search__label {
+    font-size: rem-calc(19);
+  }
+  .home-program-search {
+    select,
+    input[type="text"] {
+      height: rem-calc(41.8);
+      padding: rem-calc(0 11.4);
+      font-size: rem-calc(13.3);
+    }
+    // global/_forms.scss gives every text placeholder 16px; match the field.
+    input[type="text"]::placeholder {
+      font-size: rem-calc(13.3);
+    }
+  }
+  .home-program-search__submit {
+    height: rem-calc(41.8);
+    padding: rem-calc(0 19);
+    font-size: rem-calc(13.3);
+
+    span::after {
+      font-size: rem-calc(15.2);
+    }
+  }
+}

@@ -2,18 +2,12 @@ name: OHO Base
 type: theme
 description: 'The OHO Base theme.'
 package: OHO
-base theme: zurb_foundation
-core: 8.x
-core_version_requirement: ^8 || ^9 || ^10 || ^11
-
+core_version_requirement: ^9 || ^10 || ^11
+base theme: stable9
+screenshot: screenshot.png
 
 libraries:
   - oho_base/global
-
-libraries-override:
-  core/modernizr:
-    js:
-      assets/vendor/modernizr/modernizr.min.js: assets/js/dist/modernizr.js
 
 regions:
   secondary_nav: 'Secondary nav'

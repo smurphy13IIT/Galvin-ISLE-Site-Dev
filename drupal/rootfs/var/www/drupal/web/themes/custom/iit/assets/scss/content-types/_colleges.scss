@@ -3,12 +3,8 @@
 ///
 
 // ---- Styles not related to being sticky
-.page--school,
-.page--school-subsection {
-  .site-header__sticky-container {
-    position: relative;
-  }
-}
+// (School pages no longer force the site header to position: relative —
+// it stays pinned like every other page.)
 
 .college-nav {
   .h2 {
@@ -109,6 +105,11 @@
 .accordion--college {
   .accordion__content {
     padding: 0;
+  }
+  // Button row (toggle disabled at >=1025): first button lines up with the
+  // school name — cancels the global ul { padding-left: 5px }.
+  .accordion__button:disabled + .accordion__content > ul {
+    padding-left: 0;
   }
   .accordion__button {
     font-family: $sans-serif;

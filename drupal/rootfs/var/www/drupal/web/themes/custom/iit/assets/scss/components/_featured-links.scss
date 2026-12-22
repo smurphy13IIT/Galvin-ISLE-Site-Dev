@@ -76,7 +76,7 @@
     display: flex;
     align-items: flex-start;
     margin-bottom: 0.625rem;
-    font-family: "Source Sans Pro", sans-serif;
+    font-family: $sans-serif;
     font-weight: 700;
     line-height: 1.2;
     @include font-sizes(24,26,28);
@@ -84,7 +84,7 @@
     &::before {
         content: "\f054";
         color: #fff;
-        font-family: "Font Awesome 5 Pro";
+        font-family: $font-awesome;
         font-size: 1rem;
         background-color:#cc0000;
         display: flex;

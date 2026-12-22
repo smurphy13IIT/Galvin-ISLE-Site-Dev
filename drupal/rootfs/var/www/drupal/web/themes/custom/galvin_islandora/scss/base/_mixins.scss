@@ -28,9 +28,9 @@
   padding: rem-calc(16.5 20);
   //transition: background $primary-transition;
   text-decoration: none;
-  text-transform: uppercase;
-  color: $white;
-  background-color: $primary-color;
+ // text-transform: uppercase;
+  color: #fff;
+  background-color: #c00;
   font-family: $sans-serif;
   font-weight: 600;
   line-height: 1;
@@ -50,7 +50,7 @@
   &:focus {
     text-decoration: none;
     background-color: $secondary-color;
-    color: #fff;
+    color: #000;
     outline: none;
   }
 }
@@ -102,12 +102,12 @@
     &:after {
       //  font-family: "Flaticon";
       //  content: $flaticon-long-arrow;
-      content: "\f061";
-      font-family: $font-awesome;
-      font-weight: 800;
-      transition: padding-left 0.3s ease;
-      padding-left: rem-calc(5);
-      color: $primary-color;
+      //content: "\f061";
+      //font-family: $font-awesome;
+      //font-weight: 800;
+      //transition: padding-left 0.3s ease;
+      //padding-left: rem-calc(5);
+      //color: $primary-color;
     }
   }
 }

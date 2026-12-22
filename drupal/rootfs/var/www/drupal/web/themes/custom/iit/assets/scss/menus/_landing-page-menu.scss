@@ -7,6 +7,13 @@
   background: $medium-gray;
   @include paddings-top($spacing--medium, $spacing--default, $spacing--large);
   @include paddings-bottom($spacing--medium, $spacing--default, $spacing--large);
+  // design review 2026-09-16: the generic `section:not(…){min-height:205px}` rule
+  // applies to this section (it's a <section>, not excluded), leaving an empty
+  // band below the short collapsed nav at mobile — drop it below 950.
+  // !important to beat the generic rule's (0,1,1) specificity.
+  @include breakpoint(small down) {
+    min-height: 0 !important;
+  }
   h2 {
     @include font-sizes(20,24,24);
     @include breakpoint(small down) {
@@ -72,6 +79,23 @@
 .landing-nav__links {
   @include breakpoint(small down) {
     display: none;
+  }
+
+}
+
+// design review: .landing-nav__links are box-style links — never underline them,
+// incl. the global Group E red-dotted hover underline. Needs !important AND higher
+// specificity than Group E (0,2,3); the .section--landing-nav ancestor -> (0,3,1),
+// which wins on b.
+.section--landing-nav .landing-nav__links {
+  a,
+  a:link,
+  a:visited,
+  a:hover,
+  a:focus,
+  a:focus-visible,
+  a:active {
+    text-decoration: none !important;
   }
 }
 

@@ -7,7 +7,7 @@
 
     h2 {
         font-family: $sans-serif;
-        font-weight: lighter;
+        font-weight: lighter !important;
         @include font-sizes(40, 50, 50);
         //@include margins-bottom($small-value, $medium-value, $large-value);
     }

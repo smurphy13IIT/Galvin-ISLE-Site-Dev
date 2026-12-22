@@ -305,11 +305,15 @@
   }
 }
 
-.listing--news form .form-item:nth-child(2+n) {
-  @include breakpoint (medium) {
-      margin-bottom: 0;
-  }
-}
+// DEAD RULE (removed in dart-sass migration): selector `:nth-child(2+n)` is invalid
+// An+B syntax (valid would be `n+2` / `2n`), so every browser dropped it — it never
+// applied. libsass emitted it as literal junk; dart-sass rejects invalid selectors.
+// To restore the *intended* behavior, use `:nth-child(n+2)` and un-comment.
+// .listing--news form .form-item:nth-child(n+2) {
+//   @include breakpoint (medium) {
+//       margin-bottom: 0;
+//   }
+// }
 
 // Media expert listingstyles
 .expert-media-lisitng {
@@ -461,9 +465,9 @@
   .form-item [type='radio'] + label {
     margin: 0;
     &:before {
-      appearance: none;
-      -webkit-appearance: none;
       -moz-appearance: none;
+      -webkit-appearance: none;
+      appearance: none;
       background: none;
       border: none;
       transform: none;

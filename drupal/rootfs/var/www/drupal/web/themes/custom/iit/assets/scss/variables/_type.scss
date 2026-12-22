@@ -8,10 +8,10 @@
 
 /// Typefaces
 /// @type String
-$serif: 'Roboto Slab', serif;
-$serif-alternate: 'Source Serif Pro', serif;
-$sans-serif: 'Source Sans Pro', sans-serif;
-//$font-awesome: 'Font Awesome 6 Pro'; // stylelint-disable-line
+$serif: 'futura-100', 'Roboto Slab', serif;
+$serif-alternate: 'neue-haas-grotesk-text', 'Source Sans Pro', sans-serif;
+$sans-serif: 'neue-haas-grotesk-text', 'Source Sans Pro', sans-serif;
+$font-awesome: 'Font Awesome 6 Pro'; // stylelint-disable-line
 
 /// Alternate Naming
 $roboto: $serif;

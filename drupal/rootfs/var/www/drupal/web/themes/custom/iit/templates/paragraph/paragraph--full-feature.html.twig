@@ -1,0 +1,23 @@
+{#
+  Full Feature paragraph -- based on paragraph--checkerboard-item.html.twig.
+  Full-bleed 1200x650 image with a dark box overlaid bottom-left containing the
+  title, body and a CTA button (see .full-feature in theme.css). Fields reuse the
+  shared component fields (image, title, body, link).
+#}
+{% import "@oho_base/includes/oho-macros.html.twig" as oho_macros %}
+<div class="full-feature">
+  <div data-animation-delay="200" class="full-feature__media oho-animate-sequence fade-in-up">
+    {{ content.field_component_image }}
+  </div>
+  <div data-animation-delay="200" class="full-feature__overlay oho-animate-sequence fade-in-up">
+    <div class="full-feature__inner">
+      {% if content.field_component_title|render %}
+        <h2 class="full-feature__title">{{ content.field_component_title }}</h2>
+      {% endif %}
+      {% if content.field_component_body|render %}
+        <div class="full-feature__body">{{ content.field_component_body }}</div>
+      {% endif %}
+      {{ oho_macros.link_field_link(content.field_component_link, 'btn') }}
+    </div>
+  </div>
+</div>

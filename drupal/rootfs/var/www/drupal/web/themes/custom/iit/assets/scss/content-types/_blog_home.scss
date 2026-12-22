@@ -1,0 +1,20 @@
+////
+/// @group content-types
+/// Blog Home - specific styles.
+////
+
+/// All View Modes
+/// --------------
+
+.blog-home {
+    .more-blogs-container {
+        margin-top: 2rem;
+        display: flex;
+        flex-direction: row;
+        justify-content: end;
+
+        .more-blogs-link {
+            @include btn;
+        }
+    }
+}

@@ -200,7 +200,9 @@
 @import "modules/islandora";
 
 //Menus
+@import "menus/_new_iit_menu";
 @import "menus/menus";
+
 
 // INIT NAVIGATION IMPORT
 @import "menus/_init-navigation.scss";

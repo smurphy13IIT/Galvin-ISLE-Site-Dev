@@ -1,0 +1,48 @@
+{#
+  /**
+   * Template to display outcome story details.
+   *
+   * Variables:
+   *  - image (array): An image field.
+   *  - title (string): Story title.
+   *  - title_url (string): Story title url.
+   *  - description (string): Story description.
+   *  - subject_name (string): The subject's name.
+   *  - degree_year (string): THe subject's degree and year.
+   */
+#}
+<article class='featured-person sequence-anim-item fade-in-up'>
+  <div class="grid-x grid-margin-x">
+    {% if image %}
+      <div class="cell initial-12 medium-4">
+        <div class="featured-person__media">
+          {{ image }}
+        </div>
+      </div>
+    {% endif %}
+
+    {% if title or description or subject_name or degree_year %}
+      <div class="cell initial-12 medium-8">
+        <div class="featured-person__content">
+          {% if title %}
+            {% if title_url %}
+              <span class='arrow-link'><a href="{{ title_url }}">{{ title }}</a></span>
+            {% else %}
+              <h2 class="outcome-title global-spacing--small">{{ title }}</h2>
+            {% endif %}
+          {% endif %}
+
+          {{ description }}
+
+          {% if subject_name %}
+            <span class='featured-person__name'>{{ subject_name }}</span>
+          {% endif %}
+
+          {% if degree_year %}
+            <span class='featured-person__degree'>{{ degree_year }}</span>
+          {% endif %}
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</article>

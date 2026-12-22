@@ -5,7 +5,9 @@
       {% if media_type == 'video' %}
         {% if video_type == 'video' %}
           <div class="video-feature">
-            <video id="hero" autoplay muted loop preload="true" poster="{{video_poster}}">
+            {# A fixed 16:9 shape: until the file's size arrives a browser draws a
+               video at 300x150, so the header jumped from 150px to full height. #}
+            <video id="hero" autoplay muted loop preload="true" poster="{{video_poster}}" style="aspect-ratio: 16 / 9; object-fit: cover;">
               <source src="{{video|raw}}">
               <p>{{ 'Your user agent does not support the HTML5 Video element.'|t }}</p>
             </video>
@@ -46,9 +48,11 @@
         {{ featured_content }}
       {% endif %}
     </div>
-
-    {% if breadcrumbs %}
-      {{ breadcrumbs }}
-    {% endif %}
   </div>
 </section>
+{# design review G item 17: breadcrumbs go BELOW the header image, not over it. #}
+{% if breadcrumbs %}
+  <div class="grid-container hero-breadcrumbs">
+    {{ breadcrumbs }}
+  </div>
+{% endif %}

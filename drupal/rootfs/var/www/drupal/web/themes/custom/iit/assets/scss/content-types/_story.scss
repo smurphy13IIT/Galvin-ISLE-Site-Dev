@@ -9,6 +9,17 @@
   color: $brand-red;
   @include font-sizes(26,30,30);
 }
+// outcome-title (the .outcome-title.global-spacing--small h2) weight 700.
+// !important + the 2-class specificity beats the global h1..h6{600!important}
+// and the .section--outcomes .outcome-title{600} below.
+.outcome-title.global-spacing--small {
+  font-weight: 700 !important;
+  // design review 2026-09-16: below 950 the title sits ~20px in on the left
+  // (parent padding) but touches the right edge — add matching right space.
+  @include breakpoint(small down) {
+    margin-right: rem-calc(20);
+  }
+}
 .featured-person {
   .grid-x {
     align-items: center;
@@ -26,11 +37,27 @@
   }
   &__name {
     font-weight: 600;
-    font-size: rem-calc(18);
+    font-size: rem-calc(22);   // design review: featured-person name 22px (was 18px)
     display: block;
   }
   &__degree {
     @include small-body();
+    font-size: rem-calc(19);   // design review: featured-person degree 19px
+  }
+}
+
+/* design review 2026-09-16: below 640px, center the featured-person content and
+   give it the SAME full width as the (full-bleed) image so the two line up with
+   equal left/right spacing. !important beats the outcomes rule's max-width:330 +
+   padding-right:2em. */
+@media screen and (max-width: 39.99em) {
+  .featured-person__content {
+    text-align: center;
+    max-width: none !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    margin-left: 0;
+    margin-right: 0;
   }
 }
 
@@ -44,18 +71,18 @@
     color: $white;
 
     font-family: $serif;
-    font-weight: normal;
+    font-weight: 600;   // design review 2026-08-26: outcome-title weight 600 (was 700)
 
     @include font-sizes(24,34,34);
     @include breakpoint(medium up) {
-      border-bottom: rem-calc(2) solid $brand-gray;
+      border-bottom: none;
       max-width: rem-calc(330);
-      padding-bottom: rem-calc(25);
+      padding-bottom: 0;   // design review 2026-08-26: outcome-title padding-bottom 0 (was 25px)
       margin-bottom: rem-calc(25);
     }
   }
   .featured-person {
-    color: $white;
+    color: #000000;
     @include breakpoint(large up) {
       display: flex !important;
     }
@@ -65,17 +92,21 @@
     }
     .arrow-link {
       a {
-        color: $accent-yellow;
+        color: #474747;
         font-weight: 600;
         @extend %h4;
         font-family: $white;
-        &:after {
-          color: $white;
-        }
       }
     }
     .featured-person__content {
       max-width: rem-calc(330);
+      font-size: 22px;         // design review: outcomes person content 22px
+      padding-right: 2em;
+      p {
+        font-size: 20px;       // design review: content p 20px / lh 1.35 / margin-top 1.5em
+        line-height: 1.35;
+        margin-top: 1.5em;
+      }
     }
     .featured-person__media {
       @include breakpoint(small down) {
@@ -244,8 +275,16 @@
       bottom: 0;
       left: 0;
       margin: auto;
-      background: $gray;
+      background: #B9B6B6;
     }
+  }
+}
+
+/* Mobile: match desktop's light-gray outcomes background (#B9B6B6) instead of
+   the dark #444 fallback, so the person's role + degree text stays readable. */
+@media screen and (max-width: 59.3125em) {
+  .section--outcomes {
+    background: #B9B6B6;
   }
 }
 
@@ -286,5 +325,14 @@
 @include breakpoint(medium up) {
   .section--outcomes:last-child {
     margin-bottom: rem-calc(-$spacing--medium) !important;
+  }
+}
+// design review 2026-10-29: on school pages the school footer band follows, and the
+// -30px above pulled it up under the photo (the photo hung 30px into the footer on
+// /stuart/stuart-experience and /computing). Keep the 30px so the overhang lands on
+// white. Large up only: below that the photo sits inside the gray band.
+@include breakpoint(large up) {
+  .page--school-subsection .section--outcomes:last-child {
+    margin-bottom: 0 !important;
   }
 }

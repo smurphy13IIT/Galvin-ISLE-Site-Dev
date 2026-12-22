@@ -7,7 +7,7 @@ $hero-overlay: linear-gradient(180deg, rgba(0, 0, 0, 0) 18%, rgba(0, 0, 0, 0.75)
 $hero-background-fallback: $white;
 
 // Hero Text Stlyes
-$title-font: $serif;
+$title-font: $header-font-family;;
 $subtitle-font: $sans-serif;
 
 /*
@@ -140,13 +140,14 @@ GLOBAL HERO STYLES
     p {
         @include breakpoint(medium) {
             color: $white;
-            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+            //text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+            text-shadow: none;
         }
     }
 
     h1,
     h2 {
-        font-family: $title-font;
+        font-family: $header-font-family;
         margin-bottom: 0;
 
         &:not(:last-child) {
@@ -160,23 +161,23 @@ GLOBAL HERO STYLES
         font-family: $subtitle-font;
     }
 
-    .button {
+    .btn a {
         background-color: $white;
-        padding: 0.78125rem 2.1875rem;
+        //padding: 0.78125rem 2.1875rem;
         margin-top: 1rem;
         font-size: 1rem;
         text-decoration: none;
-        color: $black;
-        font-weight: 500;
+        color: #fff;
+        font-weight: 700;
 
         &:hover {
-            background-color: $primary-color;
-            color: $white;
+            background-color: $secondary-color;
+            color: $black;
         }
 
         @include breakpoint(small down) {
-            background-color: $primary-color;
-            color: $white;
+            background-color: $secondary-color;
+            color: $black;
         }
     }
 
@@ -419,13 +420,14 @@ HERO VIDEO IMAGE WITH PARALLAX
 
         p a {
             @include breakpoint(medium up) {
-                color: #fff;
+               // color: #222;
                 //text-decoration: underline;
             }
 
             &:hover {
                 @include breakpoint(medium up) {
                     text-decoration: none;
+                   // color: $white;
                 }
             }
         }

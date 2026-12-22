@@ -8,6 +8,23 @@
 
 {# {{ form.ol }} #}
 
+<style>
+/* Breathing room at the bottom of the program search form (~2x the eyebrow h3). */
+.listing__form.listing__form--programs { padding-bottom: 3rem; }
+@media (min-width: 640px) {
+  /* Additional Filters column: match the dropdowns' height exactly, bottom-aligned. */
+  .listing__form__additional-filters-cell > .listing__form__additional-filters {
+    margin: 0;
+    padding: 1rem 1rem 1rem !important;
+  }
+  /* Drop the trailing bottom-margin on the last dropdown row so the left column's
+     height ends at the dropdowns (not below them) for a clean bottom alignment. */
+  .programs-filters-grid > .cell:nth-last-child(-n+2) .form-item { margin-bottom: 0; }
+  /* Filter box: flush right, and a smaller gutter to the dropdowns (drop its left margin). */
+  .listing__form__additional-filters-cell { margin-left: 0 !important; margin-right: 0 !important; }
+}
+</style>
+
 <div class="grid-x grid-margin-x">
   <div class="cell initial-12 medium-12 columns">
     <div class="listing__form__submit-container">
@@ -15,25 +32,26 @@
       {{ form.actions }}
     </div>
   </div>
-  <div class="cell initial-12 medium-4 columns">
-    {{ form.program_type }}
+  <div class="cell initial-12 medium-8 columns">
+    <div class="grid-x grid-margin-x programs-filters-grid">
+      <div class="cell initial-12 medium-6 columns">
+        {{ form.program_type }}
+      </div>
+      <div class="cell initial-12 medium-6 columns">
+        {{ form.program_modality }}
+      </div>
+      <div class="cell initial-12 medium-6 columns">
+        {{ form.school }}
+      </div>
+      <div class="cell initial-12 medium-6 columns">
+        {{ form.organization }}
+      </div>
+    </div>
   </div>
-  <div class="cell initial-12 medium-4 columns">
-    {{ form.program_modality }}
-  </div>
-  <div class="cell initial-12 medium-4 columns">
-    {{ form.area_of_study }}
-  </div>
-  <div class="cell initial-12 medium-4 columns">
-    {{ form.school }}
-  </div>
-  <div class="cell initial-12 medium-4 columns">
-    {{ form.organization }}
-  </div>
-  <div class="cell initial-12 medium-12 columns">
+  <div class="cell initial-12 medium-4 columns listing__form__additional-filters-cell" style="position:relative;">
   <fieldset class="listing__form__additional-filters">
     <legend>Additional Filters</legend>
-      <div class="listing__form__additional-filters__itemwrapper">
+      <div class="listing__form__additional-filters__itemwrapper" style="display:block;">
         {{ form.stem_designated }}
         {{ form.f1_eligible }}
       </div>

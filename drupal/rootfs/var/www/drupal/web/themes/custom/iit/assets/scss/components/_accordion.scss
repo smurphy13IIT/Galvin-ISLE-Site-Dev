@@ -12,6 +12,7 @@ $accordion-animation-duration: 400ms;
 /// --------------
 .accordion {
   border: rem-calc(1) solid $medium-gray;
+  background-color: #505050;   // design review 2026-08-25
   clear: both;
 
   & + & {
@@ -23,18 +24,34 @@ $accordion-animation-duration: 400ms;
     width: 100%;
     margin: 0;
     padding: rem-calc(15 65 15 20);
+    background-color: #505050;   // design review 2026-08-25: closed accordion button bg (was the .btn red)
     font-family: $serif;
     @include font-sizes(16,18,18);
     line-height: 1.11;
     color: #FFFFFF;
     letter-spacing: 0;
     text-transform: none;
+    // design review: NO background-color transition — otherwise the .btn red
+    // flashes/fades to #505050 on page load before the override applies.
     transition:
-      background-color $primary-transition,
       color $primary-transition,
       border 0 $primary-transition-function $accordion-animation-duration;
     text-align: left;
     margin-bottom: 0 !important;
+
+    // design review: when the button also carries .btn, keep the gray bg and
+    // only transition color/border (not background) so it doesn't flash red.
+    &.btn {
+      background-color: #505050;
+      transition-property: color, border-color;
+    }
+
+    h3.accordion__button-text {
+      color: unset;
+      margin-bottom: unset;
+      font-size: unset;
+      font-weight: unset;
+    }
 
     &:hover,
     &:focus {
@@ -80,6 +97,7 @@ $accordion-animation-duration: 400ms;
     display: none;
     padding: rem-calc($spacing--small);
     padding-top: 0;
+    background-color: #fff;   // design review: white accordion content area
 
     // When JavaScript doesn't load for some reason, show the content.
     :root:not(.oho-js) & {
@@ -91,7 +109,6 @@ $accordion-animation-duration: 400ms;
   &--open > &__button,
   :root:not(.oho-js) &__button {
     transition:
-      background-color $primary-transition,
       color $primary-transition;
     color: $text-color;
     border-bottom: 0;
@@ -152,4 +169,5 @@ $accordion-animation-duration: 400ms;
 
 .accordion--college {
   border: none;
+  background-color: transparent;   // school-page menu: no gray box behind the buttons (2026-10-01)
 }

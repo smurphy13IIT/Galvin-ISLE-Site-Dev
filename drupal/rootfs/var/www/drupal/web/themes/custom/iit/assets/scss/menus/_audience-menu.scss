@@ -214,3 +214,54 @@
     }
   }
 }
+
+// ══ Design review: drawer audience-menu "Resources for…" submenu (ported from theme.css) ══
+#nh #ho .site-header__main #audience-menu.audience-menu { background: transparent; }
+// "Resources for…" visible label is a <span> (600→match sibling links: 700, no underline, 14px).
+#nh #ho .site-header__main #audience-menu li > span {
+  font-weight: 700;
+  text-decoration: none;
+  color: #000;
+  font-size: 14px;
+  cursor: pointer;
+}
+#nh #ho .site-header__main #audience-menu ul ul,
+#nh #ho .site-header__main #audience-menu ul ul li { border: 0 !important; }
+#nh #ho .site-header__main #audience-menu ul ul a {
+  font-size: 14px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  border: 0 !important;
+}
+// render the submenu INLINE in the drawer; grow/shrink slowly via max-height.
+#nh #ho .site-header__main #audience-menu li.menu-item--expanded { position: relative; }
+#nh #ho .site-header__main #audience-menu li.menu-item--expanded > ul.menu {
+  display: block !important;
+  position: static;
+  width: auto;
+  max-width: none;
+  background: transparent;
+  border: 0 !important;
+  box-shadow: none;
+  padding: 0;
+  overflow: hidden;
+  max-height: 0 !important;   // !important beats the accessible-menu JS inline max-height
+  transition: max-height 0.6s cubic-bezier(0.82, 0.06, 0.14, 0.97);
+}
+#nh #ho .site-header__main #audience-menu li.menu-item--open > ul.menu {
+  max-height: 22rem !important;
+  animation: audienceSubFade 0.6s cubic-bezier(0.82, 0.06, 0.14, 0.97);
+}
+@keyframes audienceSubFade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+// design review 2026-09-15: the override that FROZE this chevron upright
+// (\f105) red when open was removed (undoing last week's "un-rotated" change) —
+// so the condensed-menu base takes over and the arrow rotates to the flat
+// angle-down (\f107) when the "Resources for…" submenu is open.
+// COLOR-ONLY override (no `content`): keep the rotated angle-down chevron RED
+// when open (the condensed base colors it $brand-gray) — the rotation is kept.
+#nh #ho .site-header__main #audience-menu li.menu-item--open .menu-item__button::before {
+  color: #CC0000 !important;
+}

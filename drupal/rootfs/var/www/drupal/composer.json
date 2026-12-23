@@ -108,6 +108,7 @@
         "drupal/upgrade_status": "^4.3",
         "drupal/views_data_export": "^1.10",
         "drupal/views_field_view": "^1.0",
+        "drupal/warmer": "^2.0",
         "drupal/webform": "^6.3",
         "drupal/webform_content_creator": "^4.0",
         "drupal/zurb_foundation": "^9.0@beta",
